@@ -88,12 +88,12 @@ details.how[open] summary::after{content:"–"}
 .tot div{font-size:13px;font-weight:700;color:var(--mute)}
 .tot strong{display:block;font:600 26px Fredoka,sans-serif;color:var(--ink)}
 #log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#log li{background:var(--card);border-radius:18px;padding:10px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+#log li{background:var(--card);border-radius:18px;padding:10px;display:grid;grid-template-columns:30px 52px minmax(0,1fr) auto;padding-left:4px;gap:12px;align-items:center}
 #log .sw{border-radius:12px}
 #log .ed{border:0;background:none;text-align:start;padding:4px 0;min-height:44px;border-radius:10px}
 #log .t1{font-weight:800}
 #log .t2{font-size:14px;color:var(--mute)}
-#log .rm{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;font-weight:700;font-size:14px;border-radius:12px}
+#log .gr{display:flex;align-items:center;justify-content:center;min-height:52px;color:var(--mute);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}#log li.drag{opacity:.9;box-shadow:0 12px 28px -10px rgb(0 0 0/.45);position:relative;z-index:2}#log .rm{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;font-weight:700;font-size:14px;border-radius:12px}
 #log .rm.sure{background:var(--berrybg);color:#fff;padding:0 10px}
 .more{margin-top:10px;width:100%}
 .stripe{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:2px 0 12px;background:var(--soft)}
@@ -333,7 +333,7 @@ function drawLog(){
     const y=yarnOfEntry(e),st=stitchOf(e.s),o=yarnById(e.y);
     const sw2=e.swaps&&e.swaps.length?` (swapped from ${esc(o?.name||'#'+e.yn)})`:'';
     const no=L.length-L.indexOf(e),when=e.past?'Made before the app':esc(fmt(e.t));
-    return `<li>${sw(y,'')}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">#${e.yn} ${esc(y?.name||'')} · ${esc(st.name)} · ${e.r} ${e.r===1?'row':'rows'}</div><div class="t2">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li style="display:block;color:var(--mute)">No stripes yet. Roll the dice, or add the rows she's already made.</li>`;
+    return `<li data-id="${esc(e.id)}"><span class="gr" aria-label="Hold and drag to move">${GRIP}</span>${sw(y,'')}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">#${e.yn} ${esc(y?.name||'')} · ${esc(st.name)} · ${e.r} ${e.r===1?'row':'rows'}</div><div class="t2">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li style="display:block;color:var(--mute)">No stripes yet. Roll the dice, or add the rows she's already made.</li>`;
   $('more').hidden=showAll||L.length<=30;
 }
 function drawAll(){drawResult();drawLog()}
@@ -356,7 +356,7 @@ $('roll').addEventListener('click',()=>{
   }
 });
 
-/* remove with second tap */
+const GRIP='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';let dg=null;const LG=$('log');LG.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.gr');if(!h)return;ev.preventDefault();const li=h.closest('li');dg={li,before:[...LG.children].map(x=>x.dataset.id).join()};li.classList.add('drag');try{LG.setPointerCapture(ev.pointerId)}catch(x){}});LG.addEventListener('pointermove',ev=>{if(!dg)return;ev.preventDefault();const y=ev.clientY;if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14);let nx=null;for(const it of LG.children){if(it===dg.li)continue;const r=it.getBoundingClientRect();if(y<r.top+r.height/2){nx=it;break}}if(nx!==dg.li.nextSibling)LG.insertBefore(dg.li,nx)});const dEnd=()=>{if(!dg)return;const ids=[...LG.children].map(x=>x.dataset.id).filter(Boolean);const moved=ids.join()!==dg.before;dg.li.classList.remove('drag');dg=null;if(!moved)return;const top=ids.map(id=>S.log.find(e=>e.id===id)).filter(Boolean);S.log=top.concat(S.log.filter(e=>!ids.includes(e.id)));saveLocal();drawAll();toast('Stripe moved')};LG.addEventListener('pointerup',dEnd);LG.addEventListener('pointercancel',dEnd); /* remove with second tap */
 $('log').addEventListener('click',ev=>{
   const ed=ev.target.closest('[data-ed]');if(ed){openPE(ed.dataset.ed);return}
   const b=ev.target.closest('[data-rm]');if(!b)return;
