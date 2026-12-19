@@ -12,150 +12,167 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7dfe4">
+<meta name="theme-color" content="#EADFEF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f7dfe4,#1d1320);--card:light-dark(#fffafb,#2b1d2f);--soft:light-dark(#efd3da,#3a2840);
---ink:light-dark(#2b1a22,#f6e9ef);--mute:light-dark(#7a5a68,#c8afbd);--line:light-dark(#ecc9d2,#47334d);
---berry:light-dark(#b0234f,#ff6f99);--lav:light-dark(#8c78c6,#b6a5ee);--peach:light-dark(#ef8a6c,#f7a487);
---berrybg:light-dark(#b0234f,#c83563)}
+:root{color-scheme:light dark;--bg:light-dark(#EADFEF,#231C2C);--card:light-dark(#F9EFE5,#30263C);--acc:light-dark(#704192,#D5B0F0);--accdk:light-dark(#4E2A6B,#A580C2);--ink:light-dark(#382B40,#FAEFF9);--mute:light-dark(#6F5C72,#C7B5CC);--line:light-dark(#D4C2DC,#54435E);--soft:light-dark(#DCC8E5,#473452);--tray:light-dark(#D8C9E4,#382840);--seam:light-dark(#B19ABE,#846792);--badge:light-dark(#E8D9ED,#473452);--btnink:light-dark(#FFF6EA,#301C41);--berry:var(--acc);--berrybg:var(--acc);--lav:var(--acc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.big{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.12}
+h1,.dh h2,.empty h2{font-family:Eczar,Georgia,serif;font-weight:700}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 img{max-width:100%;display:block}
-.wrap{max-width:720px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-header{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:6px 0 14px}
-header h1{font-size:clamp(30px,8vw,40px);color:var(--berry)}
-header p{margin:2px 0 0;color:var(--mute);font-weight:700;font-size:15px}
-.icon{border:0;background:var(--card);border-radius:999px;min-width:44px;height:44px;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.icon svg{width:20px;height:20px}
-
-/* roll panel */
-.panel{background:var(--card);border-radius:28px;padding:22px 16px 18px;box-shadow:0 10px 30px -18px light-dark(#b0234f66,#000)}
-.dice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
-.die svg{width:100%;max-width:150px;height:auto;margin:0 auto;display:block;overflow:visible}
-.die span{display:block;font-size:15px;color:var(--ink);font-weight:800;margin-top:6px}
-.die text{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
-.rolling .die svg{animation:tumble .18s linear infinite}
-.rolling .die:nth-child(2) svg{animation-duration:.22s}.rolling .die:nth-child(3) svg{animation-duration:.15s}
-@keyframes tumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(-9deg) translateY(-6px)}75%{transform:rotate(9deg) translateY(-3px)}100%{transform:rotate(0) translateY(0)}}
-#roll{display:block;width:100%;margin-top:18px;border:0;border-radius:18px;background:var(--berrybg);color:#fff;font:600 24px/1 Fredoka,Nunito,sans-serif;padding:20px;box-shadow:0 8px 20px -8px light-dark(#b0234f99,#00000099);transition:transform .1s}
-#roll:active{transform:scale(.98)}
-#roll:disabled{opacity:.75}
-
-/* result */
-.result{display:grid;gap:12px;margin-top:14px}
-.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 10px 30px -22px light-dark(#b0234f55,#000)}
-.label{font-size:14px;font-weight:800;color:var(--mute);margin:0 0 8px}
-.yarn{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:14px;align-items:center}
-.sw{aspect-ratio:1;border-radius:18px;background:var(--soft) center/cover;overflow:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.mark{flex:none;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--btnink);display:grid;place-items:center}
+.mark svg{width:26px;height:26px}
+.ttl{flex:1}
+header h1{font-size:30px;color:var(--acc)}
+header p{margin:1px 0 0;color:var(--mute);font-size:13px;font-weight:600}
+.icon{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;height:44px;padding:0 12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.icon svg{width:18px;height:18px}
+.dice{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;background:var(--tray) radial-gradient(circle at 1px 1px,rgb(255 255 255/.16) 1px,transparent 1.3px) 0 0/6px 6px;border:1px solid var(--seam);border-radius:20px;padding:14px 8px 10px}
+.dice::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--seam);border-radius:15px;pointer-events:none}
+.die{position:relative}
+.die svg{width:100%;max-width:104px;height:auto;margin:0 auto;display:block;overflow:visible}
+.die span{display:block;font-size:15px;font-weight:700;margin-top:2px}
+.die .n{font-family:Eczar,Georgia,serif;font-weight:700}
+.rolling .die svg{animation:tumble .5s ease-in-out infinite}
+.rolling .die:nth-child(2) svg{animation-duration:.42s;animation-direction:reverse}
+.rolling .die:nth-child(3) svg{animation-duration:.58s}
+@keyframes tumble{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-14deg)}60%{transform:translateY(-8px) rotate(12deg)}100%{transform:translateY(0) rotate(0)}}
+.landed .die svg{animation:settle .35s ease-out}
+@keyframes settle{0%{transform:translateY(-6px) scale(1.04)}60%{transform:translateY(1px) scale(.98)}100%{transform:none}}
+#roll,.pri{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:12px;background:var(--acc);color:var(--btnink);font:800 18px Nunito,system-ui,sans-serif;height:50px;box-shadow:0 3px 0 var(--accdk)}
+#roll{margin-top:12px}
+#roll svg{width:22px;height:22px}
+#roll:active,.pri:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accdk)}
+#roll:disabled{opacity:.8}
+.result{margin-top:14px}
+.cur{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.yarn{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.sw{aspect-ratio:1;border-radius:10px;background:var(--soft) center/cover;overflow:hidden}
 .sw img{width:100%;height:100%;object-fit:cover}
-.num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--soft);font:600 17px Fredoka,sans-serif;margin-right:6px}
-.yarn h2,.st h2{font-size:clamp(26px,6.5vw,34px)}
-.was{font-size:14px;color:var(--mute);margin-top:6px}
-.btn{border:2px solid var(--line);background:transparent;border-radius:14px;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px}
-.btn.solid{background:var(--soft);border-color:var(--soft)}
-.btn.danger{color:var(--berry)}
-.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-.st .uk{color:var(--mute);font-size:14px;margin-top:4px}
-.tag{display:inline-block;background:var(--lav);color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px;margin-top:8px}
-.rows .big{font-size:clamp(64px,18vw,96px);color:var(--berry)}
-.rows p{margin:0;font-weight:700;color:var(--mute)}
-details.how{margin-top:12px;border-top:2px dashed var(--line);padding-top:6px}
-details.how summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--lav);cursor:pointer}
+.meta{margin:0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
+.yarn h2{font-size:22px;font-weight:800;margin:2px 0 0}
+.lnk{border:0;background:none;color:var(--acc);font-weight:800;font-size:15px;min-height:44px;padding:0 4px}
+.yarn .lnk{margin:0 0 -10px -4px}
+.was{font-size:13px;color:var(--mute);margin:2px 0 0}
+.stl{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:12px;align-items:center;border-top:1.5px dashed var(--line);margin-top:12px;padding-top:10px}
+.stl h3{font-size:20px;font-weight:800;margin:2px 0 1px}
+.uk{margin:0;font-size:13px;color:var(--mute)}
+.tag{color:var(--acc);font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.rowb{background:var(--badge);border-radius:12px;text-align:center;padding:6px 4px;line-height:1.1}
+.rowb span{display:block;font-size:12px;color:var(--mute)}
+.rowb b{display:block;font:700 34px/1 Eczar,Georgia,serif;color:var(--acc);margin:3px 0 1px}
+.empty{text-align:center;padding:18px 8px 6px}
+.empty svg{width:84px;height:30px;color:var(--acc)}
+.empty h2{font-size:24px;margin:6px 0 4px}
+.empty p{margin:0;color:var(--mute)}
+details.how{border-bottom:1px solid var(--line);margin-top:6px}
+details.how summary{list-style:none;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:19px;font-weight:700}
 details.how summary::-webkit-details-marker{display:none}
-details.how summary::after{content:"+";font:600 26px Fredoka,sans-serif}
-details.how[open] summary::after{content:"–"}
-.steps{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.steps li{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:16px}
-.steps b{display:block;font-size:14px;color:var(--berry)}
-.src{font-size:14px;margin:10px 0 0;color:var(--mute)}
-.src a{color:var(--lav);font-weight:700}
-.empty{color:var(--mute);font-size:17px;text-align:center;padding:22px 8px}
-.undo{display:flex;justify-content:flex-end}
-
-/* log */
-.logh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:30px 0 10px;flex-wrap:wrap}
-.logh h2{font-size:28px}
-.tot{display:flex;gap:18px}
-.tot div{font-size:13px;font-weight:700;color:var(--mute)}
-.tot strong{display:block;font:600 26px Fredoka,sans-serif;color:var(--ink)}
-#log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#log li{background:var(--card);border-radius:18px;padding:10px;display:grid;grid-template-columns:30px 52px minmax(0,1fr) auto;padding-left:4px;gap:12px;align-items:center}
-#log .sw{border-radius:12px}
-#log .ed{border:0;background:none;text-align:start;padding:4px 0;min-height:44px;border-radius:10px}
-#log .t1{font-weight:800}
-#log .t2{font-size:14px;color:var(--mute)}
-#log .gr{display:flex;align-items:center;justify-content:center;min-height:52px;color:var(--mute);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}#log li.drag{opacity:.9;box-shadow:0 12px 28px -10px rgb(0 0 0/.45);position:relative;z-index:2}#log .rm{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;font-weight:700;font-size:14px;border-radius:12px}
-#log .rm.sure{background:var(--berrybg);color:#fff;padding:0 10px}
-.more{margin-top:10px;width:100%}
-.stripe{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:2px 0 12px;background:var(--soft)}
-.stripe i{display:block;height:100%}
-
-/* settings */
-dialog{border:0;padding:0;width:min(720px,100%);max-width:100%;max-height:100%;height:100%;margin:0 auto;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgb(0 0 0/.4)}
-@media(min-width:760px){dialog{height:auto;max-height:92vh;margin-top:4vh;border-radius:24px}}
-.dh{position:sticky;top:0;z-index:2;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dh h2{font-size:30px}
-.tabs{display:flex;gap:6px;padding:0 16px 10px;position:sticky;top:64px;z-index:2;background:var(--bg)}
-.tabs button{flex:1;border:0;border-radius:14px;min-height:44px;background:var(--card);font-weight:800}
-.tabs button[aria-selected=true]{background:var(--berrybg);color:#fff}
-.pane{padding:4px 16px 40px;display:grid;gap:10px}
+details.how summary small{flex:1;font-size:13px;font-weight:600;color:var(--mute)}
+details.how summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:translateY(-3px) rotate(45deg);flex:none;margin-right:6px}
+details.how[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.steps{margin:0 0 10px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1.5px dashed var(--line);font-size:15px}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--badge);color:var(--acc);font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps b{display:block;font-size:16px}
+.src{font-size:13px;margin:0 0 12px;color:var(--mute)}
+.src a{color:var(--acc);font-weight:700}
+.logh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.logh h2{font-size:22px;font-weight:700}
+.tot{font-size:13px;color:var(--mute)}
+.stripe{position:relative;display:flex;height:34px;margin:0 12px 12px;border-radius:3px;background:var(--soft)}
+.stripe:empty{display:none}
+.stripe::before,.stripe::after{content:"";position:absolute;top:1px;bottom:1px;width:10px;background:repeating-linear-gradient(to bottom,var(--seam) 0 2px,transparent 2px 5px)}
+.stripe::before{left:-11px}.stripe::after{right:-11px}
+.stripe i{display:block;height:100%;background-image:repeating-linear-gradient(60deg,rgb(255 255 255/.16) 0 2px,transparent 2px 7px),repeating-linear-gradient(-60deg,rgb(0 0 0/.14) 0 2px,transparent 2px 7px)}
+.add{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);border-radius:12px;font-weight:800;font-size:16px;margin-bottom:4px}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:grid;grid-template-columns:26px 44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+#log li.emp{display:block;text-align:center;border:1.5px dashed var(--seam);border-radius:12px;padding:12px;color:var(--mute);font-size:14px;margin-top:8px}
+#log .sw{border-radius:8px}
+#log .ed{border:0;background:none;text-align:start;padding:2px 0;min-height:44px}
+#log .t1{font-weight:800;font-size:16px}
+#log .t2,#log .t3{font-size:13px;color:var(--mute);line-height:1.3}
+#log .rm{border:0;background:transparent;color:var(--acc);min-width:44px;min-height:44px;font-weight:800;font-size:13px;border-radius:10px}
+#log .rm.sure{background:var(--acc);color:var(--btnink);padding:0 10px}
+#log .gr{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--seam);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+#log li.drag{box-shadow:0 12px 28px -10px rgb(0 0 0/.45);position:relative;z-index:2;border-radius:12px;background:var(--card)}
+.more{width:100%;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;color:var(--ink)}
+.btn.solid{background:var(--soft);border-color:var(--soft)}
+.btn.danger{color:var(--acc)}
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:100%;height:100%;margin:0 auto;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(20 10 30/.45)}
+@media(min-width:760px){dialog{height:auto;max-height:92vh;margin-top:4vh;border-radius:20px}}
+.dh{flex:none;position:relative;background:var(--bg);padding:max(18px,calc(env(safe-area-inset-top) + 10px)) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.dh::before{content:"";position:absolute;top:max(6px,env(safe-area-inset-top));left:50%;width:36px;height:4px;border-radius:2px;background:var(--seam);transform:translateX(-50%)}
+.dh h2{font-size:27px}
+.dh .icon{border:0;background:none;color:var(--acc);font-size:16px;font-weight:800;padding:0 4px}
+.in,.pane{flex:1;overflow:auto;padding:12px 16px 20px;display:grid;gap:12px;align-content:start}
+.ft{flex:none;background:var(--card);border-top:1px solid var(--line);padding:12px 16px max(10px,env(safe-area-inset-bottom));display:grid;gap:2px}
+.ft .lnk{justify-self:center}
+.tabs{flex:none;display:flex;gap:6px;padding:10px 16px 0}
+.tabs button{flex:1;border:0;border-radius:12px;min-height:44px;background:transparent;font-weight:800;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--acc)}
 .pane[hidden]{display:none}
-.hint{color:var(--mute);font-size:15px;margin:0}
-.yr{background:var(--card);border-radius:18px;padding:10px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
-.yr .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.yr label.btn{display:inline-flex;align-items:center}
-input[type=text],textarea{width:100%;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.label{font-weight:800;font-size:15px;margin:0}
+.yr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.yr .sw{margin-top:22px}
+.yr .acts{display:flex;gap:6px;flex-wrap:wrap}
+input[type=text],textarea,select{width:100%;font-size:16px;border:1px solid var(--line);background-color:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%238a5db0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
 textarea{min-height:180px;line-height:1.45}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-details.se{background:var(--card);border-radius:18px;padding:4px 12px}
+details.se{border-bottom:1px solid var(--line)}
 details.se summary{min-height:52px;display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer}
 details.se .f{display:grid;gap:8px;padding:4px 0 14px}
-details.se label{font-size:14px;font-weight:800;color:var(--mute)}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:var(--ink)!important;font-size:16px!important}
-.ck input{width:24px;height:24px;accent-color:var(--berry)}
-.box{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:10px}
-.box h3{font-size:22px}
-#sync{font-weight:700}
-#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+details.se label{font-size:13px;font-weight:700;color:var(--mute)}
+.num{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--badge);color:var(--acc);font-weight:800;font-size:14px}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:var(--ink)!important;font-size:15px!important}
+.ck input{width:22px;height:22px;accent-color:var(--acc)}
+.box{border-bottom:1px solid var(--line);padding-bottom:14px;display:grid;gap:10px}
+.box h3{font-size:19px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
 #toast.on{opacity:1}
-
-/* yarn editor */
-#ye .in{padding:4px 16px 30px;display:grid;gap:14px}
-#ye .pv{width:min(220px,60vw);margin:0 auto}
-#pe .in{padding:4px 16px 30px;display:grid;gap:12px}
+.pv{width:min(200px,55vw);margin:0 auto}
 .yg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.yg button{border:3px solid transparent;border-radius:16px;padding:0;background:none;position:relative;overflow:hidden}
-.yg button[aria-pressed=true]{border-color:var(--berry)}
-.yg b{position:absolute;left:4px;top:4px;background:rgb(255 255 255/.85);color:#2b1a22;border-radius:999px;font-size:12px;min-width:22px;padding:0 5px;line-height:20px}
-select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:48px}
-.step{display:flex;align-items:center;gap:12px}
-.step button{width:52px;height:52px;border-radius:16px;border:0;background:var(--soft);font:600 26px Fredoka,sans-serif}
-.step output{font:600 40px Fredoka,sans-serif;min-width:56px;text-align:center;color:var(--berry)}
-#peSel{font-weight:800}
+.yg button{border:2px solid transparent;border-radius:12px;padding:0;background:none;position:relative}
+.yg button[aria-pressed=true]{border-color:var(--acc)}
+.yg button[aria-pressed=true]::after{content:"✓";position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--btnink);font-size:12px;font-weight:800;display:grid;place-items:center}
+.yg b{position:absolute;left:4px;top:4px;background:#F9EFE5;color:#382B40;border-radius:6px;font-size:11px;font-weight:800;min-width:20px;padding:0 4px;line-height:18px}
+.lh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+#peSel{font-weight:800;color:var(--acc);font-size:13px}
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--acc);font:800 22px Nunito,system-ui,sans-serif}
+.step output{font:700 30px/1 Eczar,Georgia,serif;min-width:40px;text-align:center;color:var(--acc)}
 #peMv[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.rolling .die svg{animation:none}#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg{animation:none}#toast{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div><h1>Lucky Loops</h1><p id="sub">Roll for your next stripe</p></div>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M5 9c5-1 10 1 14 6M4.5 13.5c5-2 9.5 0 12 6M7.5 5.3c4 2 8 6 9.3 12.5M12.5 3.6c-1 5 1 10 6 13"/></svg></span><div class="ttl"><h1>Lucky Loops</h1><p id="sub">Roll for your next stripe</p></div>
     <button class="icon" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>Settings</button>
   </header>
 
   <section class="panel" aria-label="Roll the dice">
     <div class="dice" id="dice"></div>
-    <button id="roll">Roll dice</button>
+    <button id="roll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9zM4 7.5 12 12l8-4.5M12 12v9"/></svg>Roll dice</button>
   </section>
 
   <section class="result" id="result" aria-live="polite"></section>
@@ -166,7 +183,7 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
       <div class="tot" id="tot"></div>
     </div>
     <div class="stripe" id="stripe" aria-hidden="true"></div>
-    <button class="btn solid more" id="addPast" style="margin:0 0 12px">Add past rows</button>
+    <button class="add" id="addPast">+ Add past rows</button>
     <ul id="log"></ul>
     <button class="btn more" id="more" hidden>Show more</button>
   </section>
@@ -214,29 +231,11 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
     <input type="file" id="yeF" accept="image/*" class="vh">
     <label for="yeN" class="label" style="margin:0">Name</label>
     <input type="text" id="yeN" autocomplete="off" placeholder="Like dusty rose">
-    <button id="yeS" style="border:0;border-radius:18px;background:var(--berrybg);color:#fff;font:600 22px Fredoka,sans-serif;padding:16px">Save</button>
-  </div>
+    </div>
+  <div class="ft"><button id="yeS" class="pri">Save</button></div>
 </dialog>
 
-<dialog id="pe" aria-label="Add a past stripe">
-  <div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div>
-  <div class="in">
-    <p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p>
-    <p class="label" style="margin:0">Yarn <span id="peSel"></span></p>
-    <div class="yg" id="peY"></div>
-    <label class="label" style="margin:0" for="peS">Stitch</label>
-    <select id="peS"></select>
-    <p class="label" style="margin:0">Rows</p>
-    <div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div>
-    <div id="peMv" hidden style="display:grid;gap:6px">
-      <p class="label" style="margin:0">Position in the blanket</p>
-      <div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN" style="font-size:22px;min-width:0">Stripe 1 of 1</output><button id="peL" aria-label="Move later">+</button></div>
-      <p class="hint">Stripe 1 is the first one she made. Use − to move it earlier and + to move it later.</p>
-    </div>
-    <button id="peSave" style="border:0;border-radius:18px;background:var(--berrybg);color:#fff;font:600 22px Fredoka,sans-serif;padding:16px">Add</button>
-    <button class="btn" id="peMore" hidden>Add another</button>
-  </div>
-</dialog>
+<dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div><label class="label" for="peS">Stitch</label><select id="peS"></select><div class="fld"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
 
 <div id="toast" role="status"></div>
 
@@ -281,13 +280,7 @@ const stitchOf=n=>S.stitches[n-1];
 const yarnOfEntry=e=>yarnById(e.swaps&&e.swaps.length?e.swaps[e.swaps.length-1]:e.y);
 
 /* dice drawing */
-function dieSVG(kind,val){
-  const c={20:'var(--berry)',12:'var(--lav)',4:'var(--peach)'}[kind];
-  const v=esc(val);
-  if(kind===20)return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="${c}"/><polygon points="50,22 78,68 22,68" fill="#fff" opacity=".2"/><path d="M50 4 50 22M90 27 78 68M10 27 22 68M90 73 78 68M10 73 22 68M50 96 78 68M50 96 22 68M50 22 90 27M50 22 10 27" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/><text x="50" y="57" text-anchor="middle" font-size="${String(val).length>1?24:28}" fill="#fff">${v}</text></svg>`;
-  if(kind===12)return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 94,36 77,90 23,90 6,36" fill="${c}"/><polygon points="50,24 72,40 64,68 36,68 28,40" fill="#fff" opacity=".2"/><path d="M50 4 50 24M94 36 72 40M77 90 64 68M23 90 36 68M6 36 28 40" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><text x="50" y="57" text-anchor="middle" font-size="${String(val).length>1?24:28}" fill="#fff">${v}</text></svg>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 96,88 4,88" fill="${c}"/><path d="M50 6 50 62 4 88M50 62 96 88" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/><text x="50" y="80" text-anchor="middle" font-size="26" fill="#fff">${v}</text></svg>`;
-}
+const DIE={20:['#BC84D6','#7440A1','#41196C'],12:['#BFDAC0','#7FA88B','#355F4E'],4:['#FDE1C2','#DCA778','#9D664D']}; function dieSVG(k,val){const [l,m,d]=DIE[k],v=esc(val),id='g'+k,fs=String(val).length>1?27:31; const g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${m}"/></linearGradient></defs><ellipse cx="50" cy="97" rx="30" ry="4" fill="#2a1838" opacity=".2"/>`; const num=(x,y)=>`<text class="n" x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="#FFF5DB" stroke="${d}" stroke-width="1.4" paint-order="stroke">${v}</text>`; const sm=(x,y,t,r)=>`<text x="${x}" y="${y}" font-size="8" fill="#FFF5DB" opacity=".55" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${t}</text>`; const ln=`stroke="#fff" stroke-opacity=".38" stroke-width="1.2" fill="none" stroke-linejoin="round"`; const sw=`<path d="M33 44c8-7 22-7 30 2" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>`; if(k===20)return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,3 91,26 91,72 50,95 9,72 9,26" fill="url(#${id}a)"/><polygon points="50,21 79,68 21,68" fill="url(#${id}b)"/><path d="M50 3V21M9 26 50 21 91 26M9 26 21 68 9 72M91 26 79 68 91 72M21 68 50 95 79 68" ${ln}/>${sw}${sm(27,42,'7',-35)}${sm(73,42,'13',35)}${sm(50,86,'4',0)}${num(50,59)}</svg>`; if(k===12)return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,4 95,37 78,92 22,92 5,37" fill="url(#${id}a)"/><polygon points="50,23 73,40 64,69 36,69 27,40" fill="url(#${id}b)"/><path d="M50 4V23M95 37 73 40M78 92 64 69M22 92 36 69M5 37 27 40" ${ln}/>${sw}${sm(22,58,'9',-60)}${sm(78,58,'5',60)}${sm(50,84,'11',0)}${num(50,57)}</svg>`; return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,4 50,70 4,88" fill="url(#${id}b)"/><polygon points="50,4 96,88 50,70" fill="url(#${id}a)"/><polygon points="4,88 50,70 96,88" fill="${d}" opacity=".85"/><path d="M50 4V70M4 88 50 70 96 88" ${ln}/><path d="M44 24c-6 10-10 22-12 34" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" fill="none" stroke-linecap="round"/>${num(50,64)}</svg>`;}
 function drawDice(a,b,c){
   $('dice').innerHTML=[[20,a,'Yarn'],[12,b,'Stitch'],[4,c,'Rows']].map(([k,v,l])=>`<div class="die">${dieSVG(k,v)}<span>${l}</span></div>`).join('');
 }
@@ -296,29 +289,13 @@ function drawDice(a,b,c){
 function stepsHTML(st){
   const lines=(st.steps||'').split('\n').map(s=>s.trim()).filter(Boolean);
   if(!lines.length)return `<p class="hint" style="margin-top:6px">No steps written yet. Open Settings, then Stitches, to add how you do this one.</p><button class="btn solid" data-edit-st="${st.n}" style="margin-top:8px">Add steps</button>`;
-  const li=lines.map(l=>{const m=l.match(/^([^:]{1,24}):\s*(.+)$/);return m?`<li><b>${esc(m[1])}</b>${esc(m[2])}</li>`:`<li>${esc(l)}</li>`}).join('');
+  const li=lines.map(l=>{const m=l.match(/^([^:]{1,24}):\s*(.+)$/);return m?`<li><div><b>${esc(m[1])}</b>${esc(m[2])}</div></li>`:`<li><div>${esc(l)}</div></li>`}).join('');
   const src=st.src&&/^https:\/\//.test(st.src)?`<p class="src">From <a href="${esc(st.src)}" target="_blank" rel="noopener">${esc(st.srcName||'source')}</a></p>`:'';
   return `<ol class="steps">${li}</ol>${src}`;
 }
 
 /* result */
-function drawResult(){
-  const e=S.log[0]&&!S.log[0].past?S.log[0]:null;
-  if(!e){$('result').innerHTML=`<div class="card empty">Tap Roll to find out your next yarn, stitch and number of rows.</div>`;drawDice('?','?','?');return}
-  drawDice(e.yn,e.s,e.r);
-  const y=yarnOfEntry(e),st=stitchOf(e.s);
-  const orig=yarnById(e.y);
-  const swapped=e.swaps&&e.swaps.length?`<p class="was">Swapped in from the bin. Rolled ${esc(orig?.name||'')}.</p>`:'';
-  $('result').innerHTML=`
-  <div class="card"><p class="label">Yarn</p>
-    <div class="yarn">${sw(y,y?.name)}<div><h2><span class="num">${e.yn}</span>${esc(y?.name||'Yarn '+e.yn)}</h2>${swapped}
-    <button class="btn" id="swapB" style="margin-top:12px">Swap yarn</button></div></div></div>
-  <div class="row2">
-    <div class="card st"><p class="label">Stitch</p><h2><span class="num">${e.s}</span>${esc(st.name)}</h2>${st.uk?`<p class="uk">${esc(st.ab)} · ${esc(st.uk)}</p>`:''}${st.know?'':'<span class="tag">Still learning</span>'}</div>
-    <div class="card rows"><p class="label">Rows</p><div class="big">${e.r}</div><p>${e.r===1?'row':'rows'}</p></div>
-  </div>
-  <div class="card"><details class="how" style="margin:0;border:0;padding:0"${st.know?'':' open'}><summary>How to</summary>${stepsHTML(st)}</details></div>`;
-}
+const LOOP='<svg viewBox="0 0 84 30" aria-hidden="true"><path d="M5 22c3-15 17-15 15 0s11 14 14 0 11-14 14 0 11 14 14 0c3-9 11-11 18-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; function drawResult(){const e=S.log[0]&&!S.log[0].past?S.log[0]:null; if(!e){$('result').innerHTML=`<div class="empty">${LOOP}<h2>${S.log.length?'Ready for the next stripe':'A new blanket begins'}</h2><p>Roll to choose your ${S.log.length?'next':'first'} stripe.</p></div>`;drawDice('–','–','–');return} drawDice(e.yn,e.s,e.r); const y=yarnOfEntry(e),st=stitchOf(e.s),orig=yarnById(e.y); const swapped=e.swaps&&e.swaps.length?`<p class="was">Swapped in from the bin. Rolled ${esc(orig?.name||'')}.</p>`:''; $('result').innerHTML=`<div class="cur"><div class="yarn">${sw(y,y?.name)}<div><p class="meta">Yarn / No. ${e.yn}</p><h2>${esc(y?.name||'Yarn '+e.yn)}</h2>${swapped}<button class="lnk" id="swapB">Swap yarn</button></div></div><div class="stl"><div><p class="meta"><span>Stitch / No. ${e.s}</span>${st.know?'':'<span class="tag">Still learning</span>'}</p><h3>${esc(st.name)}</h3>${st.uk||st.ab?`<p class="uk">${esc([st.ab,st.uk].filter(Boolean).join(' · '))}</p>`:''}</div><div class="rowb"><span>Rows</span><b>${e.r}</b><span>${e.r===1?'row':'rows'}</span></div></div></div><details class="how"${st.know?'':' open'}><summary>How to<small>${esc(st.name)}${st.ab?' · '+esc(st.ab):''}</small></summary>${stepsHTML(st)}</details>`;}
 
 /* log */
 let showAll=false;
@@ -326,14 +303,14 @@ function fmt(t){const d=new Date(t);return d.toLocaleDateString(undefined,{weekd
 function drawLog(){
   const L=S.log,rows=L.reduce((a,e)=>a+e.r,0);
   $('sub').textContent=L.length?`Stripe ${L.length} · ${rows} rows so far`:'Roll for your next stripe';
-  $('tot').innerHTML=`<div><strong>${L.length}</strong>rolls</div><div><strong>${rows}</strong>rows</div>`;
-  $('stripe').innerHTML=L.slice().reverse().map(e=>`<i style="flex:${e.r};background:${esc(tintOf(yarnOfEntry(e)))}"></i>`).join('');
+  $('tot').textContent=`${L.length} ${L.length===1?'stripe':'stripes'} · ${rows} ${rows===1?'row':'rows'}`;
+  $('stripe').innerHTML=L.slice().reverse().map(e=>`<i style="flex:${e.r};background-color:${esc(tintOf(yarnOfEntry(e)))}"></i>`).join('');
   const shown=showAll?L:L.slice(0,30);
   $('log').innerHTML=shown.length?shown.map((e,i)=>{
     const y=yarnOfEntry(e),st=stitchOf(e.s),o=yarnById(e.y);
     const sw2=e.swaps&&e.swaps.length?` (swapped from ${esc(o?.name||'#'+e.yn)})`:'';
     const no=L.length-L.indexOf(e),when=e.past?'Made before the app':esc(fmt(e.t));
-    return `<li data-id="${esc(e.id)}"><span class="gr" aria-label="Hold and drag to move">${GRIP}</span>${sw(y,'')}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">#${e.yn} ${esc(y?.name||'')} · ${esc(st.name)} · ${e.r} ${e.r===1?'row':'rows'}</div><div class="t2">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li style="display:block;color:var(--mute)">No stripes yet. Roll the dice, or add the rows she's already made.</li>`;
+    return `<li data-id="${esc(e.id)}"><span class="gr" aria-label="Hold and drag to move">${GRIP}</span>${sw(y,'')}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">${esc(y?.name||'Yarn '+e.yn)}</div><div class="t2">#${e.yn} · ${esc(st.name)} · ${e.r} ${e.r===1?'row':'rows'}</div><div class="t3">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li class="emp">No stripes yet</li>`;
   $('more').hidden=showAll||L.length<=30;
 }
 function drawAll(){drawResult();drawLog()}
@@ -348,7 +325,7 @@ $('roll').addEventListener('click',()=>{
   const t0=Date.now(),dur=reduce?250:1000;
   const tick=setInterval(()=>{drawDice(rnd(20),rnd(12),rnd(4));if(Date.now()-t0>dur){clearInterval(tick);finish()}},reduce?120:80);
   function finish(){
-    panel.classList.remove('rolling');
+    panel.classList.remove('rolling');if(!reduce){panel.classList.add('landed');setTimeout(()=>panel.classList.remove('landed'),400)}
     const e={id:uid(),t:Date.now(),yn:a,y:S.yarns[a-1].id,s:b,r:c,swaps:[]};
     S.log.unshift(e);saveLocal();drawAll();pushEntry(e);
     rolling=false;$('roll').disabled=false;
@@ -369,9 +346,9 @@ $('more').addEventListener('click',()=>{showAll=true;drawLog()});
 let pe={id:null,yn:1,r:1};
 function peDraw(){
   $('peY').innerHTML=S.yarns.map(y=>`<button data-py="${y.n}" aria-pressed="${y.n===pe.yn}" aria-label="Yarn ${y.n} ${esc(y.name)}">${sw(y,'')}<b>${y.n}</b></button>`).join('');
-  $('peSel').textContent='· #'+pe.yn+' '+S.yarns[pe.yn-1].name;
+  $('peSel').textContent='No. '+pe.yn+' · '+S.yarns[pe.yn-1].name;
   $('peR').textContent=pe.r;
-  if(pe.id)$('peN').textContent='Stripe '+pe.pos+' of '+S.log.length;
+  if(pe.id){$('peN').textContent=pe.pos;$('peOf').textContent='Stripe '+pe.pos+' of '+S.log.length+' · 1 is the first'}
 }
 function openPE(id){
   const e=id&&S.log.find(x=>x.id===id);
@@ -380,7 +357,7 @@ function openPE(id){
   $('peH').textContent=e?'Fix the yarn, stitch or number of rows.':'Add stripes in the order she made them, starting with the very first one.';
   $('peS').innerHTML=S.stitches.map(t=>`<option value="${t.n}">${t.n}. ${esc(t.name)}</option>`).join('');
   $('peS').value=String(pe.s);
-  $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;
+  $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;$('peDel').hidden=!e;$('peDel').textContent='Remove stripe';delete $('peDel').dataset.sure;
   peDraw();$('pe').showModal();
 }
 $('peY').addEventListener('click',ev=>{const b=ev.target.closest('[data-py]');if(b){pe.yn=+b.dataset.py;peDraw()}});
@@ -402,7 +379,7 @@ function peSave(again){
 }
 $('peSave').addEventListener('click',()=>peSave(false));
 $('peMore').addEventListener('click',()=>peSave(true));
-$('addPast').addEventListener('click',()=>openPE(null));
+$('addPast').addEventListener('click',()=>openPE(null)); $('peDel').addEventListener('click',()=>{const b=$('peDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}const id=pe.id;S.log=S.log.filter(x=>x.id!==id);saveLocal();drawAll();dropEntry(id);$('pe').close();toast('Stripe removed')});
 
 /* photo processing */
 let lastTint=null;
@@ -451,7 +428,7 @@ $('result').addEventListener('click',ev=>{
 
 /* settings */
 function drawYarns(){
-  $('yl').innerHTML=S.yarns.map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="label" style="margin:0 0 4px;display:block">Number ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off"><div class="acts"><button class="btn" data-yp="${y.n}">New photo</button>${y.photo&&PH[y.id]?`<button class="btn" data-yr="${y.n}">Original photo</button>`:''}</div></div></div>`).join('');
+  $('yl').innerHTML=S.yarns.map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off"><div class="acts"><button class="lnk" data-yp="${y.n}">New photo</button>${y.photo&&PH[y.id]?`<button class="lnk" data-yr="${y.n}">Original photo</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
   $('sl').innerHTML=S.stitches.map(s=>`<details class="se" id="se${s.n}"${open===s.n?' open':''}><summary><span class="num">${s.n}</span>${esc(s.name)}</summary><div class="f">
