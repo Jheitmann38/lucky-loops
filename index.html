@@ -155,7 +155,7 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
 
   <section class="panel" aria-label="Roll the dice">
     <div class="dice" id="dice"></div>
-    <button id="roll">Roll the dice</button>
+    <button id="roll">Roll dice</button>
   </section>
 
   <section class="result" id="result" aria-live="polite"></section>
@@ -166,9 +166,9 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
       <div class="tot" id="tot"></div>
     </div>
     <div class="stripe" id="stripe" aria-hidden="true"></div>
-    <button class="btn solid more" id="addPast" style="margin:0 0 12px">Add rows you made before the app</button>
+    <button class="btn solid more" id="addPast" style="margin:0 0 12px">Add past rows</button>
     <ul id="log"></ul>
-    <button class="btn more" id="more" hidden>Show older rolls</button>
+    <button class="btn more" id="more" hidden>Show more</button>
   </section>
 </div>
 
@@ -195,12 +195,12 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
       <button class="btn solid" id="copyB">Copy backup</button>
       <label for="restoreT" class="hint">To restore, paste a backup here:</label>
       <textarea id="restoreT" style="min-height:100px" placeholder="Paste backup"></textarea>
-      <button class="btn" id="restoreB">Restore from backup</button>
+      <button class="btn" id="restoreB">Restore</button>
     </div>
     <div class="box">
       <h3>Start over</h3>
-      <button class="btn danger" id="clearLog">Clear roll history</button>
-      <button class="btn danger" id="resetAll">Put yarns and stitches back to the original</button>
+      <button class="btn danger" id="clearLog">Clear history</button>
+      <button class="btn danger" id="resetAll">Reset yarns and stitches</button>
     </div>
   </div>
 </dialog>
@@ -210,7 +210,7 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
   <div class="in">
     <p class="hint" id="yeH"></p>
     <div class="sw pv" id="yeP"></div>
-    <label class="btn solid" style="display:flex;justify-content:center;align-items:center" for="yeF">Take or choose a photo</label>
+    <label class="btn solid" style="display:flex;justify-content:center;align-items:center" for="yeF">Add photo</label>
     <input type="file" id="yeF" accept="image/*" class="vh">
     <label for="yeN" class="label" style="margin:0">Name</label>
     <input type="text" id="yeN" autocomplete="off" placeholder="Like dusty rose">
@@ -233,8 +233,8 @@ select{width:100%;font-size:16px;border:2px solid var(--line);background:var(--c
       <div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN" style="font-size:22px;min-width:0">Stripe 1 of 1</output><button id="peL" aria-label="Move later">+</button></div>
       <p class="hint">Stripe 1 is the first one she made. Use − to move it earlier and + to move it later.</p>
     </div>
-    <button id="peSave" style="border:0;border-radius:18px;background:var(--berrybg);color:#fff;font:600 22px Fredoka,sans-serif;padding:16px">Add stripe</button>
-    <button class="btn" id="peMore" hidden>Add and start another</button>
+    <button id="peSave" style="border:0;border-radius:18px;background:var(--berrybg);color:#fff;font:600 22px Fredoka,sans-serif;padding:16px">Add</button>
+    <button class="btn" id="peMore" hidden>Add another</button>
   </div>
 </dialog>
 
@@ -312,12 +312,12 @@ function drawResult(){
   $('result').innerHTML=`
   <div class="card"><p class="label">Yarn</p>
     <div class="yarn">${sw(y,y?.name)}<div><h2><span class="num">${e.yn}</span>${esc(y?.name||'Yarn '+e.yn)}</h2>${swapped}
-    <button class="btn" id="swapB" style="margin-top:12px">Ran out? Swap yarn</button></div></div></div>
+    <button class="btn" id="swapB" style="margin-top:12px">Swap yarn</button></div></div></div>
   <div class="row2">
     <div class="card st"><p class="label">Stitch</p><h2><span class="num">${e.s}</span>${esc(st.name)}</h2>${st.uk?`<p class="uk">${esc(st.ab)} · ${esc(st.uk)}</p>`:''}${st.know?'':'<span class="tag">Still learning</span>'}</div>
     <div class="card rows"><p class="label">Rows</p><div class="big">${e.r}</div><p>${e.r===1?'row':'rows'}</p></div>
   </div>
-  <div class="card"><details class="how" style="margin:0;border:0;padding:0"${st.know?'':' open'}><summary>How to do ${esc(st.name.toLowerCase())}</summary>${stepsHTML(st)}</details></div>`;
+  <div class="card"><details class="how" style="margin:0;border:0;padding:0"${st.know?'':' open'}><summary>How to</summary>${stepsHTML(st)}</details></div>`;
 }
 
 /* log */
@@ -380,7 +380,7 @@ function openPE(id){
   $('peH').textContent=e?'Fix the yarn, stitch or number of rows.':'Add stripes in the order she made them, starting with the very first one.';
   $('peS').innerHTML=S.stitches.map(t=>`<option value="${t.n}">${t.n}. ${esc(t.name)}</option>`).join('');
   $('peS').value=String(pe.s);
-  $('peSave').textContent=e?'Save':'Add stripe';$('peMore').hidden=!!e;$('peMv').hidden=!e;
+  $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;
   peDraw();$('pe').showModal();
 }
 $('peY').addEventListener('click',ev=>{const b=ev.target.closest('[data-py]');if(b){pe.yn=+b.dataset.py;peDraw()}});
@@ -451,7 +451,7 @@ $('result').addEventListener('click',ev=>{
 
 /* settings */
 function drawYarns(){
-  $('yl').innerHTML=S.yarns.map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="label" style="margin:0 0 4px;display:block">Number ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off"><div class="acts"><button class="btn" data-yp="${y.n}">New photo</button>${y.photo&&PH[y.id]?`<button class="btn" data-yr="${y.n}">Use original photo</button>`:''}</div></div></div>`).join('');
+  $('yl').innerHTML=S.yarns.map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="label" style="margin:0 0 4px;display:block">Number ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off"><div class="acts"><button class="btn" data-yp="${y.n}">New photo</button>${y.photo&&PH[y.id]?`<button class="btn" data-yr="${y.n}">Original photo</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
   $('sl').innerHTML=S.stitches.map(s=>`<details class="se" id="se${s.n}"${open===s.n?' open':''}><summary><span class="num">${s.n}</span>${esc(s.name)}</summary><div class="f">
@@ -483,9 +483,9 @@ $('yl').addEventListener('click',e=>{
   const p=e.target.closest('[data-yp]');if(p){openYE('edit',+p.dataset.yp);return}
   const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();pushCfg()}
 });
-function twoTap(btn,label,fn){btn.addEventListener('click',()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;fn()}else{btn.dataset.sure=1;btn.textContent='Tap again to confirm';setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label}},4000)}})}
-twoTap($('clearLog'),'Clear roll history',()=>{const ids=S.log.map(e=>e.id);S.log=[];saveLocal();drawAll();ids.forEach(dropEntry);toast('History cleared')});
-twoTap($('resetAll'),'Put yarns and stitches back to the original',()=>{const f=fresh();S.retired=S.retired.concat(S.yarns.filter(y=>!/^y\d+$/.test(y.id)));S.yarns=f.yarns;S.stitches=f.stitches;saveLocal();drawYarns();drawStitches();drawAll();pushCfg();toast('Back to the original list')});
+function twoTap(btn,label,fn){btn.addEventListener('click',()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;fn()}else{btn.dataset.sure=1;btn.textContent='Tap again';setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label}},4000)}})}
+twoTap($('clearLog'),'Clear history',()=>{const ids=S.log.map(e=>e.id);S.log=[];saveLocal();drawAll();ids.forEach(dropEntry);toast('History cleared')});
+twoTap($('resetAll'),'Reset yarns and stitches',()=>{const f=fresh();S.retired=S.retired.concat(S.yarns.filter(y=>!/^y\d+$/.test(y.id)));S.yarns=f.yarns;S.stitches=f.stitches;saveLocal();drawYarns();drawStitches();drawAll();pushCfg();toast('Back to the original list')});
 $('copyB').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied. Paste it into Notes.')}catch(e){$('restoreT').value=JSON.stringify(S);$('restoreT').select();toast('Select all in the box below and copy it')}});
 $('restoreB').addEventListener('click',()=>{
   try{const j=JSON.parse($('restoreT').value);if(!j||!Array.isArray(j.log))throw 0;S=fill(j);saveLocal();drawAll();drawYarns();drawStitches();pushCfg();S.log.forEach(pushEntry);$('restoreT').value='';toast('Backup restored')}catch(e){toast('That doesn\'t look like a backup')}
