@@ -190,6 +190,7 @@ details.imp[open]{padding-bottom:12px}
 details.imp .f{display:grid;gap:8px}
 .acts .lnk{font-size:14px}
 .mark{cursor:pointer;-webkit-user-select:none;user-select:none}
+.cr .btn.off{opacity:.45}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg,.die.spin svg{animation:none}#toast{transition:none}}
 </style>
@@ -363,7 +364,7 @@ function load(){
 }
 let A=load(),S=A.projects.find(p=>p.id===A.cur);
 let toastT;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function toast(m){const t=$('toast'),dd=[...document.querySelectorAll('dialog[open]')].pop();(dd||document.body).appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 function saveLocal(){try{localStorage.setItem(KEY2,JSON.stringify(A))}catch(e){toast('Couldn\'t save on this phone. Storage may be full.')}}
 const allCat=()=>CAT0.concat(A.cat);
 
@@ -620,10 +621,10 @@ function drawPK(){
   const q=$('pkQ').value.trim().toLowerCase();
   if(pk.mode==='cat'){
     const ks=dk(S,'s');
-    $('pkH').textContent=pk.n?`Pick a stitch for slot ${pk.n}. Stripes already made with the old one keep it.`:`Add a stitch to the first empty slot, or take one out. This project rolls a d${ks}, so it has ${ks} stitch slots.`;
+    const used=ST().filter(s=>txt(s.name)).length,full=used>=ks;$('pkH').textContent=!pk.n&&full?`All ${ks} stitch slots are full. Tap Remove on one first, then Add the one you want.`:pk.n?`Pick a stitch for slot ${pk.n}. Stripes already made with the old one keep it.`:`Add a stitch to the first empty slot, or take one out. This project rolls a d${ks}, so it has ${ks} stitch slots.`;
     const L=allCat().filter(c=>!q||(c.name+' '+(c.ab||'')).toLowerCase().includes(q));
     $('pkL').innerHTML=L.length?L.map(c=>{const at=ST().filter(s=>s.cid===c.cid).map(s=>s.n),mine=c.cid[0]==='u';
-      const btn=pk.n?`<button class="btn solid" data-cu="${esc(c.cid)}">Use</button>`:at.length?`<button class="btn in" data-cr="${esc(c.cid)}">Remove</button>`:`<button class="btn solid" data-ca="${esc(c.cid)}">Add</button>`;
+      const btn=pk.n?`<button class="btn solid" data-cu="${esc(c.cid)}">Use</button>`:at.length?`<button class="btn in" data-cr="${esc(c.cid)}">Remove</button>`:`<button class="btn solid${full?' off':''}" data-ca="${esc(c.cid)}">Add</button>`;
       return `<div class="cr"><div><b>${esc(c.name)}</b>${c.ab||c.uk?`<small>${esc([c.ab,c.uk].filter(Boolean).join(' · '))}</small>`:''}${at.length?`<small class="ins">In this project · slot ${at.join(', ')}</small>`:''}${mine?`<button class="lnk" data-cd="${esc(c.cid)}" style="min-height:36px;font-size:13px">Delete from catalog</button>`:''}</div>${btn}</div>`}).join(''):'<p class="hint">No stitches match.</p>';
   }else{
     $('pkH').textContent=`Pick a yarn for slot ${pk.n}. It's copied into this project, so changing it here won't change the other project.`;
@@ -643,7 +644,7 @@ $('pkL').addEventListener('click',ev=>{
   const t=ev.target.closest('button');if(!t)return;const d=t.dataset,cat=id=>allCat().find(c=>c.cid===id);
   if(d.cu){const c=cat(d.cu),n=pk.n;if(!c)return;freezeSt(n);S.stitches[n-1]=stFromCat(c,n);saveLocal();$('pk').close();toast(`Slot ${n} is now ${c.name}`);return}
   if(d.ca){const c=cat(d.ca);if(!c)return;const i=firstBlankSt();if(i<0){toast(`All ${dk(S,'s')} stitch slots are full. Take one out, or use a bigger stitch die.`);return}S.stitches[i]=stFromCat(c,i+1);saveLocal();drawPK();toast(`Added to slot ${i+1}`);return}
-  if(d.cr){if(!sure(t))return;ST().forEach(s=>{if(s.cid===d.cr){freezeSt(s.n);S.stitches[s.n-1]=blankS(s.n)}});saveLocal();drawPK();toast('Taken out of this project');return}
+  if(d.cr){ST().forEach(s=>{if(s.cid===d.cr){freezeSt(s.n);S.stitches[s.n-1]=blankS(s.n)}});saveLocal();drawPK();toast('Taken out of this project');return}
   if(d.cd){if(!sure(t,'Tap again to delete'))return;A.cat=A.cat.filter(c=>c.cid!==d.cd);saveLocal();drawPK();toast('Deleted from the catalog');return}
   if(d.yu){const x=pk.list[+d.yu],n=pk.n;if(!x)return;const o=S.yarns[n-1];retireY(n-1);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;saveLocal();$('pk').close();toast(`Yarn ${n} is now ${yName(x.y,n)}`)}
 });
