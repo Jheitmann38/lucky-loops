@@ -189,6 +189,7 @@ details.imp summary{min-height:48px;display:flex;align-items:center;font-weight:
 details.imp[open]{padding-bottom:12px}
 details.imp .f{display:grid;gap:8px}
 .acts .lnk{font-size:14px}
+.mark{cursor:pointer;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg,.die.spin svg{animation:none}#toast{transition:none}}
 </style>
@@ -303,6 +304,8 @@ details.imp .f{display:grid;gap:8px}
 </dialog>
 
 <dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div id="peYw" style="display:grid;gap:12px"><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div></div><div id="peSw" style="display:grid;gap:12px"><label class="label" for="peS">Stitch</label><select id="peS"></select></div><div class="fld" id="peRw"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
+
+<dialog id="adm" aria-label="Admin"><div class="dh"><h2>Admin</h2><button class="icon" id="admX">Done</button></div><div class="in"><p class="hint" id="admInfo"></p><div class="box"><h3>Backup first</h3><button class="btn solid" id="admC">Copy backup</button></div><div class="box"><h3>Reload the app</h3><p class="hint">Gets the newest version. Nothing saved is changed.</p><button class="btn" id="admR">Reload latest version</button></div><div class="box"><h3>Go back to the old save</h3><p class="hint">Rebuilds the app from the save made before projects existed. New projects, and stripes added since the update, are set aside.</p><button class="btn danger" id="admV" data-l="Go back to the old save">Go back to the old save</button></div><div class="box"><h3>Erase everything</h3><p class="hint">Deletes every project, stripe, photo and catalog stitch on this phone and starts fresh with the original yarns and stitches. Only a backup can bring it back.</p><button class="btn danger" id="admE" data-l="Erase everything">Erase everything</button></div></div></dialog>
 
 <div id="toast" role="status"></div>
 
@@ -742,6 +745,19 @@ $('restoreB').addEventListener('click',()=>{
 
 /* Markdown export of the log */
 addEventListener('claude:export',e=>e.detail.setRows('#log',S.log.map((x,i)=>{const r={Stripe:String(S.log.length-i),When:x.past?'Before the app':fmt(x.t)};if(x.yn!=null)r.Yarn='#'+x.yn+' '+yName(yarnOfEntry(x),x.yn);if(x.s!=null)r.Stitch=stName(stOfE(x),x.s);if(x.r!=null)r.Rows=String(x.r);return r})));
+
+/* hidden admin menu: tap the logo 5 times */
+let admN=0,admT=0;
+document.querySelector('.mark').addEventListener('click',()=>{const t=Date.now();admN=t-admT<1200?admN+1:1;admT=t;if(admN<5)return;admN=0;
+  let old=false;try{old=!!localStorage.getItem(KEY)}catch(e){}
+  $('admInfo').textContent=`${A.projects.length} ${A.projects.length===1?'project':'projects'} · ${A.projects.reduce((a,p)=>a+p.log.length,0)} stripes · old save ${old?'kept':'not found'}`;
+  $('admV').hidden=!old;['admV','admE'].forEach(id=>{const b=$(id);delete b.dataset.sure;b.textContent=b.dataset.l});
+  $('adm').showModal()});
+$('admX').addEventListener('click',()=>$('adm').close());
+$('admC').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(A));toast('Backup copied. Paste it into Notes.')}catch(e){toast('Couldn\'t copy here. Use Settings, then Backup.')}});
+$('admR').addEventListener('click',async()=>{try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?r='+Date.now())});
+$('admV').addEventListener('click',()=>{const b=$('admV');if(!sure(b,'Tap again to go back'))return;try{localStorage.setItem(KEY2+'.prev',localStorage.getItem(KEY2)||'')}catch(e){toast('Not enough room to set the projects aside. Copy a backup first.');return}try{localStorage.removeItem(KEY2)}catch(e){}location.reload()});
+$('admE').addEventListener('click',()=>{const b=$('admE');if(!sure(b,'Tap again to erase everything'))return;try{[KEY,KEY2,KEY2+'.prev',KEY2+'.bad'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
