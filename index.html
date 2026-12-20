@@ -160,13 +160,43 @@ details.se label{font-size:13px;font-weight:700;color:var(--mute)}
 .step button{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--acc);font:800 22px Nunito,system-ui,sans-serif}
 .step output{font:700 30px/1 Eczar,Georgia,serif;min-width:40px;text-align:center;color:var(--acc)}
 #peMv[hidden]{display:none!important}
+.pbtn{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;margin:0;max-width:100%;text-align:start;color:var(--acc);min-height:40px}
+.pbtn h1{font-size:clamp(22px,6.4vw,28px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pbtn svg{flex:none;width:18px;height:18px;margin-top:4px}
+.die span small{font-size:12px;font-weight:700;color:var(--mute);margin-left:3px}
+.stl:first-child{border-top:0;margin-top:0;padding-top:0}
+.stl.one{grid-template-columns:minmax(0,1fr)}
+#log .sw.nb{display:grid;place-items:center;background:var(--badge);color:var(--acc);font:700 20px/1 Eczar,Georgia,serif}
+.pjl{display:grid;gap:8px}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:60px}
+.pj b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj small{display:block;color:var(--mute);font-size:13px}
+.pj[aria-current=true]{border:2px solid var(--acc)}
+.pj i{font-style:normal;color:var(--acc);font-weight:800}
+.seg{display:flex;gap:6px;background:var(--soft);border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;border-radius:9px;min-height:40px;background:transparent;font-weight:800;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--acc)}
+.dr{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:center}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0 8px}
+.cr b{display:block;font-size:16px}
+.cr small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.cr .btn{min-width:84px}
+.cr .btn.in{background:var(--soft);border-color:var(--soft);color:var(--acc)}
+.cr.yp{grid-template-columns:48px minmax(0,1fr) auto}
+.ins{font-weight:800;color:var(--acc)}
+details.imp{border:1.5px dashed var(--seam);border-radius:12px;padding:0 12px}
+details.imp summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--acc)}
+details.imp[open]{padding-bottom:12px}
+details.imp .f{display:grid;gap:8px}
+.acts .lnk{font-size:14px}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg,.die.spin svg{animation:none}#toast{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M5 9c5-1 10 1 14 6M4.5 13.5c5-2 9.5 0 12 6M7.5 5.3c4 2 8 6 9.3 12.5M12.5 3.6c-1 5 1 10 6 13"/></svg></span><div class="ttl"><h1>Lucky Loops</h1><p id="sub">Roll for your next stripe</p></div>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M5 9c5-1 10 1 14 6M4.5 13.5c5-2 9.5 0 12 6M7.5 5.3c4 2 8 6 9.3 12.5M12.5 3.6c-1 5 1 10 6 13"/></svg></span><div class="ttl"><button class="pbtn" id="pBtn" aria-label="Switch project"><h1 id="pName">Lucky Loops</h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><p id="sub">Roll for your next stripe</p></div>
     <button class="icon" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>Settings</button>
   </header>
 
@@ -189,36 +219,73 @@ details.se label{font-size:13px;font-weight:700;color:var(--mute)}
   </section>
 </div>
 
+<dialog id="pj" aria-label="Projects">
+  <div class="dh"><h2>Projects</h2><button class="icon" id="pjX">Done</button></div>
+  <div class="in"><p class="hint">Each project has its own dice, yarns, stitches and stripes.</p><div class="pjl" id="pjL"></div></div>
+  <div class="ft"><button class="pri" id="pjNew">+ New project</button></div>
+</dialog>
+
+<dialog id="np" aria-label="New project">
+  <div class="dh"><h2>New project</h2><button class="icon" id="npX">Cancel</button></div>
+  <div class="in">
+    <label class="label" for="npN">Name</label>
+    <input type="text" id="npN" autocomplete="off" placeholder="Like Baby blanket">
+    <p class="label">Dice</p>
+    <p class="hint">The size of each die sets how many slots it has. A d8 stitch die means 8 stitches to roll from.</p>
+    <div id="npD" style="display:grid;gap:8px"></div>
+    <div id="npYw" style="display:grid;gap:8px"><label class="label" for="npY">Yarns start as</label><select id="npY"></select></div>
+    <div id="npSw" style="display:grid;gap:8px"><label class="label" for="npS">Stitches start as</label><select id="npS"></select></div>
+  </div>
+  <div class="ft"><button class="pri" id="npC">Create project</button></div>
+</dialog>
+
 <dialog id="set" aria-label="Settings">
   <div class="dh"><h2>Settings</h2><button class="icon" id="closeSet">Done</button></div>
   <div class="tabs" role="tablist">
+    <button role="tab" data-t="pP" aria-selected="false">Project</button>
     <button role="tab" data-t="pY" aria-selected="true">Yarns</button>
     <button role="tab" data-t="pS" aria-selected="false">Stitches</button>
     <button role="tab" data-t="pD" aria-selected="false">Backup</button>
   </div>
+  <div class="pane" id="pP" hidden>
+    <div class="box"><label class="label" for="pnI">Project name</label><input type="text" id="pnI" autocomplete="off"></div>
+    <div class="box"><h3>Dice</h3><p class="hint">Old stripes keep what was rolled. Making a die smaller hides the higher-numbered slots. They come back if you make it bigger again.</p><div id="pdE" style="display:grid;gap:8px"></div><button class="btn solid" id="pdSave">Save dice</button></div>
+    <div class="box"><h3>Delete project</h3><p class="hint" id="pDelH">Removes this project's yarns, stitches and stripes from this phone. Copy a backup first.</p><button class="btn danger" id="pDel">Delete this project</button></div>
+  </div>
   <div class="pane" id="pY">
-    <p class="hint">Tap a yarn to rename it or take a new photo. Changes save as you type.</p>
+    <p class="hint" id="ylH">Tap a yarn to rename it or take a new photo. Changes save as you type.</p>
     <div id="yl" style="display:grid;gap:8px"></div>
   </div>
   <div class="pane" id="pS" hidden>
-    <p class="hint">Write each step on its own line. Start a line with a short label and a colon, like "Row 1:", to make the label bold.</p>
+    <button class="btn solid" id="openCat">Stitch catalog: add or remove stitches</button>
+    <p class="hint" id="slH">Write each step on its own line. Start a line with a short label and a colon, like "Row 1:", to make the label bold.</p>
     <div id="sl" style="display:grid;gap:8px"></div>
   </div>
   <div class="pane" id="pD" hidden>
     <div class="box"><h3>Where it's saved</h3><p class="hint">Everything is saved on this phone. Copy a backup now and then, and paste it into Notes or text it to yourself, so nothing is lost if the phone is replaced or reset.</p></div>
     <div class="box">
       <h3>Backup</h3>
-      <p class="hint">Copy everything (yarns, stitches and every roll) and paste it into Notes to keep it safe.</p>
+      <p class="hint">Copy everything (every project, yarns, stitches, rolls and the stitch catalog) and paste it into Notes to keep it safe.</p>
       <button class="btn solid" id="copyB">Copy backup</button>
-      <label for="restoreT" class="hint">To restore, paste a backup here:</label>
+      <label for="restoreT" class="hint">To restore, paste a backup here. A backup from before projects existed is added as a new project.</label>
       <textarea id="restoreT" style="min-height:100px" placeholder="Paste backup"></textarea>
       <button class="btn" id="restoreB">Restore</button>
     </div>
     <div class="box">
-      <h3>Start over</h3>
+      <h3>Start over (this project)</h3>
       <button class="btn danger" id="clearLog">Clear history</button>
       <button class="btn danger" id="resetAll">Reset yarns and stitches</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="pk" aria-label="Pick">
+  <div class="dh"><h2 id="pkT">Stitch catalog</h2><button class="icon" id="pkX">Done</button></div>
+  <div class="in">
+    <p class="hint" id="pkH"></p>
+    <input type="text" id="pkQ" autocomplete="off" placeholder="Search">
+    <div id="pkL"></div>
+    <details class="imp" id="pkI"><summary>Add stitches from research</summary><div class="f"><p class="hint">Paste the list of stitches GPT gave you (the part in square brackets is enough).</p><textarea id="pkIT" style="min-height:120px" placeholder="Paste stitches"></textarea><button class="btn solid" id="pkIB">Add to catalog</button></div></details>
   </div>
 </dialog>
 
@@ -235,7 +302,7 @@ details.se label{font-size:13px;font-weight:700;color:var(--mute)}
   <div class="ft"><button id="yeS" class="pri">Save</button></div>
 </dialog>
 
-<dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div><label class="label" for="peS">Stitch</label><select id="peS"></select><div class="fld"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
+<dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div id="peYw" style="display:grid;gap:12px"><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div></div><div id="peSw" style="display:grid;gap:12px"><label class="label" for="peS">Stitch</label><select id="peS"></select></div><div class="fld" id="peRw"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
 
 <div id="toast" role="status"></div>
 
@@ -258,59 +325,125 @@ const DEF_ST=[
 {n:11,name:'Third loop HDC',ab:'3rd loop HDC',uk:'UK: htr in the third loop',know:true,steps:'Find it: Below the top V of each HDC, on the back, is a third horizontal bar. That\'s the third loop.\nEach row: Chain 2 and turn. Work 1 HDC into only that third loop of each stitch, leaving the top V unworked.\nLook: The unworked V\'s lie flat and make knit-like ridges on the other side.'},
 {n:12,name:'Sedge stitch',ab:'SC, HDC, DC',uk:'UK: dc, htr, tr',know:false,src:'https://daisyfarmcrafts.com/?p=418',srcName:'Daisy Farm Crafts',steps:'The cluster: SC, HDC and DC, all into the same spot.\nChain: A multiple of 3.\nRow 1: Work 1 HDC and 1 DC in the 2nd chain from the hook. *Skip 2 chains, cluster in the next chain.* Repeat until 1 chain is left. 1 SC in the last chain. Chain 1 and turn.\nRow 2: Work 1 HDC and 1 DC into the top of the first SC. *Skip 2 stitches, cluster in the next stitch (the SC of the cluster below).* Repeat across, ending with 1 SC in the last stitch. Chain 1 and turn.\nThen: Repeat row 2.'}
 ];
-const KEY='diceBlanket.v1';
+const KEY='diceBlanket.v1',KEY2='luckyLoops.v2';
+const NL=String.fromCharCode(10);
+const SIZES=[4,6,8,10,12,20];
+const USE={y:'Yarn',s:'Stitch',r:'Rows'},USEL={y:'Yarn color',s:'Stitch',r:'Rows'};
+const DEF_DICE=()=>[{k:20,u:'y'},{k:12,u:'s'},{k:4,u:'r'}];
+const isArr=Array.isArray;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n+1};
-const fresh=()=>({v:1,yarns:NAMES.map((name,i)=>({id:'y'+(i+1),n:i+1,name,photo:null})),retired:[],stitches:DEF_ST.map(s=>({...s})),log:[]});
-function fill(j){const f=fresh();if(!Array.isArray(j.yarns)||j.yarns.length!==20)j.yarns=f.yarns;if(!Array.isArray(j.retired))j.retired=[];if(!Array.isArray(j.stitches)||j.stitches.length!==12)j.stitches=f.stitches;if(!Array.isArray(j.log))j.log=[];j.v=1;return j}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')return fill(j)}catch(e){}return fresh()}
-let S=load();
+const fresh=()=>({v:1,yarns:NAMES.map((name,i)=>({id:'y'+(i+1),n:i+1,name,photo:null})),retired:[],stitches:DEF_ST.map(s=>({...s,cid:'c'+s.n})),log:[]});
+function fill(j){const f=fresh();if(!isArr(j.yarns)||j.yarns.length!==20)j.yarns=f.yarns;if(!isArr(j.retired))j.retired=[];if(!isArr(j.stitches)||j.stitches.length!==12)j.stitches=f.stitches;if(!isArr(j.log))j.log=[];j.v=1;return j}
+const EXTRA_ST=[{"name":"Waffle stitch","ab":"FPDC/DC","uk":"UK: front post treble / treble","src":"https://sarahmaker.com/crochet-waffle-stitch/","srcName":"Sarah Maker","steps":["The stitch: Alternate regular double crochet and front post double crochet to create thick, textured squares. Work front post stitches around the vertical post rather than through the top loops.","Chain: A multiple of 3 plus 2.","Row 1: DC into the third chain from the hook and every remaining chain. Turn.","Row 2: Ch 2, DC in the first stitch, then repeat FPDC in one stitch and DC in the next two stitches until two remain. Finish with FPDC and DC.","Row 3: Turn, ch 2 and DC in the first stitch. Repeat DC in one stitch and FPDC in the next two stitches until two remain, then DC in both.","Then: Alternate rows 2 and 3.","Tip: Change colors after completing a two-row repeat. Turning chains do not count as stitches."]},{"name":"Alpine stitch","ab":"SC/DC/FPDC","uk":"UK: double crochet / treble / front post treble","src":"https://littlejohnsyarn.com/crochet-alpine-stitch-pattern-great-for-blankets/","srcName":"Littlejohn’s Yarn","steps":["The stitch: Alternating raised post stitches create a textured, diamond-like surface.","Chain: Any even number.","Row 1: Make one SC per chain, beginning with the second chain from the hook.","Row 2: Turn, ch 1 and make one DC per stitch.","Row 3: Turn, ch 1 and SC across.","Row 4: Turn, ch 1 and begin with DC. Alternate FPDC around the corresponding DC two rows below and regular DC until the row ends with DC.","Row 5: Turn, ch 1 and SC across.","Row 6: Turn, ch 1 and alternate FPDC and DC, beginning and ending with FPDC. Work each post stitch around the corresponding stitch two rows below.","Then: Cycle through rows 3 to 6.","Tip: Each FPDC replaces one regular stitch rather than adding an extra stitch. Pull up taller loops to prevent puckering."]},{"name":"Basketweave stitch","ab":"FPDC/BPDC","uk":"UK: front post treble / back post treble","src":"https://www.craftsy.com/video/basket-weave-stitch","srcName":"Craftsy","steps":["The stitch: Groups of raised and recessed post stitches produce a woven checkerboard texture.","Chain: A multiple of 6 plus 3.","Row 1: Begin in the third chain from the hook and DC across. The two skipped chains count as the first DC.","Row 2: Turn and ch 2, counting it as DC. Skip the edge stitch, alternate groups of three FPDC and three BPDC, and finish with DC in the turning chain.","Row 3: Work the same sequence as row 2.","Row 4: Turn and ch 2, counting it as DC. Skip the edge stitch, alternate groups of three BPDC and three FPDC, and finish with DC in the turning chain.","Row 5: Work the same sequence as row 4.","Then: Repeat the four-row sequence from rows 2 to 5.","Tip: Four-row color bands preserve the complete woven blocks."]},{"name":"Suzette stitch","ab":"SC/DC","uk":"UK: double crochet / treble","src":"https://flossfield.com/crochet/stitches/suzette-stitch/","srcName":"Floss Field","steps":["The stitch: A single crochet and double crochet share one stitch to form a soft, pebbled texture.","Chain: An even number of at least 8 chains.","Row 1: Place SC and DC together in the second chain. Continue placing these pairs in alternate chains, reserving the last two chains for a skip and one SC.","Row 2: Turn and ch 1, then place an SC and DC pair in the first stitch. Continue alternating a skipped DC with a pair in the next SC, finishing with a skipped stitch and one SC.","Then: Repeat row 2.","Tip: The final SC keeps the edges straight, and the turning chain does not count."]},{"name":"Lemon peel stitch","ab":"SC/DC","uk":"UK: double crochet / treble","src":"https://www.hookedbyrobin.com/blog/crochet-griddle-stitch","srcName":"Hooked by Robin","steps":["The stitch: Also called griddle stitch, this pattern alternates short and tall stitches for an even, reversible texture.","Chain: A multiple of 2 plus 1.","Row 1: Starting with the second chain, make an SC in each chain.","Row 2: Turn and ch 1. Alternate SC and DC across the entire row, beginning with SC and finishing with DC.","Then: Repeat row 2, placing SC above DC and DC above SC.","Tip: Two-row stripes highlight the texture. A final SC row can even out the top edge."]},{"name":"Shell stitch","ab":"SC/5DC","uk":"UK: double crochet / five trebles","src":"https://daisyfarmcrafts.com/shell-stitch/","srcName":"Daisy Farm Crafts","steps":["The stitch: Five double crochet stitches sharing one base form a rounded fan or shell.","Chain: A multiple of 6 plus 2.","Row 1: SC in the second chain. Repeat skipping two chains, making five DC in one chain, skipping two more chains and making one SC.","Row 2: Turn and ch 3, counting it as DC, then add two DC in the first SC. Place SC in each shell's center and five DC in the intervening SC stitches, ending with three DC in the final SC.","Row 3: Turn and ch 1, then SC in the first stitch. Alternate five DC in each SC and one SC in each shell's center, finishing with SC in the top of the previous turning chain.","Then: Repeat rows 2 and 3.","Tip: Change colors between rows to emphasize the scalloped shapes."]},{"name":"Granny stripe stitch","ab":"DC3","uk":"UK: groups of three trebles","src":"https://sarahmaker.com/crochet-granny-stripe-stitch/","srcName":"Sarah Maker","steps":["The stitch: Groups of three separate DC stitches form airy, interlocking clusters.","Chain: A multiple of 3 plus 2.","Row 1: Start in the second chain and make an SC in every chain.","Row 2: Turn and ch 2, counting it as DC, then DC in the first stitch. Repeat skipping two stitches and making three DC together in the next stitch, reserving the last three stitches for two skips and two DC.","Row 3: Turn and ch 2, counting it as DC. Make three DC in every gap between groups, then DC in the previous turning chain.","Row 4: Turn and ch 2, counting it as DC, and DC in the first stitch. Make three DC in each gap between groups, finishing with two DC in the previous turning chain.","Then: Alternate rows 3 and 4.","Tip: Change colors every two rows for traditional granny stripes."]},{"name":"Herringbone half double crochet","ab":"HHDC","uk":"UK: herringbone half treble","src":"https://daisyfarmcrafts.com/herringbone-half-double-crochet/","srcName":"Daisy Farm Crafts","steps":["The stitch: Yarn over, insert the hook and draw yarn through the stitch and the first loop on the hook in one movement. Yarn over and finish through the remaining two loops.","Chain: Desired stitch count plus 2.","Row 1: Work HHDC along the chain, beginning at the third chain from the hook.","Row 2: Turn and ch 2. Make one HHDC in every stitch, starting directly at the base of the turning chain.","Then: Repeat row 2.","Tip: Keep the initial pull-through relaxed to maintain the slanted texture."]},{"name":"Herringbone double crochet","ab":"HBDC","uk":"UK: herringbone treble","src":"https://www.caabcrochet.com/herringbone-double-crochet/","srcName":"CAAB Crochet","steps":["The stitch: Yarn over, insert the hook and draw yarn through both the stitch and the first loop on the hook. Yarn over through one loop, then yarn over through both remaining loops.","Chain: Desired stitch count plus 2.","Row 1: Crochet one HBDC per chain, starting with the third chain.","Row 2: Turn, ch 2 and work HBDC across, including the first stitch.","Then: Repeat row 2 without counting the turning chain.","Tip: The taller stitches give a softer drape than standard half double crochet."]},{"name":"Extended single crochet","ab":"ESC","uk":"UK: extended double crochet","src":"https://dulcebelladesigns.com/extended-single-crochet-stitch/","srcName":"DulceBella Designs","steps":["The stitch: Insert the hook and draw up a loop, then yarn over and pass through just one loop. Yarn over again and pass through both loops.","Chain: Desired stitch count plus 1.","Row 1: Begin with the second chain and work ESC across.","Row 2: Turn, ch 1 and place an ESC in each stitch, beginning with the first.","Then: Repeat row 2.","Tip: This stitch adds height and flexibility without creating large openings."]},{"name":"Extended half double crochet","ab":"EHDC","uk":"UK: extended half treble","src":"https://dulcebelladesigns.com/extended-half-double-crochet-stitch/","srcName":"DulceBella Designs","steps":["The stitch: Yarn over, insert the hook and draw up a loop. Yarn over through one loop, then yarn over through all three remaining loops.","Chain: Desired stitch count plus 2.","Row 1: Starting with the third chain, make one EHDC in every chain.","Row 2: Turn and ch 2, then place EHDC in all stitches, including the first.","Then: Repeat row 2.","Tip: The extra loop makes the fabric slightly taller and more flexible."]},{"name":"Extended double crochet","ab":"EDC","uk":"UK: extended treble","src":"https://richtexturescrochet.com/extended-double-crochet-stitch/","srcName":"Rich Textures Crochet","steps":["The stitch: Yarn over, insert the hook and draw up a loop. Work successive yarn overs through one loop, two loops and the final two loops.","Chain: Any number of at least 4 chains.","Row 1: Work EDC into each chain from the third chain onward.","Row 2: Turn and ch 3, then work EDC in every stitch, beginning with the first.","Then: Repeat row 2 without counting the turning chain.","Tip: Use this taller stitch for lightweight, flowing stripes."]},{"name":"Crossed double crochet","ab":"XDC","uk":"UK: crossed treble","src":"https://cottoncrochetforever.com.au/crossed-double-crochet-stitch/","srcName":"Cotton Crochet Forever","steps":["The stitch: Skip one stitch and make DC in the following stitch, then reach back to DC in the skipped stitch. The resulting pair resembles an X.","Chain: A multiple of 2 plus 1.","Row 1: SC along the foundation chain, starting with the second chain.","Row 2: Turn and ch 3, counting it as DC, and skip the first stitch. Make crossed DC pairs across the interior stitches and finish with one DC.","Row 3: Turn, ch 1 and SC across, including the top of the turning chain.","Then: Alternate rows 2 and 3.","Tip: Leave the crossing stitch slightly loose to prevent the fabric from tightening."]},{"name":"Linked double crochet","ab":"LDC","uk":"UK: linked treble","src":"https://www.mooglyblog.com/linked-double-crochet/","srcName":"Moogly","steps":["The stitch: Draw up one loop through the horizontal bar of the preceding stitch and another through the next stitch. Complete the stitch with two successive yarn overs through two loops each.","Chain: Desired stitch count plus 3.","Row 1: Draw up loops from the second and fourth chains, then finish as DC. Continue making linked DC stitches through each remaining chain.","Row 2: Turn and ch 3, then draw up a loop from the second chain of the turning chain and another from the first stitch. Complete the LDC and continue linking across.","Then: Repeat row 2.","Tip: The links close the gaps between stitches, producing a relatively solid blanket."]},{"name":"Crunch stitch (treble version)","ab":"SC/TR","uk":"UK: double crochet / double treble","src":"https://daisyfarmcrafts.com/crunch-stitch/","srcName":"Daisy Farm Crafts","steps":["The stitch: Alternating short single crochets with tall treble crochets forces the taller stitches to form small raised bumps.","Chain: Any even number.","Row 1: Work SC from the second chain through the entire foundation.","Rows 2–3: Turn and ch 1 before each row, then SC in every stitch.","Row 4: Turn and ch 1. Alternate SC and TR, making sure the final stitch is SC.","Rows 5–7: Work three additional SC rows, using ch 1 to turn.","Then: Repeat rows 4 to 7.","Tip: Give the textured row a contrasting color for a distinctive stripe."]},{"name":"Iris stitch","ab":"2DC/CH1/2DC","uk":"UK: two trebles / chain one / two trebles","src":"https://ophireco.com/blogs/news/iris-stitch-crochet-pattern","srcName":"OphireCo","steps":["The stitch: An open fan consists of two DC, one chain and two more DC, all sharing the same insertion point.","Chain: A multiple of 4 plus 3.","Row 1: Make the first fan in the fifth chain from the hook. Skip three chains between fans, leaving the final two chains for one skip and one DC.","Row 2: Turn and ch 3, counting it as DC. Make a fan in the chain-one opening of every previous fan, finishing with DC in the turning chain.","Then: Repeat row 2.","Tip: The open fans create a breathable blanket with attractive color transitions."]},{"name":"Primrose stitch","ab":"SC/CH2/DC/HDC","uk":"UK: double crochet / chain two / treble / half treble","src":"https://blog.bellacococrochet.com/primrose-stitch/","srcName":"Bella Coco Crochet","steps":["The stitch: Small chain arches alternate with groups of three DC to create a floral texture.","Chain: A multiple of 3 plus 2.","Row 1: In the third chain, make SC, ch 2 and SC together. Repeat this group after skipping two chains, reserving the final two chains for one skip and HDC.","Row 2: Turn and ch 3. Fill every chain-two opening with three DC, ending with DC in the top of the initial two skipped chains.","Row 3: Turn and ch 2. Place an SC, ch 2, SC group in the middle stitch of every three-DC group, then HDC in the previous turning chain.","Then: Alternate rows 2 and 3.","Tip: Change colors before a three-DC row to highlight the flower-like groups."]},{"name":"Tulip stitch","ab":"3DC/CH2/SC","uk":"UK: three trebles / chain two / double crochet","src":"https://www.thistleberrycrochet.com/stitch-dictionary/tulip-stitch","srcName":"ThistleBerry Crochet","steps":["The stitch: A group of three DC, a chain-two arch and SC forms a small slanted shell.","Chain: A multiple of 4.","Row 1: Make three DC in the third chain, ch 2 and SC in the following chain. Repeat by skipping two chains, making three DC in the next chain, ch 2 and SC in the following chain.","Row 2: Turn and ch 2. In each chain-two opening, work three DC, ch 2 and SC.","Then: Repeat row 2, preserving the same number of groups.","Tip: Contrasting colors emphasize the angled shells."]},{"name":"Rice stitch","ab":"FPDC/BPDC/HDC","uk":"UK: front post treble / back post treble / half treble","src":"https://free-crochet-patterns.com/how-to-crochet-the-rice-stitch/","srcName":"Free Crochet Patterns","steps":["The stitch: Alternating front and back post stitches creates a small, grain-like woven texture.","Chain: A multiple of 2 plus 1.","Row 1: DC into every chain from the fourth chain onward. Count the skipped chains as the beginning DC.","Row 2: Turn and ch 2, counting it as HDC. Skip the edge stitch and alternate FPDC and BPDC over the interior stitches, ending the post sequence with FPDC and placing HDC in the turning chain.","Then: Repeat row 2.","Tip: Use relaxed tension around the posts to maintain a soft blanket."]},{"name":"Bobble stitch","ab":"BO/SC","uk":"UK: five-treble bobble / double crochet","src":"https://mariasbluecrayon.com/2022/06/crochetbobblestitch.html","srcName":"Maria’s Blue Crayon","steps":["The stitch: In one stitch, make five unfinished DC stitches, stopping each before its final pull-through. Yarn over once and draw through all six loops together.","Chain: A multiple of 4, with at least 8 chains.","Row 1: Beginning in the second chain, SC across.","Row 2: Turn and ch 1. Repeat three SC followed by one bobble, reserving the last three stitches for SC.","Rows 3–5: Work three ordinary SC rows, turning with ch 1 each time.","Then: Repeat rows 2 to 5.","Tip: Count each bobble as one stitch and push the bump toward the intended front of the blanket."]},{"name":"Puff stitch","ab":"PUFF/SC","uk":"UK: puff stitch / double crochet","src":"https://sarahmaker.com/crochet-puff-stitch/","srcName":"Sarah Maker","steps":["The stitch: Yarn over, insert the hook and draw up a long loop four times in the same stitch. Yarn over through all nine loops and secure with ch 1.","Chain: Any even number.","Row 1: SC across the foundation, starting in the second chain.","Row 2: Turn and ch 1. Alternate SC and puff stitches, beginning and ending with SC.","Row 3: Turn and ch 1, then SC into each SC and each puff top. Do not work into the puff's closing chain.","Then: Alternate rows 2 and 3.","Tip: Draw every puff loop up to the same height for uniform texture."]},{"name":"Mini bean stitch","ab":"MB","uk":"UK: mini bean stitch","src":"https://www.hookedbyrobin.com/blog/crochet-mini-bean-stitch","srcName":"Hooked by Robin","steps":["The stitch: Insert the hook and draw up a loop, then yarn over and draw up another loop from the same stitch. Yarn over through all four loops and ch 1 to close.","Chain: A multiple of 2 plus 1.","Row 1: Make a mini bean in the third chain. Skip alternate chains, placing a mini bean in each remaining chain.","Row 2: Turn and ch 1. Work one mini bean into the side opening of each previous mini bean.","Then: Repeat row 2, keeping the number of beans constant.","Tip: This stitch is also called Elizabeth stitch and produces an attractive reversible texture."]},{"name":"Boxed block stitch","ab":"SC/CH3/5DC","uk":"UK: double crochet / chain three / five trebles","src":"https://daisyfarmcrafts.com/box-block-stitch/","srcName":"Daisy Farm Crafts","steps":["The stitch: Wide double crochet blocks alternate with a supporting row of single crochets and chain arches.","Chain: A multiple of 5 plus 3.","Row 1: Work SC across, starting with the second chain.","Row 2: Turn and ch 1, then SC in the first two stitches. Repeat ch 3, skip three stitches and SC in the following two stitches.","Row 3: Turn and ch 3, counting it as DC. Place five DC in every chain-three opening, finishing with one DC in the last stitch.","Then: Alternate rows 2 and 3.","Tip: Use different colors for the block rows and supporting rows to create contrasting outlines."]},{"name":"Wide half double crochet cluster","ab":"WHDC-CL","uk":"UK: wide half treble cluster","src":"https://daisyfarmcrafts.com/wide-half-double-crochet-cluster/","srcName":"Daisy Farm Crafts","steps":["The stitch: Yarn over and draw up a loop twice through the same insertion point. Yarn over once more to close all five loops together.","Chain: Desired stitch count plus 2.","Row 1: Start in the third chain and make one cluster per chain.","Row 2: Turn and ch 2, then place a cluster between each neighboring pair of stitch posts. Finish with a cluster between the final post and the previous turning chain.","Then: Repeat row 2.","Tip: Work between posts rather than into their top loops for the distinctive wide texture."]},{"name":"Back loop single crochet ribbing","ab":"BLO SC","uk":"UK: back loop only double crochet","src":"https://daisyfarmcrafts.com/single-crochet-back-loop/","srcName":"Daisy Farm Crafts","steps":["The stitch: Working SC through only the back loop leaves the front loop exposed, creating horizontal ridges.","Chain: Desired stitch count plus 1.","Row 1: Starting with the second chain, work SC across the foundation.","Row 2: Turn and ch 1, then make one SC through the back loop of every stitch.","Then: Repeat row 2.","Tip: Two-row color bands accentuate the ribbing while keeping the fabric reversible."]}];
+const CAT0=DEF_ST.map(s=>({...s,cid:'c'+s.n})).concat(EXTRA_ST.map((s,i)=>({...s,know:false,steps:s.steps.join(NL),cid:'c'+(13+i)})));
+
+/* projects data */
+const dk=(P,u)=>{const d=P.dice.find(x=>x.u===u);return d?d.k:0};
+const blankY=n=>({id:uid(),n,name:'',photo:null});
+const blankS=n=>({n,name:'',ab:'',uk:'',know:false,steps:''});
+const txt=s=>String(s??'').trim();
+function stFromCat(c,n){const s={n,name:String(c.name||''),ab:String(c.ab||''),uk:String(c.uk||''),know:!!c.know,steps:String(c.steps||''),cid:c.cid};if(typeof c.src==='string'&&/^https:\/\//.test(c.src)){s.src=c.src;s.srcName=String(c.srcName||'source')}return s}
+function ensure(P){const ky=dk(P,'y'),ks=dk(P,'s');while(P.yarns.length<ky)P.yarns.push(blankY(P.yarns.length+1));while(P.stitches.length<ks)P.stitches.push(blankS(P.stitches.length+1));P.yarns.forEach((y,i)=>y.n=i+1);P.stitches.forEach((s,i)=>s.n=i+1);return P}
+const okDice=d=>isArr(d)&&d.length>=2&&d.length<=3&&d.every(x=>x&&SIZES.includes(x.k)&&USE[x.u])&&new Set(d.map(x=>x.u)).size===d.length;
+function normP(p,i){if(!p||typeof p!=='object'||isArr(p))p={};const P={...p};P.id=typeof p.id==='string'&&p.id?p.id:uid();P.name=typeof p.name==='string'&&p.name.trim()?p.name:'Project '+(i+1);P.dice=okDice(p.dice)?p.dice.map(x=>({k:x.k,u:x.u})):DEF_DICE();['yarns','retired','stitches','log'].forEach(k=>{if(!isArr(P[k]))P[k]=[]});P.yarns=P.yarns.map((y,j)=>y&&typeof y==='object'?y:blankY(j+1));P.stitches=P.stitches.map((s,j)=>s&&typeof s==='object'?s:blankS(j+1));P.log=P.log.filter(e=>e&&typeof e==='object');return ensure(P)}
+function normApp(a){if(!a||!isArr(a.projects)||!a.projects.length)throw new Error('bad');const seen=new Set();const projects=a.projects.map((p,i)=>{const P=normP(p,i);if(seen.has(P.id))P.id=uid();seen.add(P.id);return P});const cat=isArr(a.cat)?a.cat.filter(c=>c&&typeof c.name==='string'&&c.name.trim()).map(c=>({...c,cid:typeof c.cid==='string'&&c.cid[0]==='u'?c.cid:'u'+uid()})):[];return{v:2,cur:projects.some(p=>p.id===a.cur)?a.cur:projects[0].id,projects,cat}}
+function fromV1(j,name){fill(j);return normP({id:uid(),name,dice:DEF_DICE(),yarns:j.yarns,retired:j.retired,stitches:j.stitches.map((s,i)=>s&&typeof s==='object'&&!s.cid&&DEF_ST[i]&&s.name===DEF_ST[i].name?{...s,cid:'c'+(i+1)}:s),log:j.log,init:'blanket'},0)}
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY2)}catch(e){}
+  if(raw){try{return normApp(JSON.parse(raw))}catch(e){try{localStorage.setItem(KEY2+'.bad',raw)}catch(x){}}}
+  let j=null;try{j=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  const P=fromV1(j&&typeof j==='object'&&!isArr(j)?j:fresh(),'Dice blanket');
+  return{v:2,cur:P.id,projects:[P],cat:[]};
+}
+let A=load(),S=A.projects.find(p=>p.id===A.cur);
 let toastT;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Couldn\'t save on this phone. Storage may be full.')}}
+function saveLocal(){try{localStorage.setItem(KEY2,JSON.stringify(A))}catch(e){toast('Couldn\'t save on this phone. Storage may be full.')}}
+const allCat=()=>CAT0.concat(A.cat);
 
+const Y=()=>S.yarns.slice(0,dk(S,'y'));
+const ST=()=>S.stitches.slice(0,dk(S,'s'));
 const yarnById=id=>S.yarns.find(y=>y.id===id)||S.retired.find(y=>y.id===id)||null;
 const okSrc=s=>typeof s==='string'&&(/^data:image\/(jpeg|png|webp);base64,/.test(s)||/^\/_blob\//.test(s)||/^https:\/\//.test(s));
-const photoOf=y=>y?(okSrc(y.photo)?y.photo:(PH[y.id]||null)):null;
-const tintOf=y=>!y?'#d9b8c4':(y.tint&&/^#[0-9a-f]{6}$/i.test(y.tint)?y.tint:(/^y\d+$/.test(y.id)?TINT[+y.id.slice(1)-1]:'#d9b8c4'));
-const sw=(y,alt)=>{const p=photoOf(y);return `<div class="sw" style="background-color:${esc(tintOf(y))}">${p?`<img src="${esc(p)}" alt="${esc(alt||'')}">`:''}</div>`};
-const stitchOf=n=>S.stitches[n-1];
+const phOf=y=>PH[y.ph||y.id]||null;
+const photoOf=y=>y?(okSrc(y.photo)?y.photo:phOf(y)):null;
+const tintOf=y=>{if(!y)return'#d9b8c4';if(y.tint&&/^#[0-9a-f]{6}$/i.test(y.tint))return y.tint;const k=y.ph||y.id;return /^y\d+$/.test(k)&&TINT[+k.slice(1)-1]?TINT[+k.slice(1)-1]:'#d9b8c4'};
+const isSet=y=>!!(y&&(txt(y.name)||photoOf(y)));
+const sw=(y,alt)=>{if(!isSet(y))return '<div class="sw"></div>';const p=photoOf(y);return `<div class="sw" style="background-color:${esc(tintOf(y))}">${p?`<img src="${esc(p)}" alt="${esc(alt||'')}">`:''}</div>`};
+const yName=(y,n)=>y&&txt(y.name)?y.name:'Yarn '+n;
+const stName=(st,n)=>st&&txt(st.name)?st.name:'Stitch '+n;
+const stOfE=e=>e.sx?{...blankS(e.s),...e.sx,n:e.s}:(S.stitches[e.s-1]||blankS(e.s));
 const yarnOfEntry=e=>yarnById(e.swaps&&e.swaps.length?e.swaps[e.swaps.length-1]:e.y);
+const valOf=(e,u)=>u==='y'?e.yn:u==='s'?e.s:e.r;
+function freezeSt(n,o){o=o||S.stitches[n-1];if(!o||!txt(o.name))return;const sx={name:o.name,ab:o.ab||'',uk:o.uk||'',know:!!o.know,steps:o.steps||''};if(o.src){sx.src=o.src;sx.srcName=o.srcName||''}S.log.forEach(e=>{if(e.s===n&&!e.sx)e.sx=sx})}
+function retireY(i){const o=S.yarns[i];if(isSet(o)&&S.log.some(e=>e.y===o.id||(e.swaps||[]).includes(o.id))&&!S.retired.some(r=>r.id===o.id))S.retired.push(o)}
+function copyYarn(y,n){const c={id:uid(),n,name:y.name||'',photo:okSrc(y.photo)?y.photo:null,tint:tintOf(y)};if(!c.photo&&phOf(y))c.ph=y.ph||y.id;return c}
+function sure(b,msg){if(b.dataset.sure){delete b.dataset.sure;return true}const t=b.textContent;b.dataset.sure=1;b.textContent=msg||'Tap again';setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=t}},3500);return false}
 
 /* dice drawing */
-const DIE={20:['#BC84D6','#7440A1','#41196C'],12:['#BFDAC0','#7FA88B','#355F4E'],4:['#FDE1C2','#DCA778','#9D664D']}; function dieSVG(k,val){const [l,m,d]=DIE[k],v=esc(val),id='g'+k,fs=String(val).length>1?27:31; const g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${m}"/></linearGradient></defs><ellipse cx="50" cy="97" rx="30" ry="4" fill="#2a1838" opacity=".2"/>`; const num=(x,y)=>`<text class="n" x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="#FFF5DB" stroke="${d}" stroke-width="1.4" paint-order="stroke">${v}</text>`; const sm=(x,y,t,r)=>`<text x="${x}" y="${y}" font-size="8" fill="#FFF5DB" opacity=".55" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${t}</text>`; const ln=`stroke="#fff" stroke-opacity=".38" stroke-width="1.2" fill="none" stroke-linejoin="round"`; const sw=`<path d="M33 44c8-7 22-7 30 2" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>`; if(k===20)return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,3 91,26 91,72 50,95 9,72 9,26" fill="url(#${id}a)"/><polygon points="50,21 79,68 21,68" fill="url(#${id}b)"/><path d="M50 3V21M9 26 50 21 91 26M9 26 21 68 9 72M91 26 79 68 91 72M21 68 50 95 79 68" ${ln}/>${sw}${sm(27,42,'7',-35)}${sm(73,42,'13',35)}${sm(50,86,'4',0)}${num(50,59)}</svg>`; if(k===12)return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,4 95,37 78,92 22,92 5,37" fill="url(#${id}a)"/><polygon points="50,23 73,40 64,69 36,69 27,40" fill="url(#${id}b)"/><path d="M50 4V23M95 37 73 40M78 92 64 69M22 92 36 69M5 37 27 40" ${ln}/>${sw}${sm(22,58,'9',-60)}${sm(78,58,'5',60)}${sm(50,84,'11',0)}${num(50,57)}</svg>`; return `<svg viewBox="0 0 100 100" aria-hidden="true">${g}<polygon points="50,4 50,70 4,88" fill="url(#${id}b)"/><polygon points="50,4 96,88 50,70" fill="url(#${id}a)"/><polygon points="4,88 50,70 96,88" fill="${d}" opacity=".85"/><path d="M50 4V70M4 88 50 70 96 88" ${ln}/><path d="M44 24c-6 10-10 22-12 34" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" fill="none" stroke-linecap="round"/>${num(50,64)}</svg>`;}
-function drawDice(a,b,c){
-  $('dice').innerHTML=[[20,a,'Yarn'],[12,b,'Stitch'],[4,c,'Rows']].map(([k,v,l])=>`<button class="die" data-k="${k}" aria-label="Roll only the ${l.toLowerCase()} die">${dieSVG(k,v)}<span>${l}</span></button>`).join('');
+const DIE={y:['#BC84D6','#7440A1','#41196C'],s:['#BFDAC0','#7FA88B','#355F4E'],r:['#FDE1C2','#DCA778','#9D664D']};
+function dieSVG(k,u,val,ix){const [l,m,d]=DIE[u],v=esc(val),id='g'+ix+u,fs=String(val).length>1?27:31; const g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${m}"/></linearGradient></defs><ellipse cx="50" cy="97" rx="30" ry="4" fill="#2a1838" opacity=".2"/>`; const num=(x,y)=>`<text class="n" x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="#FFF5DB" stroke="${d}" stroke-width="1.4" paint-order="stroke">${v}</text>`; const sm=(x,y,t,r)=>`<text x="${x}" y="${y}" font-size="8" fill="#FFF5DB" opacity=".55" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${t}</text>`; const ln=`stroke="#fff" stroke-opacity=".38" stroke-width="1.2" fill="none" stroke-linejoin="round"`; const hl=`<path d="M33 44c8-7 22-7 30 2" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>`; const o=`<svg viewBox="0 0 100 100" aria-hidden="true">${g}`;
+ if(k===20)return `${o}<polygon points="50,3 91,26 91,72 50,95 9,72 9,26" fill="url(#${id}a)"/><polygon points="50,21 79,68 21,68" fill="url(#${id}b)"/><path d="M50 3V21M9 26 50 21 91 26M9 26 21 68 9 72M91 26 79 68 91 72M21 68 50 95 79 68" ${ln}/>${hl}${sm(27,42,'7',-35)}${sm(73,42,'13',35)}${sm(50,86,'4',0)}${num(50,59)}</svg>`;
+ if(k===12)return `${o}<polygon points="50,4 95,37 78,92 22,92 5,37" fill="url(#${id}a)"/><polygon points="50,23 73,40 64,69 36,69 27,40" fill="url(#${id}b)"/><path d="M50 4V23M95 37 73 40M78 92 64 69M22 92 36 69M5 37 27 40" ${ln}/>${hl}${sm(22,58,'9',-60)}${sm(78,58,'5',60)}${sm(50,84,'11',0)}${num(50,57)}</svg>`;
+ if(k===10)return `${o}<polygon points="50,3 94,42 50,94 6,42" fill="url(#${id}a)"/><polygon points="50,18 76,46 50,68 24,46" fill="url(#${id}b)"/><path d="M50 3V18M6 42 24 46M94 42 76 46M50 94V68M24 46 50 68 76 46 50 18Z" ${ln}/>${sm(24,64,'3',-40)}${sm(76,64,'7',40)}${num(50,56)}</svg>`;
+ if(k===8)return `${o}<polygon points="50,3 93,50 50,95 7,50" fill="url(#${id}a)"/><polygon points="50,3 80,64 20,64" fill="url(#${id}b)"/><path d="M50 3 20 64 80 64Z M7 50 20 64M93 50 80 64M20 64 50 95 80 64" ${ln}/>${num(50,55)}</svg>`;
+ if(k===6)return `${o}<rect x="12" y="10" width="76" height="76" rx="15" fill="url(#${id}a)"/><rect x="19" y="17" width="62" height="62" rx="10" fill="url(#${id}b)"/><path d="M27 30c8-6 22-7 32-2" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>${num(50,59)}</svg>`;
+ return `${o}<polygon points="50,4 50,70 4,88" fill="url(#${id}b)"/><polygon points="50,4 96,88 50,70" fill="url(#${id}a)"/><polygon points="4,88 50,70 96,88" fill="${d}" opacity=".85"/><path d="M50 4V70M4 88 50 70 96 88" ${ln}/><path d="M44 24c-6 10-10 22-12 34" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" fill="none" stroke-linecap="round"/>${num(50,64)}</svg>`;}
+function drawDice(vals){
+  const D=S.dice;$('dice').style.gridTemplateColumns=`repeat(${D.length},minmax(0,1fr))`;
+  $('dice').innerHTML=D.map((d,i)=>`<button class="die" data-i="${i}" aria-label="Roll only the ${USE[d.u].toLowerCase()} die">${dieSVG(d.k,d.u,vals&&vals[i]!=null?vals[i]:'–',i)}<span>${USE[d.u]}<small>d${d.k}</small></span></button>`).join('');
 }
 
 /* steps */
-function stepsHTML(st){
-  const lines=(st.steps||'').split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!lines.length)return `<p class="hint" style="margin-top:6px">No steps written yet. Open Settings, then Stitches, to add how you do this one.</p><button class="btn solid" data-edit-st="${st.n}" style="margin-top:8px">Add steps</button>`;
+function stepsHTML(st,n){
+  if(!txt(st.name))return `<p class="hint" style="margin-top:6px">Stitch slot ${n} is empty. Pick a stitch from the catalog or write your own.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><button class="btn solid" data-pick-st="${n}">Pick from catalog</button><button class="btn" data-edit-st="${n}">Write my own</button></p>`;
+  const lines=(st.steps||'').split(NL).map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)return `<p class="hint" style="margin-top:6px">No steps written yet. Open Settings, then Stitches, to add how you do this one.</p><button class="btn solid" data-edit-st="${n}" style="margin:8px 0 12px">Add steps</button>`;
   const li=lines.map(l=>{const m=l.match(/^([^:]{1,24}):\s*(.+)$/);return m?`<li><div><b>${esc(m[1])}</b>${esc(m[2])}</div></li>`:`<li><div>${esc(l)}</div></li>`}).join('');
   const src=st.src&&/^https:\/\//.test(st.src)?`<p class="src">From <a href="${esc(st.src)}" target="_blank" rel="noopener">${esc(st.srcName||'source')}</a></p>`:'';
   return `<ol class="steps">${li}</ol>${src}`;
 }
 
 /* result */
-const LOOP='<svg viewBox="0 0 84 30" aria-hidden="true"><path d="M5 22c3-15 17-15 15 0s11 14 14 0 11-14 14 0 11 14 14 0c3-9 11-11 18-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; function drawResult(){const e=S.log[0]&&!S.log[0].past?S.log[0]:null; if(!e){$('result').innerHTML=`<div class="empty">${LOOP}<h2>${S.log.length?'Ready for the next stripe':'A new blanket begins'}</h2><p>Roll to choose your ${S.log.length?'next':'first'} stripe.</p></div>`;drawDice('–','–','–');return} drawDice(e.yn,e.s,e.r); const y=yarnOfEntry(e),st=stitchOf(e.s),orig=yarnById(e.y); const swapped=e.swaps&&e.swaps.length?`<p class="was">Swapped in from the bin. Rolled ${esc(orig?.name||'')}.</p>`:''; $('result').innerHTML=`<div class="cur"><div class="yarn">${sw(y,y?.name)}<div><p class="meta">Yarn / No. ${e.yn}</p><h2>${esc(y?.name||'Yarn '+e.yn)}</h2>${swapped}<button class="lnk" id="swapB">Swap yarn</button></div></div><div class="stl"><div><p class="meta"><span>Stitch / No. ${e.s}</span>${st.know?'':'<span class="tag">Still learning</span>'}</p><h3>${esc(st.name)}</h3>${st.uk||st.ab?`<p class="uk">${esc([st.ab,st.uk].filter(Boolean).join(' · '))}</p>`:''}</div><div class="rowb"><span>Rows</span><b>${e.r}</b><span>${e.r===1?'row':'rows'}</span></div></div></div><details class="how"${st.know?'':' open'}><summary>How to<small>${esc(st.name)}${st.ab?' · '+esc(st.ab):''}</small></summary>${stepsHTML(st)}</details>`;}
+const LOOP='<svg viewBox="0 0 84 30" aria-hidden="true"><path d="M5 22c3-15 17-15 15 0s11 14 14 0 11-14 14 0 11 14 14 0c3-9 11-11 18-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function drawResult(){
+  const e=S.log[0]&&!S.log[0].past?S.log[0]:null;
+  if(!e){$('result').innerHTML=`<div class="empty">${LOOP}<h2>${S.log.length?'Ready for the next stripe':'A new blanket begins'}</h2><p>Roll to choose your ${S.log.length?'next':'first'} stripe.</p></div>`;drawDice(null);return}
+  drawDice(S.dice.map(d=>valOf(e,d.u)));
+  let h='';
+  if(e.yn!=null){const y=yarnOfEntry(e),orig=yarnById(e.y),set=isSet(y);
+    const swapped=e.swaps&&e.swaps.length?`<p class="was">Swapped in from the bin. Rolled ${esc(orig?.name||'')}.</p>`:'';
+    h+=`<div class="yarn">${sw(y,y?.name)}<div><p class="meta">Yarn / No. ${e.yn}</p><h2>${esc(yName(y,e.yn))}</h2>${set?'':'<p class="was">This yarn slot isn\'t set up yet.</p>'}${swapped}${e.yn<=dk(S,'y')?`<button class="lnk" id="swapB">${set?'Swap yarn':'Set up yarn'}</button>`:''}</div></div>`}
+  const st=e.s!=null?stOfE(e):null;
+  if(st||e.r!=null){
+    const left=st?`<div><p class="meta"><span>Stitch / No. ${e.s}</span>${st.know||!txt(st.name)?'':'<span class="tag">Still learning</span>'}</p><h3>${esc(stName(st,e.s))}</h3>${st.uk||st.ab?`<p class="uk">${esc([st.ab,st.uk].filter(Boolean).join(' · '))}</p>`:''}</div>`:`<div><p class="meta">Rows</p><h3>Work ${e.r} ${e.r===1?'row':'rows'}</h3></div>`;
+    h+=`<div class="stl${e.r!=null?'':' one'}">${left}${e.r!=null?`<div class="rowb"><span>Rows</span><b>${e.r}</b><span>${e.r===1?'row':'rows'}</span></div>`:''}</div>`}
+  $('result').innerHTML=`<div class="cur">${h}</div>`+(st?`<details class="how"${st.know&&txt(st.name)?'':' open'}><summary>How to<small>${esc(stName(st,e.s))}${st.ab?' · '+esc(st.ab):''}</small></summary>${stepsHTML(st,e.s)}</details>`:'');
+}
 
 /* log */
 let showAll=false;
 function fmt(t){const d=new Date(t);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
+function lines(e){const y=e.yn!=null?yarnOfEntry(e):null,st=e.s!=null?stOfE(e):null;const rw=e.r!=null?`${e.r} ${e.r===1?'row':'rows'}`:null;
+  if(e.yn!=null)return[yName(y,e.yn),['#'+e.yn,st?stName(st,e.s):null,rw].filter(Boolean).join(' · ')];
+  if(st)return[stName(st,e.s),['No. '+e.s,rw].filter(Boolean).join(' · ')];
+  return[rw||'Stripe',''];}
 function drawLog(){
-  const L=S.log,rows=L.reduce((a,e)=>a+e.r,0);
-  $('sub').textContent=L.length?`Stripe ${L.length} · ${rows} rows so far`:'Roll for your next stripe';
-  $('tot').textContent=`${L.length} ${L.length===1?'stripe':'stripes'} · ${rows} ${rows===1?'row':'rows'}`;
-  $('stripe').innerHTML=L.slice().reverse().map(e=>`<i style="flex:${e.r};background-color:${esc(tintOf(yarnOfEntry(e)))}"></i>`).join('');
+  const L=S.log,anyR=L.some(e=>e.r!=null),rows=L.reduce((a,e)=>a+(e.r||0),0);
+  $('pName').textContent=S.name;
+  $('sub').textContent=L.length?`Stripe ${L.length}${anyR?` · ${rows} ${rows===1?'row':'rows'} so far`:''}`:'Roll for your next stripe';
+  $('tot').textContent=`${L.length} ${L.length===1?'stripe':'stripes'}${anyR?` · ${rows} ${rows===1?'row':'rows'}`:''}`;
+  $('stripe').innerHTML=L.slice().reverse().map((e,i)=>`<i style="flex:${e.r||1};background-color:${e.yn!=null?esc(tintOf(yarnOfEntry(e))):(i%2?'var(--seam)':'var(--acc)')}"></i>`).join('');
   const shown=showAll?L:L.slice(0,30);
-  $('log').innerHTML=shown.length?shown.map((e,i)=>{
-    const y=yarnOfEntry(e),st=stitchOf(e.s),o=yarnById(e.y);
+  $('log').innerHTML=shown.length?shown.map(e=>{
+    const o=e.yn!=null?yarnById(e.y):null,[t1,t2]=lines(e);
     const sw2=e.swaps&&e.swaps.length?` (swapped from ${esc(o?.name||'#'+e.yn)})`:'';
     const no=L.length-L.indexOf(e),when=e.past?'Made before the app':esc(fmt(e.t));
-    return `<li data-id="${esc(e.id)}"><span class="gr" aria-label="Hold and drag to move">${GRIP}</span>${sw(y,'')}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">${esc(y?.name||'Yarn '+e.yn)}</div><div class="t2">#${e.yn} · ${esc(st.name)} · ${e.r} ${e.r===1?'row':'rows'}</div><div class="t3">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li class="emp">No stripes yet</li>`;
+    const pic=e.yn!=null?sw(yarnOfEntry(e),''):`<div class="sw nb">${e.s!=null?e.s:(e.r??'')}</div>`;
+    return `<li data-id="${esc(e.id)}"><span class="gr" aria-label="Hold and drag to move">${GRIP}</span>${pic}<button class="ed" data-ed="${esc(e.id)}" aria-label="Edit stripe ${no}"><div class="t1">${esc(t1)}</div>${t2?`<div class="t2">${esc(t2)}</div>`:''}<div class="t3">Stripe ${no} · ${when}${sw2}</div></button><button class="rm" data-rm="${esc(e.id)}" aria-label="Remove stripe ${no}">Remove</button></li>`}).join(''):`<li class="emp">No stripes yet</li>`;
   $('more').hidden=showAll||L.length<=30;
 }
 function drawAll(){drawResult();drawLog()}
@@ -320,42 +453,49 @@ let rolling=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('roll').addEventListener('click',()=>{
   if(rolling)return;rolling=true;$('solo').hidden=true;$('roll').disabled=true;
-  const a=rnd(20),b=rnd(12),c=rnd(4);
+  const D=S.dice,vals=D.map(d=>rnd(d.k));
   const panel=$('dice').parentElement;panel.classList.add('rolling');
   const t0=Date.now(),dur=reduce?250:1000;
-  const tick=setInterval(()=>{drawDice(rnd(20),rnd(12),rnd(4));if(Date.now()-t0>dur){clearInterval(tick);finish()}},reduce?120:80);
+  const tick=setInterval(()=>{drawDice(D.map(d=>rnd(d.k)));if(Date.now()-t0>dur){clearInterval(tick);finish()}},reduce?120:80);
   function finish(){
     panel.classList.remove('rolling');if(!reduce){panel.classList.add('landed');setTimeout(()=>panel.classList.remove('landed'),400)}
-    const e={id:uid(),t:Date.now(),yn:a,y:S.yarns[a-1].id,s:b,r:c,swaps:[]};
-    S.log.unshift(e);saveLocal();drawAll();pushEntry(e);
+    const e={id:uid(),t:Date.now(),swaps:[]};
+    D.forEach((d,i)=>{const v=vals[i];if(d.u==='y'){e.yn=v;e.y=S.yarns[v-1].id}else if(d.u==='s')e.s=v;else e.r=v});
+    S.log.unshift(e);saveLocal();drawAll();
     rolling=false;$('roll').disabled=false;
     try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}
   }
 });
 
-const GRIP='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';let dg=null;const LG=$('log');LG.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.gr');if(!h)return;ev.preventDefault();const li=h.closest('li');dg={li,before:[...LG.children].map(x=>x.dataset.id).join()};li.classList.add('drag');try{LG.setPointerCapture(ev.pointerId)}catch(x){}});LG.addEventListener('pointermove',ev=>{if(!dg)return;ev.preventDefault();const y=ev.clientY;if(y<40)scrollBy(0,-6);else if(y>innerHeight-40)scrollBy(0,6);let nx=null;for(const it of LG.children){if(it===dg.li)continue;const r=it.getBoundingClientRect();if(y<r.top+r.height/2){nx=it;break}}if(nx!==dg.li.nextSibling)LG.insertBefore(dg.li,nx)});const dEnd=()=>{if(!dg)return;const ids=[...LG.children].map(x=>x.dataset.id).filter(Boolean);const moved=ids.join()!==dg.before;dg.li.classList.remove('drag');dg=null;if(!moved)return;const sy=scrollY,f0=S.log[0];const top=ids.map(id=>S.log.find(e=>e.id===id)).filter(Boolean);S.log=top.concat(S.log.filter(e=>!ids.includes(e.id)));saveLocal();drawLog();if(S.log[0]!==f0)drawResult();scrollTo(0,sy);toast('Stripe moved')};LG.addEventListener('pointerup',dEnd);LG.addEventListener('pointercancel',dEnd); $('dice').addEventListener('click',ev=>{const b=ev.target.closest('.die');if(!b||rolling||b.classList.contains('spin'))return;const k=+b.dataset.k,n=rnd(k),tx=()=>b.querySelector('text.n');b.classList.add('spin');const tk=setInterval(()=>{const t=tx();if(t)t.textContent=rnd(k)},90);setTimeout(()=>{clearInterval(tk);const t=tx();if(t)t.textContent=n;b.classList.remove('spin');const s=$('solo');s.innerHTML=k===20?`Yarn die only: <b>#${n} ${esc(S.yarns[n-1].name)}</b>. Not added to the blanket.`:k===12?`Stitch die only: <b>#${n} ${esc(stitchOf(n).name)}</b>. Not added to the blanket.`:`Rows die only: <b>${n} ${n===1?'row':'rows'}</b>. Not added to the blanket.`;s.hidden=false},reduce?150:900)}); /* remove with second tap */
+const GRIP='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';let dg=null;const LG=$('log');LG.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.gr');if(!h)return;ev.preventDefault();const li=h.closest('li');dg={li,before:[...LG.children].map(x=>x.dataset.id).join()};li.classList.add('drag');try{LG.setPointerCapture(ev.pointerId)}catch(x){}});LG.addEventListener('pointermove',ev=>{if(!dg)return;ev.preventDefault();const y=ev.clientY;if(y<40)scrollBy(0,-6);else if(y>innerHeight-40)scrollBy(0,6);let nx=null;for(const it of LG.children){if(it===dg.li)continue;const r=it.getBoundingClientRect();if(y<r.top+r.height/2){nx=it;break}}if(nx!==dg.li.nextSibling)LG.insertBefore(dg.li,nx)});const dEnd=()=>{if(!dg)return;const ids=[...LG.children].map(x=>x.dataset.id).filter(Boolean);const moved=ids.join()!==dg.before;dg.li.classList.remove('drag');dg=null;if(!moved)return;const sy=scrollY,f0=S.log[0];const top=ids.map(id=>S.log.find(e=>e.id===id)).filter(Boolean);S.log=top.concat(S.log.filter(e=>!ids.includes(e.id)));saveLocal();drawLog();if(S.log[0]!==f0)drawResult();scrollTo(0,sy);toast('Stripe moved')};LG.addEventListener('pointerup',dEnd);LG.addEventListener('pointercancel',dEnd);
+$('dice').addEventListener('click',ev=>{const b=ev.target.closest('.die');if(!b||rolling||b.classList.contains('spin'))return;const d=S.dice[+b.dataset.i];if(!d)return;const k=d.k,n=rnd(k),tx=()=>b.querySelector('text.n');b.classList.add('spin');const tk=setInterval(()=>{const t=tx();if(t)t.textContent=rnd(k)},90);setTimeout(()=>{clearInterval(tk);const t=tx();if(t)t.textContent=n;b.classList.remove('spin');const s=$('solo');s.innerHTML=d.u==='y'?`Yarn die only: <b>#${n} ${esc(yName(S.yarns[n-1],n))}</b>. Not added to the blanket.`:d.u==='s'?`Stitch die only: <b>#${n} ${esc(stName(S.stitches[n-1],n))}</b>. Not added to the blanket.`:`Rows die only: <b>${n} ${n===1?'row':'rows'}</b>. Not added to the blanket.`;s.hidden=false},reduce?150:900)});
+/* remove with second tap */
 $('log').addEventListener('click',ev=>{
   const ed=ev.target.closest('[data-ed]');if(ed){openPE(ed.dataset.ed);return}
   const b=ev.target.closest('[data-rm]');if(!b)return;
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Remove'}},3000);return}
-  const id=b.dataset.rm;S.log=S.log.filter(e=>e.id!==id);saveLocal();drawAll();dropEntry(id);toast('Roll removed');
+  const id=b.dataset.rm;S.log=S.log.filter(e=>e.id!==id);saveLocal();drawAll();toast('Roll removed');
 });
 $('more').addEventListener('click',()=>{showAll=true;drawLog()});
 
 /* add or edit a stripe by hand */
-let pe={id:null,yn:1,r:1};
+let pe={id:null,yn:1,r:1,s:1};
 function peDraw(){
-  $('peY').innerHTML=S.yarns.map(y=>`<button data-py="${y.n}" aria-pressed="${y.n===pe.yn}" aria-label="Yarn ${y.n} ${esc(y.name)}">${sw(y,'')}<b>${y.n}</b></button>`).join('');
-  $('peSel').textContent='No. '+pe.yn+' · '+S.yarns[pe.yn-1].name;
+  const ky=dk(S,'y');
+  if(ky){$('peY').innerHTML=Y().map(y=>`<button data-py="${y.n}" aria-pressed="${y.n===pe.yn}" aria-label="Yarn ${y.n} ${esc(yName(y,y.n))}">${sw(y,'')}<b>${y.n}</b></button>`).join('');
+    $('peSel').textContent='No. '+pe.yn+' · '+yName(S.yarns[pe.yn-1],pe.yn)}
   $('peR').textContent=pe.r;
   if(pe.id){$('peN').textContent=pe.pos;$('peOf').textContent='Stripe '+pe.pos+' of '+S.log.length+' · 1 is the first'}
 }
 function openPE(id){
   const e=id&&S.log.find(x=>x.id===id);
-  pe=e?{id,yn:e.yn,r:e.r,s:e.s,pos:S.log.length-S.log.indexOf(e)}:{id:null,yn:pe.yn||1,r:pe.r||1,s:pe.s||1};
+  const ky=dk(S,'y'),ks=dk(S,'s'),kr=dk(S,'r');
+  pe=e?{id,yn:e.yn||1,r:e.r||1,s:e.s||1,pos:S.log.length-S.log.indexOf(e)}:{id:null,yn:Math.min(pe.yn||1,ky||1),r:Math.min(pe.r||1,50),s:Math.min(pe.s||1,ks||1)};
+  $('peYw').hidden=!ky;$('peSw').hidden=!ks;$('peRw').hidden=!kr;
   $('peT').textContent=e?'Edit stripe':'Add past rows';
-  $('peH').textContent=e?'Fix the yarn, stitch or number of rows.':'Add stripes in the order she made them, starting with the very first one.';
-  $('peS').innerHTML=S.stitches.map(t=>`<option value="${t.n}">${t.n}. ${esc(t.name)}</option>`).join('');
+  $('peH').textContent=e?'Fix the '+S.dice.map(d=>USE[d.u].toLowerCase()).join(' or ')+'.':'Add stripes in the order she made them, starting with the very first one.';
+  const opts=ST().map(t=>[t.n,stName(t,t.n)]);if(e&&e.s!=null&&e.s>ks)opts.push([e.s,stName(stOfE(e),e.s)]);
+  $('peS').innerHTML=opts.map(([n,nm])=>`<option value="${n}">${n}. ${esc(nm)}</option>`).join('');
   $('peS').value=String(pe.s);
   $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;$('peDel').hidden=!e;$('peDel').textContent='Remove stripe';delete $('peDel').dataset.sure;
   peDraw();$('pe').showModal();
@@ -367,10 +507,12 @@ $('peE').addEventListener('click',()=>{pe.pos=Math.max(1,pe.pos-1);peDraw()});
 $('peL').addEventListener('click',()=>{pe.pos=Math.min(S.log.length,pe.pos+1);peDraw()});
 $('peX').addEventListener('click',()=>$('pe').close());
 function peSave(again){
-  const s=+$('peS').value;pe.s=s;
-  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(e.yn!==pe.yn){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}e.s=s;e.r=pe.r;const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
+  const hy=dk(S,'y')>0,hs=dk(S,'s')>0,hr=dk(S,'r')>0;
+  const s=+$('peS').value||1;pe.s=s;
+  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(hy&&e.yn!==pe.yn){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}if(hs&&e.s!==s){e.s=s;delete e.sx}if(hr)e.r=pe.r;const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
   else{
-    const e={id:uid(),t:Date.now(),past:true,yn:pe.yn,y:S.yarns[pe.yn-1].id,s,r:pe.r,swaps:[]};
+    const e={id:uid(),t:Date.now(),past:true,swaps:[]};
+    if(hy){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id}if(hs)e.s=s;if(hr)e.r=pe.r;
     const k=S.log.findIndex(x=>x.past);S.log.splice(k<0?S.log.length:k,0,e);
     toast('Stripe '+(S.log.length-S.log.indexOf(e))+' added');
   }
@@ -379,22 +521,22 @@ function peSave(again){
 }
 $('peSave').addEventListener('click',()=>peSave(false));
 $('peMore').addEventListener('click',()=>peSave(true));
-$('addPast').addEventListener('click',()=>openPE(null)); $('peDel').addEventListener('click',()=>{const b=$('peDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}const id=pe.id;S.log=S.log.filter(x=>x.id!==id);saveLocal();drawAll();dropEntry(id);$('pe').close();toast('Stripe removed')});
+$('addPast').addEventListener('click',()=>openPE(null));
+$('peDel').addEventListener('click',()=>{const b=$('peDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}const id=pe.id;S.log=S.log.filter(x=>x.id!==id);saveLocal();drawAll();$('pe').close();toast('Stripe removed')});
 
 /* photo processing */
 let lastTint=null;
 function readPhoto(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,360,360);URL.revokeObjectURL(u);let r=0,g=0,b=0;const d=x.getImageData(120,120,120,120).data;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4,hx=v=>Math.round(v/n).toString(16).padStart(2,'0');lastTint='#'+hx(r)+hx(g)+hx(b);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
-async function storePhoto(d){return d}
 
 /* yarn editor: mode 'swap' (new yarn for the current roll) or 'edit' */
 let ye={mode:null,n:0,photo:null};
 function openYE(mode,n){
-  const y=S.yarns[n-1];ye={mode,n,photo:mode==='edit'?y.photo:null};
+  const y=S.yarns[n-1];if(!y)return;if(mode==='swap'&&!isSet(y))mode='edit';ye={mode,n,photo:mode==='edit'?y.photo:null};
   $('yeT').textContent=mode==='swap'?'Swap yarn '+n:'Yarn '+n;
-  $('yeH').textContent=mode==='swap'?`Ran out of ${y.name}? Snap the new yarn from the bin. It becomes number ${n} from now on, and this roll will show the swap.`:'Change the name or photo for this number.';
-  $('yeN').value=mode==='swap'?'':y.name;
+  $('yeH').textContent=mode==='swap'?`Ran out of ${yName(y,n)}? Snap the new yarn from the bin. It becomes number ${n} from now on, and this roll will show the swap.`:(isSet(y)?'Change the name or photo for this number.':'Give this yarn slot a name and a photo.');
+  $('yeN').value=mode==='swap'?'':(y.name||'');
   $('yeP').innerHTML=mode==='swap'?'':`${photoOf(y)?`<img src="${esc(photoOf(y))}" alt="">`:''}`;
-  $('yeP').style.backgroundColor=mode==='swap'?'':tintOf(y);
+  $('yeP').style.backgroundColor=mode==='swap'||!isSet(y)?'':tintOf(y);
   $('yeF').value='';
   $('ye').showModal();
 }
@@ -403,77 +545,207 @@ $('yeF').addEventListener('change',async()=>{
   try{const d=await readPhoto(f);ye.photo=d;ye.tint=lastTint;$('yeP').innerHTML=`<img src="${esc(d)}" alt="">`}catch(e){toast('That photo didn\'t open. Try another.')}
 });
 $('yeX').addEventListener('click',()=>$('ye').close());
-$('yeS').addEventListener('click',async()=>{
+$('yeS').addEventListener('click',()=>{
   const name=$('yeN').value.trim();
   const i=ye.n-1,old=S.yarns[i];
-  $('yeS').disabled=true;
-  let photo=ye.photo;
-  if(photo&&photo.startsWith('data:'))photo=await storePhoto(photo);
+  const photo=ye.photo;
   if(ye.mode==='swap'){
-    if(!name&&!photo){$('yeS').disabled=false;toast('Add a name or a photo first');return}
+    if(!name&&!photo){toast('Add a name or a photo first');return}
     const ny={id:uid(),n:ye.n,name:name||'New yarn '+ye.n,photo:photo||null,tint:ye.tint||'#d9b8c4'};
     S.retired.push(old);S.yarns[i]=ny;
-    const e=S.log[0];if(e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id);pushEntry(e)}
+    const e=S.log[0];if(e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
     toast(`Yarn ${ye.n} is now ${ny.name}`);
   }else{
     S.yarns[i]={...old,name:name||old.name,photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint};
   }
-  saveLocal();drawAll();drawYarns();pushCfg();
-  $('yeS').disabled=false;$('ye').close();
+  saveLocal();drawAll();drawYarns();
+  $('ye').close();
 });
 $('result').addEventListener('click',ev=>{
-  if(ev.target.closest('#swapB')&&S.log[0]&&!S.log[0].past)openYE('swap',S.log[0].yn);
-  const ed=ev.target.closest('[data-edit-st]');if(ed)openSettings('pS',+ed.dataset.editSt);
+  const e=S.log[0];
+  if(ev.target.closest('#swapB')&&e&&!e.past){openYE('swap',e.yn);return}
+  const ed=ev.target.closest('[data-edit-st]');if(ed){openSettings('pS',+ed.dataset.editSt);return}
+  const pk=ev.target.closest('[data-pick-st]');if(pk)openPK('cat',+pk.dataset.pickSt);
+});
+
+/* dice editor */
+function diceEd(el,dice,onCh){
+  el._d=dice.map(x=>({...x}));
+  el._draw=()=>{const D=el._d;el.innerHTML=`<div class="seg" role="group" aria-label="Number of dice"><button type="button" data-cnt="2" aria-pressed="${D.length===2}">2 dice</button><button type="button" data-cnt="3" aria-pressed="${D.length===3}">3 dice</button></div>`+D.map((d,i)=>`<div class="dr"><span class="num">${i+1}</span><select data-dk="${i}" aria-label="Die ${i+1} size">${SIZES.map(k=>`<option value="${k}"${k===d.k?' selected':''}>d${k}</option>`).join('')}</select><select data-du="${i}" aria-label="Die ${i+1} rolls for">${Object.keys(USE).map(u=>`<option value="${u}"${u===d.u?' selected':''}>${USEL[u]}</option>`).join('')}</select></div>`).join('');onCh&&onCh(D)};
+  if(!el._wired){el._wired=1;
+    el.addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b)return;const n=+b.dataset.cnt,D=el._d;if(n===3&&D.length===2){const u=Object.keys(USE).find(u=>!D.some(x=>x.u===u));D.push({k:u==='r'?4:u==='s'?12:20,u})}else if(n===2&&D.length===3)D.pop();el._draw()});
+    el.addEventListener('change',ev=>{const t=ev.target,D=el._d;if(t.dataset.dk){D[+t.dataset.dk].k=+t.value}else if(t.dataset.du){const i=+t.dataset.du,nu=t.value,ou=D[i].u,o=D.find((x,j)=>j!==i&&x.u===nu);if(o)o.u=ou;D[i].u=nu}el._draw()});
+  }
+  el._draw();
+}
+
+/* projects */
+const dsum=P=>P.dice.map(d=>'d'+d.k+' '+USE[d.u].toLowerCase()).join(' · ');
+function drawPJ(){$('pjL').innerHTML=A.projects.map(P=>{const n=P.log.length;return `<button class="pj" data-pj="${esc(P.id)}" aria-current="${P.id===S.id}"><span><b>${esc(P.name)}</b><small>${n} ${n===1?'stripe':'stripes'} · ${esc(dsum(P))}</small></span>${P.id===S.id?'<i>✓</i>':''}</button>`}).join('')}
+function switchTo(id){const P=A.projects.find(p=>p.id===id);if(!P)return;A.cur=id;S=P;showAll=false;$('solo').hidden=true;saveLocal();drawAll();scrollTo(0,0)}
+$('pBtn').addEventListener('click',()=>{if(rolling)return;drawPJ();$('pj').showModal()});
+$('pjX').addEventListener('click',()=>$('pj').close());
+$('pjL').addEventListener('click',ev=>{const b=ev.target.closest('[data-pj]');if(!b)return;switchTo(b.dataset.pj);$('pj').close()});
+$('pjNew').addEventListener('click',()=>{$('pj').close();openNP()});
+function openNP(){
+  $('npN').value='';
+  const opts=A.projects.map(P=>`<option value="p:${esc(P.id)}">Copy from ${esc(P.name)}</option>`).join('');
+  $('npY').innerHTML='<option value="blank">Blank slots to fill in</option>'+opts;
+  $('npS').innerHTML='<option value="cat">Stitches from the catalog</option>'+opts+'<option value="blank">Blank slots to fill in</option>';
+  diceEd($('npD'),DEF_DICE(),D=>{$('npYw').hidden=!D.some(d=>d.u==='y');$('npSw').hidden=!D.some(d=>d.u==='s')});
+  $('np').showModal();
+}
+function makeProject(name,dice,yf,sf){
+  const P={id:uid(),name,dice:dice.map(d=>({k:d.k,u:d.u})),yarns:[],retired:[],stitches:[],log:[]};
+  const ky=dk(P,'y'),ks=dk(P,'s'),src=v=>v&&v.startsWith('p:')?A.projects.find(p=>p.id===v.slice(2)):null,py=src(yf),ps=src(sf);
+  if(ky&&py)P.yarns=py.yarns.slice(0,ky).map((y,i)=>isSet(y)?copyYarn(y,i+1):blankY(i+1));
+  if(ks){if(ps)P.stitches=ps.stitches.slice(0,ks).map((s,i)=>({...s,n:i+1}));else if(sf==='cat')P.stitches=allCat().slice(0,ks).map((c,i)=>stFromCat(c,i+1))}
+  return ensure(P);
+}
+$('npX').addEventListener('click',()=>$('np').close());
+$('npC').addEventListener('click',()=>{
+  const D=$('npD')._d;if(!okDice(D)){toast('Each die needs its own job');return}
+  const name=$('npN').value.trim()||'New project';
+  const P=makeProject(name,D,$('npY').value,$('npS').value);
+  A.projects.push(P);switchTo(P.id);$('np').close();toast(`${name} is ready. Set up its yarns in Settings.`);
+});
+
+/* picker: stitch catalog or yarns */
+let pk={mode:null,n:null,list:[]};
+function openPK(mode,n){pk={mode,n:n||null,list:[]};$('pkQ').value='';$('pkI').hidden=mode!=='cat';$('pkI').open=false;$('pkT').textContent=mode==='cat'?'Stitch catalog':'Pick a yarn';drawPK();$('pk').showModal()}
+function drawPK(){
+  const q=$('pkQ').value.trim().toLowerCase();
+  if(pk.mode==='cat'){
+    const ks=dk(S,'s');
+    $('pkH').textContent=pk.n?`Pick a stitch for slot ${pk.n}. Stripes already made with the old one keep it.`:`Add a stitch to the first empty slot, or take one out. This project rolls a d${ks}, so it has ${ks} stitch slots.`;
+    const L=allCat().filter(c=>!q||(c.name+' '+(c.ab||'')).toLowerCase().includes(q));
+    $('pkL').innerHTML=L.length?L.map(c=>{const at=ST().filter(s=>s.cid===c.cid).map(s=>s.n),mine=c.cid[0]==='u';
+      const btn=pk.n?`<button class="btn solid" data-cu="${esc(c.cid)}">Use</button>`:at.length?`<button class="btn in" data-cr="${esc(c.cid)}">Remove</button>`:`<button class="btn solid" data-ca="${esc(c.cid)}">Add</button>`;
+      return `<div class="cr"><div><b>${esc(c.name)}</b>${c.ab||c.uk?`<small>${esc([c.ab,c.uk].filter(Boolean).join(' · '))}</small>`:''}${at.length?`<small class="ins">In this project · slot ${at.join(', ')}</small>`:''}${mine?`<button class="lnk" data-cd="${esc(c.cid)}" style="min-height:36px;font-size:13px">Delete from catalog</button>`:''}</div>${btn}</div>`}).join(''):'<p class="hint">No stitches match.</p>';
+  }else{
+    $('pkH').textContent=`Pick a yarn for slot ${pk.n}. It's copied into this project, so changing it here won't change the other project.`;
+    const seen=new Set(),L=[];
+    const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};
+    A.projects.forEach(P=>P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name)));
+    fresh().yarns.forEach(y=>add(y,'Original yarns'));
+    pk.list=L.filter(x=>!q||(x.y.name+' '+x.from).toLowerCase().includes(q));
+    $('pkL').innerHTML=pk.list.length?pk.list.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu="${i}">Use</button></div>`).join(''):'<p class="hint">No yarns match.</p>';
+  }
+}
+$('pkQ').addEventListener('input',drawPK);
+$('pkX').addEventListener('click',()=>$('pk').close());
+$('pk').addEventListener('close',()=>{if($('set').open){drawYarns();drawStitches()}drawAll()});
+const firstBlankSt=()=>ST().findIndex(s=>!txt(s.name));
+$('pkL').addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;const d=t.dataset,cat=id=>allCat().find(c=>c.cid===id);
+  if(d.cu){const c=cat(d.cu),n=pk.n;if(!c)return;freezeSt(n);S.stitches[n-1]=stFromCat(c,n);saveLocal();$('pk').close();toast(`Slot ${n} is now ${c.name}`);return}
+  if(d.ca){const c=cat(d.ca);if(!c)return;const i=firstBlankSt();if(i<0){toast(`All ${dk(S,'s')} stitch slots are full. Take one out, or use a bigger stitch die.`);return}S.stitches[i]=stFromCat(c,i+1);saveLocal();drawPK();toast(`Added to slot ${i+1}`);return}
+  if(d.cr){if(!sure(t))return;ST().forEach(s=>{if(s.cid===d.cr){freezeSt(s.n);S.stitches[s.n-1]=blankS(s.n)}});saveLocal();drawPK();toast('Taken out of this project');return}
+  if(d.cd){if(!sure(t,'Tap again to delete'))return;A.cat=A.cat.filter(c=>c.cid!==d.cd);saveLocal();drawPK();toast('Deleted from the catalog');return}
+  if(d.yu){const x=pk.list[+d.yu],n=pk.n;if(!x)return;const o=S.yarns[n-1];retireY(n-1);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;saveLocal();$('pk').close();toast(`Yarn ${n} is now ${yName(x.y,n)}`)}
+});
+$('pkIB').addEventListener('click',()=>{
+  const t=$('pkIT').value,a=t.indexOf('['),b=t.lastIndexOf(']');let arr;
+  try{arr=JSON.parse(a>=0&&b>a?t.slice(a,b+1):t)}catch(e){toast('That doesn\'t look like a stitch list');return}
+  if(arr&&!isArr(arr)&&isArr(arr.stitches))arr=arr.stitches;
+  if(!isArr(arr)){toast('That doesn\'t look like a stitch list');return}
+  const have=new Set(allCat().map(c=>txt(c.name).toLowerCase()));let n=0;
+  arr.forEach(x=>{if(!x||typeof x.name!=='string'||!x.name.trim())return;const nm=x.name.trim();if(have.has(nm.toLowerCase()))return;have.add(nm.toLowerCase());
+    const c={cid:'u'+uid(),name:nm,ab:String(x.ab||''),uk:String(x.uk||''),know:false,steps:isArr(x.steps)?x.steps.map(String).join(NL):String(x.steps||'')};
+    if(typeof x.src==='string'&&/^https:\/\//.test(x.src)){c.src=x.src;c.srcName=String(x.srcName||'source')}A.cat.push(c);n++});
+  saveLocal();$('pkIT').value='';$('pkI').open=false;drawPK();toast(n?`Added ${n} ${n===1?'stitch':'stitches'} to the catalog`:'Those stitches are already in the catalog');
 });
 
 /* settings */
+function drawProj(){
+  $('pnI').value=S.name;diceEd($('pdE'),S.dice);
+  const one=A.projects.length<2;$('pDel').disabled=one;delete $('pDel').dataset.sure;$('pDel').textContent='Delete this project';
+  $('pDelH').textContent=one?'This is your only project, so it can\'t be deleted.':'Removes this project\'s yarns, stitches and stripes from this phone. Copy a backup first.';
+}
 function drawYarns(){
-  $('yl').innerHTML=S.yarns.map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off"><div class="acts"><button class="lnk" data-yp="${y.n}">New photo</button>${y.photo&&PH[y.id]?`<button class="lnk" data-yr="${y.n}">Original photo</button>`:''}</div></div></div>`).join('');
+  const ky=dk(S,'y'),hid=S.yarns.length-ky;
+  $('ylH').textContent=ky?`This project rolls a d${ky}, so it has ${ky} yarns. Rename one or take a new photo. Changes save as you type.${hid>0?` ${hid} more ${hid===1?'yarn is':'yarns are'} hidden until the die gets bigger again.`:''}`:'This project doesn\'t roll for yarn. Add a yarn die under Project.';
+  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts"><button class="lnk" data-yp="${y.n}">New photo</button>${y.photo&&phOf(y)?`<button class="lnk" data-yr="${y.n}">Original photo</button>`:''}<button class="lnk" data-yk="${y.n}">From my yarns</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
-  $('sl').innerHTML=S.stitches.map(s=>`<details class="se" id="se${s.n}"${open===s.n?' open':''}><summary><span class="num">${s.n}</span>${esc(s.name)}</summary><div class="f">
+  const ks=dk(S,'s'),hid=S.stitches.length-ks;
+  $('openCat').hidden=!ks;
+  $('slH').textContent=ks?`This project rolls a d${ks}, so it has ${ks} stitches.${hid>0?` ${hid} more ${hid===1?'is':'are'} hidden until the die gets bigger again.`:''} Write each step on its own line. Start a line with a short label and a colon, like "Row 1:", to make the label bold.`:'This project doesn\'t roll for stitches. Add a stitch die under Project.';
+  $('sl').innerHTML=ST().map(s=>`<details class="se" id="se${s.n}"${open===s.n?' open':''}><summary><span class="num">${s.n}</span><span>${esc(txt(s.name)?s.name:'Empty slot')}</span></summary><div class="f">
   <label for="sn${s.n}">Name</label><input type="text" id="sn${s.n}" data-sf="name" data-sn="${s.n}" value="${esc(s.name)}" autocomplete="off">
   <label for="sa${s.n}">Short name</label><input type="text" id="sa${s.n}" data-sf="ab" data-sn="${s.n}" value="${esc(s.ab)}" autocomplete="off">
   <label for="su${s.n}">UK name</label><input type="text" id="su${s.n}" data-sf="uk" data-sn="${s.n}" value="${esc(s.uk)}" autocomplete="off">
   <label class="ck"><input type="checkbox" data-sf="know" data-sn="${s.n}"${s.know?' checked':''}>I know this one (keep the how-to folded)</label>
   <label for="ss${s.n}">Steps</label><textarea id="ss${s.n}" data-sf="steps" data-sn="${s.n}">${esc(s.steps)}</textarea>
+  <div class="acts"><button class="lnk" data-sp="${s.n}">Pick from catalog</button>${txt(s.name)?`<button class="lnk" data-sv="${s.n}">Save to catalog</button><button class="lnk" data-sc="${s.n}">Clear slot</button>`:''}</div>
   </div></details>`).join('');
 }
 function openSettings(tab,stitchN){
-  drawYarns();drawStitches(stitchN);selTab(tab||'pY');$('set').showModal();
+  drawProj();drawYarns();drawStitches(stitchN);selTab(tab||(dk(S,'y')?'pY':dk(S,'s')?'pS':'pP'));$('set').showModal();
   if(stitchN){const el=$('se'+stitchN);setTimeout(()=>{el&&el.scrollIntoView({block:'start'});$('ss'+stitchN)?.focus()},60)}
 }
-function selTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['pY','pS','pD'].forEach(p=>$(p).hidden=p!==t)}
+function selTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['pP','pY','pS','pD'].forEach(p=>$(p).hidden=p!==t)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selTab(b.dataset.t)});
-$('openSet').addEventListener('click',()=>openSettings('pY'));
+$('openSet').addEventListener('click',()=>openSettings());
 $('closeSet').addEventListener('click',()=>{$('set').close();drawAll()});
 $('set').addEventListener('close',drawAll);
-let cfgT;
 $('set').addEventListener('input',e=>{
   const t=e.target;
-  if(t.dataset.yn){const i=+t.dataset.yn-1;S.yarns[i]={...S.yarns[i],name:t.value}}
-  else if(t.dataset.sn){const i=+t.dataset.sn-1;S.stitches[i]={...S.stitches[i],[t.dataset.sf]:t.type==='checkbox'?t.checked:t.value};if(t.dataset.sf==='name')t.closest('details').querySelector('summary').lastChild.textContent=t.value}
+  if(t.id==='pnI'){S.name=t.value;$('pName').textContent=t.value||'Untitled project'}
+  else if(t.dataset.yn){const i=+t.dataset.yn-1;S.yarns[i]={...S.yarns[i],name:t.value}}
+  else if(t.dataset.sn){const i=+t.dataset.sn-1;S.stitches[i]={...S.stitches[i],[t.dataset.sf]:t.type==='checkbox'?t.checked:t.value};if(t.dataset.sf==='name')t.closest('details').querySelector('summary').lastChild.textContent=t.value||'Empty slot'}
   else return;
-  saveLocal();clearTimeout(cfgT);cfgT=setTimeout(pushCfg,900);
+  saveLocal();
 });
+$('pnI').addEventListener('change',()=>{if(!S.name.trim()){S.name='Untitled project';$('pnI').value=S.name;saveLocal()}drawAll()});
+$('pdSave').addEventListener('click',()=>{const D=$('pdE')._d;if(!okDice(D)){toast('Each die needs its own job');return}if(JSON.stringify(D)===JSON.stringify(S.dice)){toast('No changes to the dice');return}S.dice=D.map(d=>({k:d.k,u:d.u}));ensure(S);saveLocal();$('solo').hidden=true;drawAll();drawProj();drawYarns();drawStitches();toast('Dice saved')});
+$('pDel').addEventListener('click',()=>{const b=$('pDel');if(A.projects.length<2)return;if(!sure(b,'Tap again to delete '+S.name))return;const nm=S.name;A.projects=A.projects.filter(p=>p.id!==S.id);A.cur=A.projects[0].id;S=A.projects[0];saveLocal();$('set').close();drawAll();toast('Deleted '+nm)});
 $('yl').addEventListener('click',e=>{
   const p=e.target.closest('[data-yp]');if(p){openYE('edit',+p.dataset.yp);return}
-  const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();pushCfg()}
+  const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();return}
+  const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
+  const c=e.target.closest('[data-yc]');if(c){if(!sure(c))return;const i=+c.dataset.yc-1;retireY(i);S.yarns[i]=blankY(i+1);saveLocal();drawYarns();toast('Yarn '+(i+1)+' cleared')}
 });
+$('sl').addEventListener('click',e=>{
+  const p=e.target.closest('[data-sp]');if(p){openPK('cat',+p.dataset.sp);return}
+  const v=e.target.closest('[data-sv]');if(v){const s=S.stitches[+v.dataset.sv-1],nm=txt(s.name),hit=allCat().find(c=>txt(c.name).toLowerCase()===nm.toLowerCase());
+    const body={name:nm,ab:s.ab||'',uk:s.uk||'',know:!!s.know,steps:s.steps||''};if(s.src){body.src=s.src;body.srcName=s.srcName||''}
+    if(hit&&hit.cid[0]==='u'){Object.assign(hit,body);s.cid=hit.cid;toast('Catalog copy updated')}
+    else if(hit&&(hit.steps||'')===(s.steps||'')){s.cid=hit.cid;toast('Already in the catalog')}
+    else{const c={cid:'u'+uid(),...body};A.cat.push(c);s.cid=c.cid;toast('Saved to the catalog')}
+    saveLocal();return}
+  const c=e.target.closest('[data-sc]');if(c){if(!sure(c))return;const n=+c.dataset.sc;freezeSt(n);S.stitches[n-1]=blankS(n);saveLocal();drawStitches(n);toast('Slot '+n+' cleared')}
+});
+$('openCat').addEventListener('click',()=>openPK('cat'));
 function twoTap(btn,label,fn){btn.addEventListener('click',()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;fn()}else{btn.dataset.sure=1;btn.textContent='Tap again';setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label}},4000)}})}
-twoTap($('clearLog'),'Clear history',()=>{const ids=S.log.map(e=>e.id);S.log=[];saveLocal();drawAll();ids.forEach(dropEntry);toast('History cleared')});
-twoTap($('resetAll'),'Reset yarns and stitches',()=>{const f=fresh();S.retired=S.retired.concat(S.yarns.filter(y=>!/^y\d+$/.test(y.id)));S.yarns=f.yarns;S.stitches=f.stitches;saveLocal();drawYarns();drawStitches();drawAll();pushCfg();toast('Back to the original list')});
-$('copyB').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copied. Paste it into Notes.')}catch(e){$('restoreT').value=JSON.stringify(S);$('restoreT').select();toast('Select all in the box below and copy it')}});
+twoTap($('clearLog'),'Clear history',()=>{S.log=[];saveLocal();drawAll();toast('History cleared')});
+twoTap($('resetAll'),'Reset yarns and stitches',()=>{
+  const old=S.stitches.slice(),bl=S.init==='blanket';
+  S.yarns.forEach((y,i)=>{if(!bl||!/^y\d+$/.test(y.id))retireY(i)});
+  if(bl){const f=fresh();S.yarns=f.yarns;S.stitches=f.stitches}else{S.yarns=[];S.stitches=allCat().slice(0,dk(S,'s')).map((c,i)=>stFromCat(c,i+1))}
+  ensure(S);old.forEach((o,i)=>{const nw=S.stitches[i];if(!nw||txt(nw.name)!==txt(o.name)||(nw.steps||'')!==(o.steps||''))freezeSt(i+1,o)});
+  saveLocal();drawYarns();drawStitches();drawAll();toast(bl?'Back to the original list':'Yarns and stitches reset');
+});
+$('copyB').addEventListener('click',async()=>{const s=JSON.stringify(A);try{await navigator.clipboard.writeText(s);toast('Backup copied. Paste it into Notes.')}catch(e){$('restoreT').value=s;$('restoreT').select();toast('Select all in the box below and copy it')}});
 $('restoreB').addEventListener('click',()=>{
-  try{const j=JSON.parse($('restoreT').value);if(!j||!Array.isArray(j.log))throw 0;S=fill(j);saveLocal();drawAll();drawYarns();drawStitches();pushCfg();S.log.forEach(pushEntry);$('restoreT').value='';toast('Backup restored')}catch(e){toast('That doesn\'t look like a backup')}
+  const b=$('restoreB');let j;
+  try{j=JSON.parse($('restoreT').value)}catch(e){toast('That doesn\'t look like a backup');return}
+  const after=m=>{$('restoreT').value='';drawProj();drawYarns();drawStitches();drawAll();toast(m)};
+  if(j&&j.v===2&&isArr(j.projects)){
+    let n;try{n=normApp(j)}catch(e){toast('That doesn\'t look like a backup');return}
+    if(!sure(b,'Tap again to replace everything'))return;
+    A=n;S=A.projects.find(p=>p.id===A.cur);showAll=false;saveLocal();after('Backup restored');
+  }else if(j&&typeof j==='object'&&!isArr(j)&&isArr(j.log)){
+    const P=fromV1(j,'Restored blanket');A.projects.push(P);A.cur=P.id;S=P;showAll=false;saveLocal();after('Added as a new project: Restored blanket');
+  }else toast('That doesn\'t look like a backup');
 });
 
 /* Markdown export of the log */
-addEventListener('claude:export',e=>e.detail.setRows('#log',S.log.map((x,i)=>{const y=yarnOfEntry(x);return{Stripe:String(S.log.length-i),When:x.past?'Before the app':fmt(x.t),Yarn:'#'+x.yn+' '+(y?.name||''),Stitch:stitchOf(x.s).name,Rows:String(x.r)}})));
+addEventListener('claude:export',e=>e.detail.setRows('#log',S.log.map((x,i)=>{const r={Stripe:String(S.log.length-i),When:x.past?'Before the app':fmt(x.t)};if(x.yn!=null)r.Yarn='#'+x.yn+' '+yName(yarnOfEntry(x),x.yn);if(x.s!=null)r.Stitch=stName(stOfE(x),x.s);if(x.r!=null)r.Rows=String(x.r);return r})));
 
-function pushCfg(){}function pushEntry(){}function dropEntry(){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+saveLocal();
 drawAll();
 }
 </script>
