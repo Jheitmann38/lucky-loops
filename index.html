@@ -562,7 +562,7 @@ function openYE(mode,n){
 }
 $('yeF').addEventListener('change',async()=>{
   const f=$('yeF').files[0];if(!f)return;
-  try{const d=await readPhoto(f);ye.photo=d;ye.tint=lastTint;ye.sw=false;yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
+  try{const d=await readPhoto(f);ye.photo=d;ye.tint=lastTint;ye.sw=true;ye.fromPhoto=1;yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
 });
 function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?tintOf(y):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
 function drawMine(){const L=stashList();ye.list=L;$('yeMine').innerHTML=L.length?L.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu2="${i}">Use</button></div>`).join(''):'<p class="hint">No other yarns yet.</p>'}
@@ -570,8 +570,8 @@ function yeMode(m){$('ye').classList.toggle('mine',m==='mine');$('yeTab').queryS
 [...document.querySelectorAll('#ye .in > *, #ye .ft')].forEach(el=>{if(!['yeH','yeTab','yeMine'].includes(el.id))el.classList.add('nw')});
 $('yeTab').addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(b)yeMode(b.dataset.m)});
 $('yeMine').addEventListener('click',ev=>{const b=ev.target.closest('[data-yu2]');if(!b)return;const x=ye.list[+b.dataset.yu2],n=ye.n;if(!x)return;const o=S.yarns[n-1];if(isSet(o)&&!S.retired.some(r=>r.id===o.id))S.retired.push(o);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===n)e.swaps=(e.swaps||[]).concat(c.id);saveLocal();$('ye').close();drawAll();if($('set').open)drawYarns();toast(`Yarn ${n} is now ${yName(c,n)}`)});
-function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.sw?(hit?hit[0]:'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint}
-function pickCol(hx,nm){ye.sw=true;ye.tint=hx;const f=$('yeN');if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}yeDraw()}
+function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.sw?(hit?hit[0]:ye.fromPhoto?'Color from your photo':'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint}
+function pickCol(hx,nm){ye.sw=true;ye.fromPhoto=0;ye.tint=hx;const f=$('yeN');if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}yeDraw()}
 $('yeC').addEventListener('click',ev=>{const b=ev.target.closest('[data-hx]');if(b)pickCol(b.dataset.hx,b.dataset.nm)});
 $('yeK').addEventListener('input',()=>pickCol($('yeK').value,''));
 $('yeX').addEventListener('click',()=>$('ye').close());
@@ -581,12 +581,12 @@ $('yeS').addEventListener('click',()=>{
   const photo=ye.photo;
   if(ye.mode!=='edit'){
     if(!name&&!photo&&!ye.sw){toast('Pick a color, take a photo or add a name first');return}
-    const ny={id:uid(),n:ye.n,name:name||(ye.sw?$('yeCn').textContent:'New yarn '+ye.n),photo:ye.sw?null:(photo||null),tint:ye.tint||'#d9b8c4',sw:ye.sw?1:0};
+    const ny={id:uid(),n:ye.n,name:name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:'New yarn '+ye.n),photo:photo||null,tint:ye.tint||'#d9b8c4',sw:ye.sw?1:0};
     if(!S.retired.some(r=>r.id===old.id))S.retired.push(old);S.yarns[i]=ny;
     const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
     toast(`Yarn ${ye.n} is now ${ny.name}`);
   }else{
-    S.yarns[i]={...old,name:name||old.name||(ye.sw?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0};
+    S.yarns[i]={...old,name:name||old.name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0};
   }
   saveLocal();drawAll();drawYarns();
   $('ye').close();
