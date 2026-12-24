@@ -197,6 +197,8 @@ details.imp .f{display:grid;gap:8px}
 .cg button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
 #yeK{width:64px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:3px}
 #yeP{width:min(150px,42vw);height:min(150px,42vw);flex:none}
+#ye.mine .nw{display:none!important}
+#ye:not(.mine) #yeMine{display:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg,.die.spin svg{animation:none}#toast{transition:none}}
 </style>
@@ -302,6 +304,8 @@ details.imp .f{display:grid;gap:8px}
   <div class="dh"><h2 id="yeT">Swap yarn</h2><button class="icon" id="yeX">Cancel</button></div>
   <div class="in">
     <p class="hint" id="yeH"></p>
+    <div class="seg" id="yeTab" role="group" aria-label="New or from my yarns"><button type="button" data-m="new">New yarn</button><button type="button" data-m="mine">From my yarns</button></div>
+    <div id="yeMine"></div>
     <div class="sw pv" id="yeP"></div>
     <p class="label" id="yeCn" style="text-align:center"></p>
     <div class="cg" id="yeC"></div>
@@ -553,12 +557,19 @@ function openYE(mode,n){
   $('yeN').value=mode==='swap'?'':(y.name||'');
   yeDraw();
   $('yeF').value='';
+  $('yeTab').hidden=mode==='edit'&&isSet(y);yeMode('new');
   $('ye').showModal();
 }
 $('yeF').addEventListener('change',async()=>{
   const f=$('yeF').files[0];if(!f)return;
   try{const d=await readPhoto(f);ye.photo=d;ye.tint=lastTint;ye.sw=false;yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
 });
+function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?tintOf(y):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
+function drawMine(){const L=stashList();ye.list=L;$('yeMine').innerHTML=L.length?L.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu2="${i}">Use</button></div>`).join(''):'<p class="hint">No other yarns yet.</p>'}
+function yeMode(m){$('ye').classList.toggle('mine',m==='mine');$('yeTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));if(m==='mine')drawMine()}
+[...document.querySelectorAll('#ye .in > *, #ye .ft')].forEach(el=>{if(!['yeH','yeTab','yeMine'].includes(el.id))el.classList.add('nw')});
+$('yeTab').addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(b)yeMode(b.dataset.m)});
+$('yeMine').addEventListener('click',ev=>{const b=ev.target.closest('[data-yu2]');if(!b)return;const x=ye.list[+b.dataset.yu2],n=ye.n;if(!x)return;const o=S.yarns[n-1];if(isSet(o)&&!S.retired.some(r=>r.id===o.id))S.retired.push(o);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===n)e.swaps=(e.swaps||[]).concat(c.id);saveLocal();$('ye').close();drawAll();if($('set').open)drawYarns();toast(`Yarn ${n} is now ${yName(c,n)}`)});
 function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.sw?(hit?hit[0]:'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint}
 function pickCol(hx,nm){ye.sw=true;ye.tint=hx;const f=$('yeN');if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}yeDraw()}
 $('yeC').addEventListener('click',ev=>{const b=ev.target.closest('[data-hx]');if(b)pickCol(b.dataset.hx,b.dataset.nm)});
@@ -689,7 +700,7 @@ function drawProj(){
 function drawYarns(){
   const ky=dk(S,'y'),hid=S.yarns.length-ky;$('openBin').hidden=!ky;
   $('ylH').textContent=ky?`This project rolls a d${ky}, so it has ${ky} yarns. Renaming or a new photo changes that yarn on old stripes too. Ran out of one? Use Swap yarn, and old stripes keep the old one.${hid>0?` ${hid} more ${hid===1?'yarn is':'yarns are'} hidden until the die gets bigger again.`:''}`:'This project doesn\'t roll for yarn. Add a yarn die under Project.';
-  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts"><button class="lnk" data-yp="${y.n}">Color or photo</button>${y.sw&&(okSrc(y.photo)||phOf(y))?`<button class="lnk" data-yt="${y.n}">Use photo</button>`:''}${!y.sw&&isSet(y)?`<button class="lnk" data-yt="${y.n}">Use color</button>`:''}${isSet(y)?`<button class="lnk" data-ys="${y.n}">Swap yarn</button>`:''}<button class="lnk" data-yk="${y.n}">From my yarns</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
+  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts">${isSet(y)?`<button class="lnk" data-yp="${y.n}">Color or photo</button>`:''}${y.sw&&(okSrc(y.photo)||phOf(y))?`<button class="lnk" data-yt="${y.n}">Use photo</button>`:''}${!y.sw&&isSet(y)?`<button class="lnk" data-yt="${y.n}">Use color</button>`:''}<button class="lnk" data-ys="${y.n}">${isSet(y)?'Swap yarn':'Set up'}</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
   const ks=dk(S,'s'),hid=S.stitches.length-ks;
@@ -727,7 +738,7 @@ $('pDel').addEventListener('click',()=>{const b=$('pDel');if(A.projects.length<2
 $('yl').addEventListener('click',e=>{
   const p=e.target.closest('[data-yp]');if(p){openYE('edit',+p.dataset.yp);return}
   const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();return}
-  const tg=e.target.closest('[data-yt]');if(tg){const i=+tg.dataset.yt-1,y=S.yarns[i];S.yarns[i]={...y,tint:tintOf(y),sw:y.sw?0:1};saveLocal();drawYarns();return}const sx=e.target.closest('[data-ys]');if(sx){const n=+sx.dataset.ys,y=S.yarns[n-1];openYE('swap',n);ye.mode='replace';$('yeH').textContent=`Out of ${yName(y,n)}? Pick the new yarn's color or take a photo. It becomes number ${n} from now on. Stripes already made keep ${yName(y,n)}.`;return}const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
+  const tg=e.target.closest('[data-yt]');if(tg){const i=+tg.dataset.yt-1,y=S.yarns[i];S.yarns[i]={...y,tint:tintOf(y),sw:y.sw?0:1};saveLocal();drawYarns();return}const sx=e.target.closest('[data-ys]');if(sx){const n=+sx.dataset.ys,y=S.yarns[n-1];openYE('swap',n);if(isSet(y))ye.mode='replace';if(isSet(y))$('yeH').textContent=`Out of ${yName(y,n)}? Pick the new yarn's color or take a photo. It becomes number ${n} from now on. Stripes already made keep ${yName(y,n)}.`;return}const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
   const c=e.target.closest('[data-yc]');if(c){if(!sure(c))return;const i=+c.dataset.yc-1;retireY(i);S.yarns[i]=blankY(i+1);saveLocal();drawYarns();toast('Yarn '+(i+1)+' cleared')}
 });
 $('sl').addEventListener('click',e=>{
