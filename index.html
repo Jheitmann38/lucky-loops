@@ -553,11 +553,11 @@ $('yeS').addEventListener('click',()=>{
   const name=$('yeN').value.trim();
   const i=ye.n-1,old=S.yarns[i];
   const photo=ye.photo;
-  if(ye.mode==='swap'){
+  if(ye.mode!=='edit'){
     if(!name&&!photo){toast('Add a name or a photo first');return}
     const ny={id:uid(),n:ye.n,name:name||'New yarn '+ye.n,photo:photo||null,tint:ye.tint||'#d9b8c4'};
-    S.retired.push(old);S.yarns[i]=ny;
-    const e=S.log[0];if(e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
+    if(!S.retired.some(r=>r.id===old.id))S.retired.push(old);S.yarns[i]=ny;
+    const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
     toast(`Yarn ${ye.n} is now ${ny.name}`);
   }else{
     S.yarns[i]={...old,name:name||old.name,photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint};
@@ -668,8 +668,8 @@ function drawProj(){
 }
 function drawYarns(){
   const ky=dk(S,'y'),hid=S.yarns.length-ky;
-  $('ylH').textContent=ky?`This project rolls a d${ky}, so it has ${ky} yarns. Rename one or take a new photo. Changes save as you type.${hid>0?` ${hid} more ${hid===1?'yarn is':'yarns are'} hidden until the die gets bigger again.`:''}`:'This project doesn\'t roll for yarn. Add a yarn die under Project.';
-  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts"><button class="lnk" data-yp="${y.n}">New photo</button>${y.photo&&phOf(y)?`<button class="lnk" data-yr="${y.n}">Original photo</button>`:''}<button class="lnk" data-yk="${y.n}">From my yarns</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
+  $('ylH').textContent=ky?`This project rolls a d${ky}, so it has ${ky} yarns. Renaming or a new photo changes that yarn on old stripes too. Ran out of one? Use Swap in new yarn, and old stripes keep the old one.${hid>0?` ${hid} more ${hid===1?'yarn is':'yarns are'} hidden until the die gets bigger again.`:''}`:'This project doesn\'t roll for yarn. Add a yarn die under Project.';
+  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts"><button class="lnk" data-yp="${y.n}">New photo</button>${y.photo&&phOf(y)?`<button class="lnk" data-yr="${y.n}">Original photo</button>`:''}${isSet(y)?`<button class="lnk" data-ys="${y.n}">Swap in new yarn</button>`:''}<button class="lnk" data-yk="${y.n}">From my yarns</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
   const ks=dk(S,'s'),hid=S.stitches.length-ks;
@@ -707,7 +707,7 @@ $('pDel').addEventListener('click',()=>{const b=$('pDel');if(A.projects.length<2
 $('yl').addEventListener('click',e=>{
   const p=e.target.closest('[data-yp]');if(p){openYE('edit',+p.dataset.yp);return}
   const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();return}
-  const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
+  const sx=e.target.closest('[data-ys]');if(sx){const n=+sx.dataset.ys,y=S.yarns[n-1];openYE('swap',n);ye.mode='replace';$('yeH').textContent=`Out of ${yName(y,n)}? Add the new yarn's name and photo. It becomes number ${n} from now on. Stripes already made keep ${yName(y,n)}.`;return}const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
   const c=e.target.closest('[data-yc]');if(c){if(!sure(c))return;const i=+c.dataset.yc-1;retireY(i);S.yarns[i]=blankY(i+1);saveLocal();drawYarns();toast('Yarn '+(i+1)+' cleared')}
 });
 $('sl').addEventListener('click',e=>{
