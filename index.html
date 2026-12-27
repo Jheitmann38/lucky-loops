@@ -309,6 +309,7 @@ details.imp .f{display:grid;gap:8px}
     <div id="yeMine"></div>
     <div class="sw pv" id="yeP"></div>
     <p class="label" id="yeCn" style="text-align:center"></p>
+    <div class="seg" id="yeVg" role="group" aria-label="Solid or variegated"><button type="button" data-v="0">Solid</button><button type="button" data-v="1">Variegated</button></div>
     <div class="cg" id="yeC"></div>
     <div class="fld"><label class="label" for="yeK">Any color</label><input type="color" id="yeK" value="#a07a8c"></div>
     <label class="btn" style="display:flex;justify-content:center;align-items:center" for="yeF">Or take a photo</label>
@@ -393,7 +394,10 @@ const phOf=y=>PH[y.ph||y.id]||null;
 const photoOf=y=>y&&!y.sw?(okSrc(y.photo)?y.photo:phOf(y)):null;
 const tintOf=y=>{if(!y)return'#d9b8c4';if(y.tint&&/^#[0-9a-f]{6}$/i.test(y.tint))return y.tint;const k=y.ph||y.id;return /^y\d+$/.test(k)&&TINT[+k.slice(1)-1]?TINT[+k.slice(1)-1]:'#d9b8c4'};
 const isSet=y=>!!(y&&(txt(y.name)||photoOf(y)||y.sw));
-const sw=(y,alt)=>{if(!isSet(y))return '<div class="sw"></div>';const p=photoOf(y);return `<div class="sw${p?'':' c'}" style="background-color:${esc(tintOf(y))}">${p?`<img src="${esc(p)}" alt="${esc(alt||'')}">`:''}</div>`};
+const TEX='repeating-linear-gradient(60deg,rgb(255 255 255/.18) 0 2px,transparent 2px 7px),repeating-linear-gradient(-60deg,rgb(0 0 0/.16) 0 2px,transparent 2px 7px)';
+const vgOf=y=>y&&y.sw&&isArr(y.vc)&&y.vc.length>1?y.vc.filter(c=>/^#[0-9a-f]{6}$/i.test(c)):null;
+const bands=(vc,w)=>`repeating-linear-gradient(135deg,${vc.map((c,i)=>`${c} ${i*w}px ${(i+1)*w}px`).join(',')})`;
+const sw=(y,alt)=>{if(!isSet(y))return '<div class="sw"></div>';const p=photoOf(y);return `<div class="sw${p?'':' c'}" style="background-color:${esc(tintOf(y))}${!p&&vgOf(y)?`;background-image:${TEX},${bands(vgOf(y),9)}`:''}">${p?`<img src="${esc(p)}" alt="${esc(alt||'')}">`:''}</div>`};
 const yName=(y,n)=>y&&txt(y.name)?y.name:'Yarn '+n;
 const stName=(st,n)=>st&&txt(st.name)?st.name:'Stitch '+n;
 const stOfE=e=>e.sx?{...blankS(e.s),...e.sx,n:e.s}:(S.stitches[e.s-1]||blankS(e.s));
@@ -401,7 +405,7 @@ const yarnOfEntry=e=>yarnById(e.swaps&&e.swaps.length?e.swaps[e.swaps.length-1]:
 const valOf=(e,u)=>u==='y'?e.yn:u==='s'?e.s:e.r;
 function freezeSt(n,o){o=o||S.stitches[n-1];if(!o||!txt(o.name))return;const sx={name:o.name,ab:o.ab||'',uk:o.uk||'',know:!!o.know,steps:o.steps||''};if(o.src){sx.src=o.src;sx.srcName=o.srcName||''}S.log.forEach(e=>{if(e.s===n&&!e.sx)e.sx=sx})}
 function retireY(i){const o=S.yarns[i];if(isSet(o)&&S.log.some(e=>e.y===o.id||(e.swaps||[]).includes(o.id))&&!S.retired.some(r=>r.id===o.id))S.retired.push(o)}
-function copyYarn(y,n){const c={id:uid(),n,name:y.name||'',photo:okSrc(y.photo)?y.photo:null,tint:tintOf(y),sw:y.sw?1:0};if(!c.photo&&phOf(y))c.ph=y.ph||y.id;return c}
+function copyYarn(y,n){const c={id:uid(),n,name:y.name||'',photo:okSrc(y.photo)?y.photo:null,tint:tintOf(y),sw:y.sw?1:0,vc:isArr(y.vc)?y.vc.slice():null};if(!c.photo&&phOf(y))c.ph=y.ph||y.id;return c}
 function sure(b,msg){if(b.dataset.sure){delete b.dataset.sure;return true}const t=b.textContent;b.dataset.sure=1;b.textContent=msg||'Tap again';setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=t}},3500);return false}
 
 /* dice drawing */
@@ -457,7 +461,7 @@ function drawLog(){
   $('pName').textContent=S.name;
   $('sub').textContent=L.length?`Stripe ${L.length}${anyR?` · ${rows} ${rows===1?'row':'rows'} so far`:''}`:'Roll for your next stripe';
   $('tot').textContent=`${L.length} ${L.length===1?'stripe':'stripes'}${anyR?` · ${rows} ${rows===1?'row':'rows'}`:''}`;
-  $('stripe').innerHTML=L.slice().reverse().map((e,i)=>`<i style="flex:${e.r||1};background-color:${e.yn!=null?esc(tintOf(yarnOfEntry(e))):(i%2?'var(--seam)':'var(--acc)')}"></i>`).join('');
+  $('stripe').innerHTML=L.slice().reverse().map((e,i)=>`<i style="flex:${e.r||1};background-color:${e.yn!=null?esc(tintOf(yarnOfEntry(e))):(i%2?'var(--seam)':'var(--acc)')}${e.yn!=null&&vgOf(yarnOfEntry(e))?`;background-image:${TEX},${bands(vgOf(yarnOfEntry(e)),5)}`:''}"></i>`).join('');
   const shown=showAll?L:L.slice(0,30);
   $('log').innerHTML=shown.length?shown.map(e=>{
     const o=e.yn!=null?yarnById(e.y):null,[t1,t2]=lines(e);
@@ -546,13 +550,14 @@ $('addPast').addEventListener('click',()=>openPE(null));
 $('peDel').addEventListener('click',()=>{const b=$('peDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}const id=pe.id;S.log=S.log.filter(x=>x.id!==id);saveLocal();drawAll();$('pe').close();toast('Stripe removed')});
 
 /* photo processing */
-let lastTint=null;
-function readPhoto(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,360,360);URL.revokeObjectURL(u);let r=0,g=0,b=0;const d=x.getImageData(120,120,120,120).data;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4,hx=v=>Math.round(v/n).toString(16).padStart(2,'0');lastTint='#'+hx(r)+hx(g)+hx(b);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+let lastTint=null,lastVc=[];
+function paletteOf(x){const d=x.getImageData(90,90,180,180).data,B={};let n=0;for(let y=0;y<180;y+=3)for(let q=0;q<180;q+=3){const i=(y*180+q)*4,r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx/255,s=mx?(mx-mn)/mx:0;if(s<.25||v<.25)continue;let h=0;const df=mx-mn;if(df){h=mx===r?((g-b)/df)%6:mx===g?(b-r)/df+2:(r-g)/df+4;h=(h*60+360)%360}const k=Math.floor(h/15)%24+(v<.6?'d':'l'),t=B[k]||(B[k]=[0,0,0,0]);t[0]+=r;t[1]+=g;t[2]+=b;t[3]++;n++}const dist=(a,c)=>(a[0]-c[0])**2+(a[1]-c[1])**2+(a[2]-c[2])**2,out=[];Object.values(B).sort((a,c)=>c[3]-a[3]).forEach(t=>{const c=[t[0]/t[3],t[1]/t[3],t[2]/t[3]];if(t[3]>=n*.04&&out.length<4&&out.every(o=>dist(o,c)>2500))out.push(c)});return out.map(c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}
+function readPhoto(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,360,360);URL.revokeObjectURL(u);let r=0,g=0,b=0;const d=x.getImageData(120,120,120,120).data;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4,hx=v=>Math.round(v/n).toString(16).padStart(2,'0');lastTint='#'+hx(r)+hx(g)+hx(b);lastVc=paletteOf(x);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 
 /* yarn editor: mode 'swap' (new yarn for the current roll) or 'edit' */
 let ye={mode:null,n:0,photo:null};
 function openYE(mode,n){
-  const y=S.yarns[n-1];if(!y)return;if(mode==='swap'&&!isSet(y))mode='edit';ye={mode,n,photo:mode==='edit'?y.photo:null,sw:mode==='edit'?!!y.sw:false,tint:mode==='edit'?tintOf(y):null,auto:''};$('yeN').value='';
+  const y=S.yarns[n-1];if(!y)return;if(mode==='swap'&&!isSet(y))mode='edit';ye={mode,n,photo:mode==='edit'?y.photo:null,sw:mode==='edit'?!!y.sw:false,tint:mode==='edit'?tintOf(y):null,auto:'',vg:mode==='edit'&&isArr(y.vc)&&y.vc.length>1,vc:mode==='edit'&&isArr(y.vc)?y.vc.slice():[],vn:{}};$('yeN').value='';
   $('yeT').textContent=mode==='swap'?'Swap yarn '+n:'Yarn '+n;
   $('yeH').textContent=mode==='swap'?`Ran out of ${yName(y,n)}? Snap the new yarn from the bin. It becomes number ${n} from now on, and this roll will show the swap.`:(isSet(y)?'Change the name or photo for this number.':'Give this yarn slot a name and a photo.');
   $('yeN').value=mode==='swap'?'':(y.name||'');
@@ -563,31 +568,34 @@ function openYE(mode,n){
 }
 $('yeF').addEventListener('change',async()=>{
   const f=$('yeF').files[0];if(!f)return;
-  try{const d=await readPhoto(f);ye.photo=d;ye.tint=lastTint;ye.sw=true;ye.fromPhoto=1;yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
+  try{const d=await readPhoto(f);ye.photo=d;ye.sw=true;ye.fromPhoto=1;if(ye.vg){ye.vc=lastVc.slice();ye.tint=ye.vc[0]||lastTint;if(ye.vc.length<2)toast('Only found one color. Tap more colors below.')}else{ye.tint=lastTint;if(lastVc.length>=3)toast('Lots of colors in that one. Tap Variegated to keep them all.')}yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
 });
-function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?tintOf(y):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
+function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?(isArr(y.vc)&&y.vc.length>1?y.vc.join():tintOf(y)):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
 function drawMine(){const L=stashList();ye.list=L;$('yeMine').innerHTML=L.length?L.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu2="${i}">Use</button></div>`).join(''):'<p class="hint">No other yarns yet.</p>'}
 function yeMode(m){$('ye').classList.toggle('mine',m==='mine');$('yeTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));if(m==='mine')drawMine()}
 [...document.querySelectorAll('#ye .in > *, #ye .ft')].forEach(el=>{if(!['yeH','yeTab','yeMine'].includes(el.id))el.classList.add('nw')});
 $('yeTab').addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(b)yeMode(b.dataset.m)});
 $('yeMine').addEventListener('click',ev=>{const b=ev.target.closest('[data-yu2]');if(!b)return;const x=ye.list[+b.dataset.yu2],n=ye.n;if(!x)return;const o=S.yarns[n-1];if(isSet(o)&&!S.retired.some(r=>r.id===o.id))S.retired.push(o);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===n)e.swaps=(e.swaps||[]).concat(c.id);saveLocal();$('ye').close();drawAll();if($('set').open)drawYarns();toast(`Yarn ${n} is now ${yName(c,n)}`)});
-function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.sw?(hit?hit[0]:ye.fromPhoto?'Color from your photo':'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint}
-function pickCol(hx,nm){ye.sw=true;ye.fromPhoto=0;ye.tint=hx;const f=$('yeN');if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}yeDraw()}
+function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeP').style.backgroundImage=ye.vg&&ye.vc.length>1&&!p?`${TEX},${bands(ye.vc,14)}`:'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.vg?ye.vc.includes(hx):ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.vg?(ye.vc.length?`Variegated · ${ye.vc.length} of 4 colors`:'Tap 2 to 4 colors, or take a photo'):ye.sw?(hit?hit[0]:ye.fromPhoto?'Color from your photo':'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint;$('yeVg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===!!ye.vg)))}
+function pickCol(hx,nm){ye.sw=true;ye.fromPhoto=0;const f=$('yeN');if(ye.vg){const i=ye.vc.indexOf(hx);if(i>=0)ye.vc.splice(i,1);else if(ye.vc.length>=4){toast('Up to 4 colors');return}else{ye.vc.push(hx);ye.vn[hx]=nm||'Custom'}ye.tint=ye.vc[0]||hx;const au=ye.vc.map(c=>ye.vn[c]||(YCOL.find(k=>k[1]===c)||[])[0]||'Custom').join(' + ');if(!f.value.trim()||f.value===ye.auto){f.value=au;ye.auto=au}}else{ye.tint=hx;if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}}yeDraw()}
 $('yeC').addEventListener('click',ev=>{const b=ev.target.closest('[data-hx]');if(b)pickCol(b.dataset.hx,b.dataset.nm)});
-$('yeK').addEventListener('input',()=>pickCol($('yeK').value,''));
+$('yeK').addEventListener('input',()=>{if(!ye.vg)pickCol($('yeK').value,'')});
+$('yeK').addEventListener('change',()=>{if(ye.vg)pickCol($('yeK').value,'Custom')});
+$('yeVg').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;ye.vg=b.dataset.v==='1';ye.vc=[];ye.vn={};if(ye.vg){if(ye.fromPhoto&&lastVc.length>1)ye.vc=lastVc.slice();else if(ye.sw&&ye.tint){ye.vc=[ye.tint];ye.vn[ye.tint]=(YCOL.find(k=>k[1]===ye.tint)||[])[0]||'Custom'}}yeDraw()});
 $('yeX').addEventListener('click',()=>$('ye').close());
 $('yeS').addEventListener('click',()=>{
+  if(ye.vg&&ye.vc.length<2){toast('Pick at least 2 colors for variegated yarn');return}
   const name=$('yeN').value.trim();
   const i=ye.n-1,old=S.yarns[i];
   const photo=ye.photo;
   if(ye.mode!=='edit'){
     if(!name&&!photo&&!ye.sw){toast('Pick a color, take a photo or add a name first');return}
-    const ny={id:uid(),n:ye.n,name:name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:'New yarn '+ye.n),photo:photo||null,tint:ye.tint||'#d9b8c4',sw:ye.sw?1:0};
+    const ny={id:uid(),n:ye.n,name:name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:'New yarn '+ye.n),photo:photo||null,tint:ye.tint||'#d9b8c4',sw:ye.sw?1:0,vc:ye.vg&&ye.vc.length>1?ye.vc.slice():null};
     if(!S.retired.some(r=>r.id===old.id))S.retired.push(old);S.yarns[i]=ny;
     const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
     toast(`Yarn ${ye.n} is now ${ny.name}`);
   }else{
-    S.yarns[i]={...old,name:name||old.name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0};
+    S.yarns[i]={...old,name:name||old.name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0,vc:ye.vg&&ye.vc.length>1?ye.vc.slice():null};
   }
   saveLocal();drawAll();drawYarns();
   $('ye').close();
@@ -661,7 +669,7 @@ function drawPK(){
   }else{
     $('pkH').textContent=`Pick a yarn for slot ${pk.n}. It's copied into this project, so changing it here won't change the other project.`;
     const seen=new Set(),L=[];
-    const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?tintOf(y):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};
+    const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?(isArr(y.vc)&&y.vc.length>1?y.vc.join():tintOf(y)):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};
     A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});
     fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});
     pk.list=L.filter(x=>!q||(x.y.name+' '+x.from).toLowerCase().includes(q));
