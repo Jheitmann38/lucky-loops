@@ -516,15 +516,15 @@ $('more').addEventListener('click',()=>{showAll=true;drawLog()});
 let pe={id:null,yn:1,r:1,s:1};
 function peDraw(){
   const ky=dk(S,'y');
-  if(ky){$('peY').innerHTML=Y().map(y=>`<button data-py="${y.n}" aria-pressed="${y.n===pe.yn}" aria-label="Yarn ${y.n} ${esc(yName(y,y.n))}">${sw(y,'')}<b>${y.n}</b></button>`).join('');
-    $('peSel').textContent='No. '+pe.yn+' · '+yName(S.yarns[pe.yn-1],pe.yn)}
+  if(ky){$('peY').innerHTML=Y().map(y=>`<button data-py="${y.n}" aria-pressed="${y.n===pe.yn&&!!(!pe.id||pe.yT||y.id===pe.yid)}" aria-label="Yarn ${y.n} ${esc(yName(y,y.n))}">${sw(y,'')}<b>${y.n}</b></button>`).join('');
+    {const old=pe.id&&!pe.yT&&pe.yid&&(S.yarns[pe.yn-1]||{}).id!==pe.yid;$('peSel').textContent='No. '+pe.yn+' · '+(old?yName(yarnById(pe.yid),pe.yn)+' (old yarn)':yName(S.yarns[pe.yn-1],pe.yn))}}
   $('peR').textContent=pe.r;
   if(pe.id){$('peN').textContent=pe.pos;$('peOf').textContent='Stripe '+pe.pos+' of '+S.log.length+' · 1 is the first'}
 }
 function openPE(id){
   const e=id&&S.log.find(x=>x.id===id);
   const ky=dk(S,'y'),ks=dk(S,'s'),kr=dk(S,'r');
-  pe=e?{id,yn:e.yn||1,r:e.r||1,s:e.s||1,pos:S.log.length-S.log.indexOf(e)}:{id:null,yn:Math.min(pe.yn||1,ky||1),r:Math.min(pe.r||1,50),s:Math.min(pe.s||1,ks||1)};
+  pe=e?{id,yn:e.yn||1,r:e.r||1,s:e.s||1,pos:S.log.length-S.log.indexOf(e),yid:e.yn!=null?(yarnOfEntry(e)||{}).id:null,yT:0}:{id:null,yn:Math.min(pe.yn||1,ky||1),r:Math.min(pe.r||1,50),s:Math.min(pe.s||1,ks||1)};
   $('peYw').hidden=!ky;$('peSw').hidden=!ks;$('peRw').hidden=!kr;
   $('peT').textContent=e?'Edit stripe':'Add past rows';
   $('peH').textContent=e?'Fix the '+S.dice.map(d=>USE[d.u].toLowerCase()).join(' or ')+'.':'Add stripes in the order she made them, starting with the very first one.';
@@ -534,7 +534,7 @@ function openPE(id){
   $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;$('peDel').hidden=!e;$('peDel').textContent='Remove stripe';delete $('peDel').dataset.sure;
   peDraw();$('pe').showModal();
 }
-$('peY').addEventListener('click',ev=>{const b=ev.target.closest('[data-py]');if(b){pe.yn=+b.dataset.py;peDraw()}});
+$('peY').addEventListener('click',ev=>{const b=ev.target.closest('[data-py]');if(b){pe.yn=+b.dataset.py;pe.yT=1;peDraw()}});
 $('peM').addEventListener('click',()=>{pe.r=Math.max(1,pe.r-1);peDraw()});
 $('peP').addEventListener('click',()=>{pe.r=Math.min(50,pe.r+1);peDraw()});
 $('peE').addEventListener('click',()=>{pe.pos=Math.max(1,pe.pos-1);peDraw()});
@@ -543,7 +543,7 @@ $('peX').addEventListener('click',()=>$('pe').close());
 function peSave(again){
   const hy=dk(S,'y')>0,hs=dk(S,'s')>0,hr=dk(S,'r')>0;
   const s=+$('peS').value||1;pe.s=s;
-  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(hy&&e.yn!==pe.yn){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}if(hs&&e.s!==s){e.s=s;delete e.sx}if(hr)e.r=pe.r;const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
+  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(hy&&(e.yn!==pe.yn||(pe.yT&&(yarnOfEntry(e)||{}).id!==S.yarns[pe.yn-1].id))){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}if(hs&&e.s!==s){e.s=s;delete e.sx}if(hr)e.r=pe.r;const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
   else{
     const e={id:uid(),t:Date.now(),past:true,swaps:[]};
     if(hy){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id}if(hs)e.s=s;if(hr)e.r=pe.r;
