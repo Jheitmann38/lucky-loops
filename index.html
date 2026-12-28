@@ -459,7 +459,7 @@ function drawResult(){
 let showAll=false;
 function fmt(t){const d=new Date(t);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
 function lines(e){const y=e.yn!=null?yarnOfEntry(e):null,st=e.s!=null?stOfE(e):null;const rw=e.r!=null?`${e.r} ${e.r===1?'row':'rows'}`:null;
-  if(e.yn!=null)return[yName(y,e.yn),['#'+e.yn,st?stName(st,e.s):null,rw].filter(Boolean).join(' · ')];
+  if(e.yn!=null)return[yName(y,e.yn),['#'+e.yn,st?'#'+e.s+' '+stName(st,e.s):null,rw].filter(Boolean).join(' · ')];
   if(st)return[stName(st,e.s),['No. '+e.s,rw].filter(Boolean).join(' · ')];
   return[rw||'Stripe',''];}
 function drawLog(){
