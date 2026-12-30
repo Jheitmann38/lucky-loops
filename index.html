@@ -204,6 +204,10 @@ details.imp .f{display:grid;gap:8px}
 #mvBar span{flex:1;font-weight:800;font-size:15px}
 #log li.pend{outline:2px dashed var(--acc);outline-offset:-2px;border-radius:12px}
 #mvOk{background:var(--acc);border-color:var(--acc);color:var(--btnink)}
+.acc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;border-top:1.5px dashed var(--line);margin-top:12px;padding-top:10px}
+.acc h3{font-size:18px;font-weight:800;margin:2px 0 0}
+.same{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--badge);border-radius:12px;padding:10px;margin-top:10px}
+.same p{flex:1 1 100%;margin:0;font-weight:800;color:var(--acc)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rolling .die svg,.landed .die svg,.die.spin svg{animation:none}#toast{transition:none}}
 </style>
@@ -268,6 +272,7 @@ details.imp .f{display:grid;gap:8px}
     <div class="box"><h3>Delete project</h3><p class="hint" id="pDelH">Removes this project's yarns, stitches and stripes from this phone. Copy a backup first.</p><button class="btn danger" id="pDel">Delete this project</button></div>
   </div>
   <div class="pane" id="pY">
+    <div class="seg" id="ylK" role="group" aria-label="Main or 2nd yarns" hidden><button type="button" data-k="y">Main yarns</button><button type="button" data-k="a">2nd yarns</button></div>
     <button class="btn solid" id="openBin">Yarn bin: every yarn this project has used</button>
     <p class="hint" id="ylH">Tap a yarn to rename it or take a new photo. Changes save as you type.</p>
     <div id="yl" style="display:grid;gap:8px"></div>
@@ -324,7 +329,7 @@ details.imp .f{display:grid;gap:8px}
   <div class="ft"><button id="yeS" class="pri">Save</button></div>
 </dialog>
 
-<dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div id="peYw" style="display:grid;gap:12px"><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div></div><div id="peSw" style="display:grid;gap:12px"><label class="label" for="peS">Stitch</label><select id="peS"></select></div><div class="fld" id="peRw"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
+<dialog id="pe" aria-label="Add a past stripe"><div class="dh"><h2 id="peT">Add past rows</h2><button class="icon" id="peX">Cancel</button></div><div class="in"><p class="hint" id="peH">Add stripes in the order she made them, starting from the first one.</p><div id="peYw" style="display:grid;gap:12px"><div class="lh"><p class="label">Yarn</p><span id="peSel"></span></div><div class="yg" id="peY"></div></div><div id="peAw" style="display:grid;gap:12px" hidden><label class="label" for="peA">2nd yarn (held together)</label><select id="peA"></select></div><div id="peSw" style="display:grid;gap:12px"><label class="label" for="peS">Stitch</label><select id="peS"></select></div><div class="fld" id="peRw"><p class="label">Rows</p><div class="step"><button id="peM" aria-label="One fewer row">−</button><output id="peR">1</output><button id="peP" aria-label="One more row">+</button></div></div><div id="peMv" hidden class="fld"><p class="label">Position in the blanket<span class="hint" id="peOf" style="display:block;font-weight:600"></span></p><div class="step"><button id="peE" aria-label="Move earlier">−</button><output id="peN">1</output><button id="peL" aria-label="Move later">+</button></div></div></div><div class="ft"><button id="peSave" class="pri">Add</button><button class="lnk" id="peMore" hidden>Add another</button><button class="lnk" id="peDel" hidden>Remove stripe</button></div></dialog>
 
 <dialog id="adm" aria-label="Admin"><div class="dh"><h2>Admin</h2><button class="icon" id="admX">Done</button></div><div class="in"><p class="hint" id="admInfo"></p><div class="box"><h3>Backup first</h3><button class="btn solid" id="admC">Copy backup</button></div><div class="box"><h3>Reload the app</h3><p class="hint">Gets the newest version. Nothing saved is changed.</p><button class="btn" id="admR">Reload latest version</button></div><div class="box"><h3>Go back to the old save</h3><p class="hint">Rebuilds the app from the save made before projects existed. New projects, and stripes added since the update, are set aside.</p><button class="btn danger" id="admV" data-l="Go back to the old save">Go back to the old save</button></div><div class="box"><h3>Erase everything</h3><p class="hint">Deletes every project, stripe, photo and catalog stitch on this phone and starts fresh with the original yarns and stitches. Only a backup can bring it back.</p><button class="btn danger" id="admE" data-l="Erase everything">Erase everything</button></div></div></dialog>
 
@@ -354,7 +359,7 @@ const DEF_ST=[
 const KEY='diceBlanket.v1',KEY2='luckyLoops.v2';
 const NL=String.fromCharCode(10);
 const SIZES=[4,6,8,10,12,20];
-const USE={y:'Yarn',s:'Stitch',r:'Rows'},USEL={y:'Yarn color',s:'Stitch',r:'Rows'};
+const USE={y:'Yarn',s:'Stitch',r:'Rows',a:'2nd yarn'},USEL={y:'Yarn color',s:'Stitch',r:'Rows',a:'2nd yarn (held together)'};
 const DEF_DICE=()=>[{k:20,u:'y'},{k:12,u:'s'},{k:4,u:'r'}];
 const isArr=Array.isArray;
 const $=id=>document.getElementById(id);
@@ -374,9 +379,9 @@ const blankY=n=>({id:uid(),n,name:'',photo:null});
 const blankS=n=>({n,name:'',ab:'',uk:'',know:false,steps:''});
 const txt=s=>String(s??'').trim();
 function stFromCat(c,n){const s={n,name:String(c.name||''),ab:String(c.ab||''),uk:String(c.uk||''),know:!!c.know,steps:String(c.steps||''),cid:c.cid};if(typeof c.src==='string'&&/^https:\/\//.test(c.src)){s.src=c.src;s.srcName=String(c.srcName||'source')}return s}
-function ensure(P){const ky=dk(P,'y'),ks=dk(P,'s');while(P.yarns.length<ky)P.yarns.push(blankY(P.yarns.length+1));while(P.stitches.length<ks)P.stitches.push(blankS(P.stitches.length+1));P.yarns.forEach((y,i)=>y.n=i+1);P.stitches.forEach((s,i)=>s.n=i+1);return P}
-const okDice=d=>isArr(d)&&d.length>=2&&d.length<=3&&d.every(x=>x&&SIZES.includes(x.k)&&USE[x.u])&&new Set(d.map(x=>x.u)).size===d.length;
-function normP(p,i){if(!p||typeof p!=='object'||isArr(p))p={};const P={...p};P.id=typeof p.id==='string'&&p.id?p.id:uid();P.name=typeof p.name==='string'&&p.name.trim()?p.name:'Project '+(i+1);P.dice=okDice(p.dice)?p.dice.map(x=>({k:x.k,u:x.u})):DEF_DICE();['yarns','retired','stitches','log'].forEach(k=>{if(!isArr(P[k]))P[k]=[]});P.yarns=P.yarns.map((y,j)=>y&&typeof y==='object'?y:blankY(j+1));P.stitches=P.stitches.map((s,j)=>s&&typeof s==='object'?s:blankS(j+1));P.log=P.log.filter(e=>e&&typeof e==='object');return ensure(P)}
+function ensure(P){const ky=dk(P,'y'),ks=dk(P,'s'),ka=dk(P,'a');if(!isArr(P.acc))P.acc=[];if(!isArr(P.accR))P.accR=[];while(P.acc.length<ka)P.acc.push(blankY(P.acc.length+1));P.acc.forEach((y,i)=>y.n=i+1);while(P.yarns.length<ky)P.yarns.push(blankY(P.yarns.length+1));while(P.stitches.length<ks)P.stitches.push(blankS(P.stitches.length+1));P.yarns.forEach((y,i)=>y.n=i+1);P.stitches.forEach((s,i)=>s.n=i+1);return P}
+const okDice=d=>isArr(d)&&d.length>=2&&d.length<=4&&d.every(x=>x&&SIZES.includes(x.k)&&USE[x.u])&&new Set(d.map(x=>x.u)).size===d.length;
+function normP(p,i){if(!p||typeof p!=='object'||isArr(p))p={};const P={...p};P.id=typeof p.id==='string'&&p.id?p.id:uid();P.name=typeof p.name==='string'&&p.name.trim()?p.name:'Project '+(i+1);P.dice=okDice(p.dice)?p.dice.map(x=>({k:x.k,u:x.u})):DEF_DICE();['yarns','retired','stitches','log','acc','accR'].forEach(k=>{if(!isArr(P[k]))P[k]=[]});P.yarns=P.yarns.map((y,j)=>y&&typeof y==='object'?y:blankY(j+1));P.stitches=P.stitches.map((s,j)=>s&&typeof s==='object'?s:blankS(j+1));P.log=P.log.filter(e=>e&&typeof e==='object');return ensure(P)}
 function normApp(a){if(!a||!isArr(a.projects)||!a.projects.length)throw new Error('bad');const seen=new Set();const projects=a.projects.map((p,i)=>{const P=normP(p,i);if(seen.has(P.id))P.id=uid();seen.add(P.id);return P});const cat=isArr(a.cat)?a.cat.filter(c=>c&&typeof c.name==='string'&&c.name.trim()).map(c=>({...c,cid:typeof c.cid==='string'&&c.cid[0]==='u'?c.cid:'u'+uid()})):[];return{v:2,swatchV:a.swatchV,cur:projects.some(p=>p.id===a.cur)?a.cur:projects[0].id,projects,cat}}
 function fromV1(j,name){fill(j);const P=normP({id:uid(),name,dice:DEF_DICE(),yarns:j.yarns,retired:j.retired,stitches:j.stitches.map((s,i)=>s&&typeof s==='object'&&!s.cid&&DEF_ST[i]&&s.name===DEF_ST[i].name?{...s,cid:'c'+(i+1)}:s),log:j.log,init:'blanket'},0);toSw(P);return P}
 function load(){
@@ -393,8 +398,9 @@ function saveLocal(){try{localStorage.setItem(KEY2,JSON.stringify(A))}catch(e){t
 const allCat=()=>CAT0.concat(A.cat);
 
 const Y=()=>S.yarns.slice(0,dk(S,'y'));
+var yk='y';const LY=()=>yk==='a'?S.acc:S.yarns,LR=()=>yk==='a'?S.accR:S.retired,KY=()=>dk(S,yk);
 const ST=()=>S.stitches.slice(0,dk(S,'s'));
-const yarnById=id=>S.yarns.find(y=>y.id===id)||S.retired.find(y=>y.id===id)||null;
+const yarnById=id=>S.yarns.find(y=>y.id===id)||S.retired.find(y=>y.id===id)||(S.acc||[]).find(y=>y.id===id)||(S.accR||[]).find(y=>y.id===id)||null;
 const okSrc=s=>typeof s==='string'&&(/^data:image\/(jpeg|png|webp);base64,/.test(s)||/^\/_blob\//.test(s)||/^https:\/\//.test(s));
 const phOf=y=>PH[y.ph||y.id]||null;
 const photoOf=y=>y&&!y.sw?(okSrc(y.photo)?y.photo:phOf(y)):null;
@@ -402,20 +408,22 @@ const tintOf=y=>{if(!y)return'#d9b8c4';if(y.tint&&/^#[0-9a-f]{6}$/i.test(y.tint)
 const isSet=y=>!!(y&&(txt(y.name)||photoOf(y)||y.sw));
 const TEX='repeating-linear-gradient(60deg,rgb(255 255 255/.18) 0 2px,transparent 2px 7px),repeating-linear-gradient(-60deg,rgb(0 0 0/.16) 0 2px,transparent 2px 7px)';
 const vgOf=y=>y&&y.sw&&isArr(y.vc)&&y.vc.length>1?y.vc.filter(c=>/^#[0-9a-f]{6}$/i.test(c)):null;
+const hexRgb=h=>/^#[0-9a-f]{6}$/i.test(h||'')?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):null;
+const sameCol=(a,b)=>{if(!isSet(a)||!isSet(b))return false;if(txt(a.name)&&txt(a.name).toLowerCase()===txt(b.name).toLowerCase())return true;const p=hexRgb(tintOf(a)),q=hexRgb(tintOf(b));return !!(p&&q)&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<40};
 const bands=(vc,w)=>`repeating-linear-gradient(135deg,${vc.map((c,i)=>`${c} ${i*w}px ${(i+1)*w}px`).join(',')})`;
 const sw=(y,alt)=>{if(!isSet(y))return '<div class="sw"></div>';const p=photoOf(y);return `<div class="sw${p?'':' c'}" style="background-color:${esc(tintOf(y))}${!p&&vgOf(y)?`;background-image:${TEX},${bands(vgOf(y),9)}`:''}">${p?`<img src="${esc(p)}" alt="${esc(alt||'')}">`:''}</div>`};
 const yName=(y,n)=>y&&txt(y.name)?y.name:'Yarn '+n;
 const stName=(st,n)=>st&&txt(st.name)?st.name:'Stitch '+n;
 const stOfE=e=>e.sx?{...blankS(e.s),...e.sx,n:e.s}:(S.stitches[e.s-1]||blankS(e.s));
 const yarnOfEntry=e=>yarnById(e.swaps&&e.swaps.length?e.swaps[e.swaps.length-1]:e.y);
-const valOf=(e,u)=>u==='y'?e.yn:u==='s'?e.s:e.r;
+const valOf=(e,u)=>u==='y'?e.yn:u==='s'?e.s:u==='a'?e.an:e.r;
 function freezeSt(n,o){o=o||S.stitches[n-1];if(!o||!txt(o.name))return;const sx={name:o.name,ab:o.ab||'',uk:o.uk||'',know:!!o.know,steps:o.steps||''};if(o.src){sx.src=o.src;sx.srcName=o.srcName||''}S.log.forEach(e=>{if(e.s===n&&!e.sx)e.sx=sx})}
-function retireY(i){const o=S.yarns[i];if(isSet(o)&&S.log.some(e=>e.y===o.id||(e.swaps||[]).includes(o.id))&&!S.retired.some(r=>r.id===o.id))S.retired.push(o)}
+function retireY(i){const o=LY()[i],RR=LR();if(isSet(o)&&S.log.some(e=>e.y===o.id||e.a===o.id||(e.swaps||[]).includes(o.id))&&!RR.some(r=>r.id===o.id))RR.push(o)}
 function copyYarn(y,n){const c={id:uid(),n,name:y.name||'',photo:okSrc(y.photo)?y.photo:null,tint:tintOf(y),sw:y.sw?1:0,vc:isArr(y.vc)?y.vc.slice():null};if(!c.photo&&phOf(y))c.ph=y.ph||y.id;return c}
 function sure(b,msg){if(b.dataset.sure){delete b.dataset.sure;return true}const t=b.textContent;b.dataset.sure=1;b.textContent=msg||'Tap again';setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=t}},3500);return false}
 
 /* dice drawing */
-const DIE={y:['#BC84D6','#7440A1','#41196C'],s:['#BFDAC0','#7FA88B','#355F4E'],r:['#FDE1C2','#DCA778','#9D664D']};
+const DIE={y:['#BC84D6','#7440A1','#41196C'],s:['#BFDAC0','#7FA88B','#355F4E'],r:['#FDE1C2','#DCA778','#9D664D'],a:['#F7C1DC','#D86CA4','#8C2F63']};
 function dieSVG(k,u,val,ix){const [l,m,d]=DIE[u],v=esc(val),id='g'+ix+u,fs=String(val).length>1?27:31; const g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${m}"/></linearGradient></defs><ellipse cx="50" cy="97" rx="30" ry="4" fill="#2a1838" opacity=".2"/>`; const num=(x,y)=>`<text class="n" x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="#FFF5DB" stroke="${d}" stroke-width="1.4" paint-order="stroke">${v}</text>`; const sm=(x,y,t,r)=>`<text x="${x}" y="${y}" font-size="8" fill="#FFF5DB" opacity=".55" text-anchor="middle" transform="rotate(${r} ${x} ${y})">${t}</text>`; const ln=`stroke="#fff" stroke-opacity=".38" stroke-width="1.2" fill="none" stroke-linejoin="round"`; const hl=`<path d="M33 44c8-7 22-7 30 2" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>`; const o=`<svg viewBox="0 0 100 100" aria-hidden="true">${g}`;
  if(k===20)return `${o}<polygon points="50,3 91,26 91,72 50,95 9,72 9,26" fill="url(#${id}a)"/><polygon points="50,21 79,68 21,68" fill="url(#${id}b)"/><path d="M50 3V21M9 26 50 21 91 26M9 26 21 68 9 72M91 26 79 68 91 72M21 68 50 95 79 68" ${ln}/>${hl}${sm(27,42,'7',-35)}${sm(73,42,'13',35)}${sm(50,86,'4',0)}${num(50,59)}</svg>`;
  if(k===12)return `${o}<polygon points="50,4 95,37 78,92 22,92 5,37" fill="url(#${id}a)"/><polygon points="50,23 73,40 64,69 36,69 27,40" fill="url(#${id}b)"/><path d="M50 4V23M95 37 73 40M78 92 64 69M22 92 36 69M5 37 27 40" ${ln}/>${hl}${sm(22,58,'9',-60)}${sm(78,58,'5',60)}${sm(50,84,'11',0)}${num(50,57)}</svg>`;
@@ -448,6 +456,7 @@ function drawResult(){
   if(e.yn!=null){const y=yarnOfEntry(e),orig=yarnById(e.y),set=isSet(y);
     const swapped=e.swaps&&e.swaps.length?`<p class="was">Swapped in from the bin. Rolled ${esc(orig?.name||'')}.</p>`:'';
     h+=`<div class="yarn">${sw(y,y?.name)}<div><p class="meta">Yarn / No. ${e.yn}</p><h2>${esc(yName(y,e.yn))}</h2>${set?'':'<p class="was">This yarn slot isn\'t set up yet.</p>'}${swapped}${e.yn<=dk(S,'y')?`<button class="lnk" id="swapB">${set?'Swap yarn':'Set up yarn'}</button>`:''}</div></div>`}
+  if(e.an!=null){const ay=yarnById(e.a);h+=`<div class="acc">${sw(ay,'')}<div><p class="meta">2nd yarn, held together / No. ${e.an}</p><h3>${esc(yName(ay,e.an))}</h3></div></div>`;if(e.yn!=null&&sameCol(yarnOfEntry(e),ay))h+=`<div class="same"><p>Both yarns are the same color.</p><button class="btn" data-rr="y">Reroll main</button><button class="btn" data-rr="a">Reroll 2nd yarn</button></div>`}
   const st=e.s!=null?stOfE(e):null;
   if(st||e.r!=null){
     const left=st?`<div><p class="meta"><span>Stitch / No. ${e.s}</span>${st.know||!txt(st.name)?'':'<span class="tag">Still learning</span>'}</p><h3>${esc(stName(st,e.s))}</h3>${st.uk||st.ab?`<p class="uk">${esc([st.ab,st.uk].filter(Boolean).join(' · '))}</p>`:''}</div>`:`<div><p class="meta">Rows</p><h3>Work ${e.r} ${e.r===1?'row':'rows'}</h3></div>`;
@@ -459,7 +468,7 @@ function drawResult(){
 let showAll=false;
 function fmt(t){const d=new Date(t);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+', '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
 function lines(e){const y=e.yn!=null?yarnOfEntry(e):null,st=e.s!=null?stOfE(e):null;const rw=e.r!=null?`${e.r} ${e.r===1?'row':'rows'}`:null;
-  if(e.yn!=null)return[yName(y,e.yn),['#'+e.yn,st?'#'+e.s+' '+stName(st,e.s):null,rw].filter(Boolean).join(' · ')];
+  if(e.yn!=null)return[yName(y,e.yn)+(e.an!=null?' + '+yName(yarnById(e.a),e.an):''),['#'+e.yn+(e.an!=null?' + #'+e.an:''),st?'#'+e.s+' '+stName(st,e.s):null,rw].filter(Boolean).join(' · ')];
   if(st)return[stName(st,e.s),['No. '+e.s,rw].filter(Boolean).join(' · ')];
   return[rw||'Stripe',''];}
 function drawLog(){
@@ -468,7 +477,7 @@ function drawLog(){
   $('pName').textContent=S.name;
   $('sub').textContent=L.length?`Stripe ${L.length}${anyR?` · ${rows} ${rows===1?'row':'rows'} so far`:''}`:'Roll for your next stripe';
   $('tot').textContent=`${L.length} ${L.length===1?'stripe':'stripes'}${anyR?` · ${rows} ${rows===1?'row':'rows'}`:''}`;
-  $('stripe').innerHTML=L.slice().reverse().map((e,i)=>`<i style="flex:${e.r||1};background-color:${e.yn!=null?esc(tintOf(yarnOfEntry(e))):(i%2?'var(--seam)':'var(--acc)')}${e.yn!=null&&vgOf(yarnOfEntry(e))?`;background-image:${TEX},${bands(vgOf(yarnOfEntry(e)),5)}`:''}"></i>`).join('');
+  $('stripe').innerHTML=L.slice().reverse().map((e,i)=>`<i style="flex:${e.r||1};background-color:${e.yn!=null?esc(tintOf(yarnOfEntry(e))):(i%2?'var(--seam)':'var(--acc)')}${e.yn!=null&&vgOf(yarnOfEntry(e))?`;background-image:${TEX},${bands(vgOf(yarnOfEntry(e)),5)}`:''}${e.an!=null?`;background-image:${TEX},${bands([...(vgOf(yarnOfEntry(e))||[tintOf(yarnOfEntry(e))]),tintOf(yarnById(e.a))].map(esc),4)}`:''}"></i>`).join('');
   const shown=showAll?L:L.slice(0,30);
   $('log').innerHTML=shown.length?shown.map(e=>{
     const o=e.yn!=null?yarnById(e.y):null,[t1,t2]=lines(e);
@@ -492,7 +501,7 @@ $('roll').addEventListener('click',()=>{
   function finish(){
     panel.classList.remove('rolling');if(!reduce){panel.classList.add('landed');setTimeout(()=>panel.classList.remove('landed'),400)}
     const e={id:uid(),t:Date.now(),swaps:[]};
-    D.forEach((d,i)=>{const v=vals[i];if(d.u==='y'){e.yn=v;e.y=S.yarns[v-1].id}else if(d.u==='s')e.s=v;else e.r=v});
+    D.forEach((d,i)=>{const v=vals[i];if(d.u==='y'){e.yn=v;e.y=S.yarns[v-1].id}else if(d.u==='s')e.s=v;else if(d.u==='a'){e.an=v;e.a=S.acc[v-1].id}else e.r=v});
     S.log.unshift(e);saveLocal();drawAll();
     rolling=false;$('roll').disabled=false;
     try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}
@@ -502,7 +511,7 @@ $('roll').addEventListener('click',()=>{
 const GRIP='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';let dg=null;const LG=$('log');LG.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.gr');if(!h)return;ev.preventDefault();const li=h.closest('li');dg={li,before:[...LG.children].map(x=>x.dataset.id).join()};li.classList.add('drag');try{LG.setPointerCapture(ev.pointerId)}catch(x){}});LG.addEventListener('pointermove',ev=>{if(!dg)return;ev.preventDefault();const y=ev.clientY;if(y<40)scrollBy(0,-6);else if(y>innerHeight-40)scrollBy(0,6);let nx=null;for(const it of LG.children){if(it===dg.li)continue;const r=it.getBoundingClientRect();if(y<r.top+r.height/2){nx=it;break}}if(nx!==dg.li.nextSibling)LG.insertBefore(dg.li,nx)});var pendMv=null;const dEnd=()=>{if(!dg)return;const ids=[...LG.children].map(x=>x.dataset.id).filter(Boolean),li=dg.li;li.classList.remove('drag');dg=null;LG.querySelectorAll('.pend').forEach(x=>x.classList.remove('pend'));if(ids.join()===S.log.slice(0,ids.length).map(e=>e.id).join()){pendMv=null;$('mvBar').hidden=true;return}pendMv=ids;li.classList.add('pend');$('mvT').textContent=`Move this stripe to spot ${S.log.length-ids.indexOf(li.dataset.id)}?`;$('mvBar').hidden=false};
 $('mvOk').addEventListener('click',()=>{if(!pendMv)return;const ids=pendMv,sy=scrollY,f0=S.log[0];const top=ids.map(id=>S.log.find(e=>e.id===id)).filter(Boolean);S.log=top.concat(S.log.filter(e=>!ids.includes(e.id)));saveLocal();drawLog();if(S.log[0]!==f0)drawResult();scrollTo(0,sy);toast('Stripe moved')});
 $('mvNo').addEventListener('click',()=>{const sy=scrollY;drawLog();scrollTo(0,sy);toast('Move canceled')});LG.addEventListener('pointerup',dEnd);LG.addEventListener('pointercancel',dEnd);
-$('dice').addEventListener('click',ev=>{const b=ev.target.closest('.die');if(!b||rolling||b.classList.contains('spin'))return;const d=S.dice[+b.dataset.i];if(!d)return;const k=d.k,n=rnd(k),tx=()=>b.querySelector('text.n');b.classList.add('spin');const tk=setInterval(()=>{const t=tx();if(t)t.textContent=rnd(k)},90);setTimeout(()=>{clearInterval(tk);const t=tx();if(t)t.textContent=n;b.classList.remove('spin');const s=$('solo');s.innerHTML=d.u==='y'?`Yarn die only: <b>#${n} ${esc(yName(S.yarns[n-1],n))}</b>. Not added to the blanket.`:d.u==='s'?`Stitch die only: <b>#${n} ${esc(stName(S.stitches[n-1],n))}</b>. Not added to the blanket.`:`Rows die only: <b>${n} ${n===1?'row':'rows'}</b>. Not added to the blanket.`;s.hidden=false},reduce?150:900)});
+$('dice').addEventListener('click',ev=>{const b=ev.target.closest('.die');if(!b||rolling||b.classList.contains('spin'))return;const d=S.dice[+b.dataset.i];if(!d)return;const k=d.k,n=rnd(k),tx=()=>b.querySelector('text.n');b.classList.add('spin');const tk=setInterval(()=>{const t=tx();if(t)t.textContent=rnd(k)},90);setTimeout(()=>{clearInterval(tk);const t=tx();if(t)t.textContent=n;b.classList.remove('spin');const s=$('solo');s.innerHTML=d.u==='y'?`Yarn die only: <b>#${n} ${esc(yName(S.yarns[n-1],n))}</b>. Not added to the blanket.`:d.u==='s'?`Stitch die only: <b>#${n} ${esc(stName(S.stitches[n-1],n))}</b>. Not added to the blanket.`:d.u==='a'?`2nd yarn die only: <b>#${n} ${esc(yName(S.acc[n-1],n))}</b>. Not added to the blanket.`:`Rows die only: <b>${n} ${n===1?'row':'rows'}</b>. Not added to the blanket.`;s.hidden=false},reduce?150:900)});
 /* remove with second tap */
 $('log').addEventListener('click',ev=>{
   const ed=ev.target.closest('[data-ed]');if(ed){openPE(ed.dataset.ed);return}
@@ -525,7 +534,7 @@ function openPE(id){
   const e=id&&S.log.find(x=>x.id===id);
   const ky=dk(S,'y'),ks=dk(S,'s'),kr=dk(S,'r');
   pe=e?{id,yn:e.yn||1,r:e.r||1,s:e.s||1,pos:S.log.length-S.log.indexOf(e),yid:e.yn!=null?(yarnOfEntry(e)||{}).id:null,yT:0}:{id:null,yn:Math.min(pe.yn||1,ky||1),r:Math.min(pe.r||1,50),s:Math.min(pe.s||1,ks||1)};
-  $('peYw').hidden=!ky;$('peSw').hidden=!ks;$('peRw').hidden=!kr;
+  $('peYw').hidden=!ky;{const ka=dk(S,'a');$('peAw').hidden=!ka;if(ka){$('peA').innerHTML=S.acc.slice(0,ka).map(y=>`<option value="${y.n}">${y.n}. ${esc(yName(y,y.n))}</option>`).join('');$('peA').value=String(e&&e.an&&e.an<=ka?e.an:1)}pe.aT=0}$('peSw').hidden=!ks;$('peRw').hidden=!kr;
   $('peT').textContent=e?'Edit stripe':'Add past rows';
   $('peH').textContent=e?'Fix the '+S.dice.map(d=>USE[d.u].toLowerCase()).join(' or ')+'.':'Add stripes in the order she made them, starting with the very first one.';
   const opts=ST().map(t=>[t.n,stName(t,t.n)]);if(e&&e.s!=null&&e.s>ks)opts.push([e.s,stName(stOfE(e),e.s)]);
@@ -534,6 +543,7 @@ function openPE(id){
   $('peSave').textContent=e?'Save':'Add';$('peMore').hidden=!!e;$('peMv').hidden=!e;$('peDel').hidden=!e;$('peDel').textContent='Remove stripe';delete $('peDel').dataset.sure;
   peDraw();$('pe').showModal();
 }
+$('peA').addEventListener('change',()=>{pe.aT=1});
 $('peY').addEventListener('click',ev=>{const b=ev.target.closest('[data-py]');if(b){pe.yn=+b.dataset.py;pe.yT=1;peDraw()}});
 $('peM').addEventListener('click',()=>{pe.r=Math.max(1,pe.r-1);peDraw()});
 $('peP').addEventListener('click',()=>{pe.r=Math.min(50,pe.r+1);peDraw()});
@@ -543,10 +553,10 @@ $('peX').addEventListener('click',()=>$('pe').close());
 function peSave(again){
   const hy=dk(S,'y')>0,hs=dk(S,'s')>0,hr=dk(S,'r')>0;
   const s=+$('peS').value||1;pe.s=s;
-  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(hy&&(e.yn!==pe.yn||(pe.yT&&(yarnOfEntry(e)||{}).id!==S.yarns[pe.yn-1].id))){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}if(hs&&e.s!==s){e.s=s;delete e.sx}if(hr)e.r=pe.r;const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
+  if(pe.id){const e=S.log.find(x=>x.id===pe.id);if(e){if(hy&&(e.yn!==pe.yn||(pe.yT&&(yarnOfEntry(e)||{}).id!==S.yarns[pe.yn-1].id))){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id;e.swaps=[]}if(hs&&e.s!==s){e.s=s;delete e.sx}if(hr)e.r=pe.r;if(dk(S,'a')&&pe.aT){const v=+$('peA').value||1;e.an=v;e.a=S.acc[v-1].id}const M=S.log.length,cur=M-S.log.indexOf(e);if(pe.pos!==cur){S.log.splice(S.log.indexOf(e),1);S.log.splice(M-pe.pos,0,e)}}toast(pe.pos?'Stripe '+pe.pos+' updated':'Stripe updated')}
   else{
     const e={id:uid(),t:Date.now(),past:true,swaps:[]};
-    if(hy){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id}if(hs)e.s=s;if(hr)e.r=pe.r;
+    if(hy){e.yn=pe.yn;e.y=S.yarns[pe.yn-1].id}if(hs)e.s=s;if(hr)e.r=pe.r;if(dk(S,'a')){const v=+$('peA').value||1;e.an=v;e.a=S.acc[v-1].id}
     const k=S.log.findIndex(x=>x.past);S.log.splice(k<0?S.log.length:k,0,e);
     toast('Stripe '+(S.log.length-S.log.indexOf(e))+' added');
   }
@@ -566,7 +576,7 @@ function readPhoto(file){return new Promise((res,rej)=>{const u=URL.createObject
 /* yarn editor: mode 'swap' (new yarn for the current roll) or 'edit' */
 let ye={mode:null,n:0,photo:null};
 function openYE(mode,n){
-  const y=S.yarns[n-1];if(!y)return;if(mode==='swap'&&!isSet(y))mode='edit';ye={mode,n,photo:mode==='edit'?y.photo:null,sw:mode==='edit'?!!y.sw:false,tint:mode==='edit'?tintOf(y):null,auto:'',vg:mode==='edit'&&isArr(y.vc)&&y.vc.length>1,vc:mode==='edit'&&isArr(y.vc)?y.vc.slice():[],vn:{}};$('yeN').value='';
+  const y=LY()[n-1];if(!y)return;if(mode==='swap'&&!isSet(y))mode='edit';ye={mode,n,photo:mode==='edit'?y.photo:null,sw:mode==='edit'?!!y.sw:false,tint:mode==='edit'?tintOf(y):null,auto:'',vg:mode==='edit'&&isArr(y.vc)&&y.vc.length>1,vc:mode==='edit'&&isArr(y.vc)?y.vc.slice():[],vn:{}};$('yeN').value='';
   $('yeT').textContent=mode==='swap'?'Swap yarn '+n:'Yarn '+n;
   $('yeH').textContent=mode==='swap'?`Ran out of ${yName(y,n)}? Snap the new yarn from the bin. It becomes number ${n} from now on, and this roll will show the swap.`:(isSet(y)?'Change the name or photo for this number.':'Give this yarn slot a name and a photo.');
   $('yeN').value=mode==='swap'?'':(y.name||'');
@@ -579,13 +589,13 @@ $('yeF').addEventListener('change',async()=>{
   const f=$('yeF').files[0];if(!f)return;
   try{const d=await readPhoto(f);ye.photo=d;ye.sw=true;ye.fromPhoto=1;if(ye.vg){ye.vc=lastVc.slice();ye.tint=ye.vc[0]||lastTint;if(ye.vc.length<2)toast('Only found one color. Tap more colors below.')}else{ye.tint=lastTint;if(lastVc.length>=3)toast('Lots of colors in that one. Tap Variegated to keep them all.')}yeDraw()}catch(e){toast('That photo didn\'t open. Try another.')}
 });
-function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?(isArr(y.vc)&&y.vc.length>1?y.vc.join():tintOf(y)):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
+function stashList(){const seen=new Set(),L=[];const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?(isArr(y.vc)&&y.vc.length>1?y.vc.join():tintOf(y)):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'));(P.acc||[]).slice(0,dk(P,'a')).forEach(y=>add(y,P.name+' · 2nd yarn'));(P.accR||[]).forEach(y=>add(y,P.name+' · 2nd yarn used up'))});fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});return L}
 function drawMine(){const L=stashList();ye.list=L;$('yeMine').innerHTML=L.length?L.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu2="${i}">Use</button></div>`).join(''):'<p class="hint">No other yarns yet.</p>'}
 function yeMode(m){$('ye').classList.toggle('mine',m==='mine');$('yeTab').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));if(m==='mine')drawMine()}
 [...document.querySelectorAll('#ye .in > *, #ye .ft')].forEach(el=>{if(!['yeH','yeTab','yeMine'].includes(el.id))el.classList.add('nw')});
 $('yeTab').addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(b)yeMode(b.dataset.m)});
-$('yeMine').addEventListener('click',ev=>{const b=ev.target.closest('[data-yu2]');if(!b)return;const x=ye.list[+b.dataset.yu2],n=ye.n;if(!x)return;const o=S.yarns[n-1];if(isSet(o)&&!S.retired.some(r=>r.id===o.id))S.retired.push(o);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===n)e.swaps=(e.swaps||[]).concat(c.id);saveLocal();$('ye').close();drawAll();if($('set').open)drawYarns();toast(`Yarn ${n} is now ${yName(c,n)}`)});
-function yeDraw(){const y=S.yarns[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeP').style.backgroundImage=ye.vg&&ye.vc.length>1&&!p?`${TEX},${bands(ye.vc,14)}`:'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.vg?ye.vc.includes(hx):ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.vg?(ye.vc.length?`Variegated · ${ye.vc.length} of 4 colors`:'Tap 2 to 4 colors, or take a photo'):ye.sw?(hit?hit[0]:ye.fromPhoto?'Color from your photo':'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint;$('yeVg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===!!ye.vg)))}
+$('yeMine').addEventListener('click',ev=>{const b=ev.target.closest('[data-yu2]');if(!b)return;const x=ye.list[+b.dataset.yu2],n=ye.n;if(!x)return;const o=LY()[n-1];if(isSet(o)&&!LR().some(r=>r.id===o.id))LR().push(o);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;LY()[n-1]=c;const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===n)e.swaps=(e.swaps||[]).concat(c.id);saveLocal();$('ye').close();drawAll();if($('set').open)drawYarns();toast(`Yarn ${n} is now ${yName(c,n)}`)});
+function yeDraw(){const y=LY()[ye.n-1],p=ye.sw?null:(ye.photo||(ye.mode==='edit'&&y?phOf(y):null));$('yeP').innerHTML=p?`<img src="${esc(p)}" alt="">`:'';$('yeP').className='sw pv'+(p?'':' c');$('yeP').style.backgroundColor=ye.sw||p?(ye.tint||''):'';$('yeP').style.backgroundImage=ye.vg&&ye.vc.length>1&&!p?`${TEX},${bands(ye.vc,14)}`:'';$('yeC').innerHTML=YCOL.map(([nm,hx])=>`<button type="button" data-hx="${hx}" data-nm="${esc(nm)}" aria-label="${esc(nm)}" aria-pressed="${ye.vg?ye.vc.includes(hx):ye.sw&&ye.tint===hx}" style="background-color:${hx}"></button>`).join('');const hit=YCOL.find(c=>c[1]===ye.tint);$('yeCn').textContent=ye.vg?(ye.vc.length?`Variegated · ${ye.vc.length} of 4 colors`:'Tap 2 to 4 colors, or take a photo'):ye.sw?(hit?hit[0]:ye.fromPhoto?'Color from your photo':'Custom color'):(p?'Using the photo':'Tap a color or take a photo');if(ye.tint&&/^#[0-9a-f]{6}$/i.test(ye.tint))$('yeK').value=ye.tint;$('yeVg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===!!ye.vg)))}
 function pickCol(hx,nm){ye.sw=true;ye.fromPhoto=0;const f=$('yeN');if(ye.vg){const i=ye.vc.indexOf(hx);if(i>=0)ye.vc.splice(i,1);else if(ye.vc.length>=4){toast('Up to 4 colors');return}else{ye.vc.push(hx);ye.vn[hx]=nm||'Custom'}ye.tint=ye.vc[0]||hx;const au=ye.vc.map(c=>ye.vn[c]||(YCOL.find(k=>k[1]===c)||[])[0]||'Custom').join(' + ');if(!f.value.trim()||f.value===ye.auto){f.value=au;ye.auto=au}}else{ye.tint=hx;if(nm&&(!f.value.trim()||f.value===ye.auto)){f.value=nm;ye.auto=nm}}yeDraw()}
 $('yeC').addEventListener('click',ev=>{const b=ev.target.closest('[data-hx]');if(b)pickCol(b.dataset.hx,b.dataset.nm)});
 $('yeK').addEventListener('input',()=>{if(!ye.vg)pickCol($('yeK').value,'')});
@@ -595,23 +605,24 @@ $('yeX').addEventListener('click',()=>$('ye').close());
 $('yeS').addEventListener('click',()=>{
   if(ye.vg&&ye.vc.length<2){toast('Pick at least 2 colors for variegated yarn');return}
   const name=$('yeN').value.trim();
-  const i=ye.n-1,old=S.yarns[i];
+  const i=ye.n-1,old=LY()[i];
   const photo=ye.photo;
   if(ye.mode!=='edit'){
     if(!name&&!photo&&!ye.sw){toast('Pick a color, take a photo or add a name first');return}
     const ny={id:uid(),n:ye.n,name:name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:'New yarn '+ye.n),photo:photo||null,tint:ye.tint||'#d9b8c4',sw:ye.sw?1:0,vc:ye.vg&&ye.vc.length>1?ye.vc.slice():null};
-    if(!S.retired.some(r=>r.id===old.id))S.retired.push(old);S.yarns[i]=ny;
+    if(!LR().some(r=>r.id===old.id))LR().push(old);LY()[i]=ny;
     const e=S.log[0];if(ye.mode==='swap'&&e&&!e.past&&e.yn===ye.n){e.swaps=(e.swaps||[]).concat(ny.id)}
     toast(`Yarn ${ye.n} is now ${ny.name}`);
   }else{
-    S.yarns[i]={...old,name:name||old.name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0,vc:ye.vg&&ye.vc.length>1?ye.vc.slice():null};
+    LY()[i]={...old,name:name||old.name||(ye.sw&&!ye.fromPhoto?$('yeCn').textContent:''),photo:photo!==undefined?photo:old.photo,tint:ye.tint||old.tint,sw:ye.sw?1:0,vc:ye.vg&&ye.vc.length>1?ye.vc.slice():null};
   }
   saveLocal();drawAll();drawYarns();
   $('ye').close();
 });
 $('result').addEventListener('click',ev=>{
   const e=S.log[0];
-  if(ev.target.closest('#swapB')&&e&&!e.past){openYE('swap',e.yn);return}
+  const rr=ev.target.closest('[data-rr]');if(rr&&e&&!e.past){if(rr.dataset.rr==='y'){const v=rnd(dk(S,'y'));e.yn=v;e.y=S.yarns[v-1].id;e.swaps=[]}else{const v=rnd(dk(S,'a'));e.an=v;e.a=S.acc[v-1].id}saveLocal();drawAll();toast(rr.dataset.rr==='y'?'Main yarn rerolled':'2nd yarn rerolled');return}
+  if(ev.target.closest('#swapB')&&e&&!e.past){yk='y';openYE('swap',e.yn);return}
   const ed=ev.target.closest('[data-edit-st]');if(ed){openSettings('pS',+ed.dataset.editSt);return}
   const pk=ev.target.closest('[data-pick-st]');if(pk)openPK('cat',+pk.dataset.pickSt);
 });
@@ -619,9 +630,9 @@ $('result').addEventListener('click',ev=>{
 /* dice editor */
 function diceEd(el,dice,onCh){
   el._d=dice.map(x=>({...x}));
-  el._draw=()=>{const D=el._d;el.innerHTML=`<div class="seg" role="group" aria-label="Number of dice"><button type="button" data-cnt="2" aria-pressed="${D.length===2}">2 dice</button><button type="button" data-cnt="3" aria-pressed="${D.length===3}">3 dice</button></div>`+D.map((d,i)=>`<div class="dr"><span class="num">${i+1}</span><select data-dk="${i}" aria-label="Die ${i+1} size">${SIZES.map(k=>`<option value="${k}"${k===d.k?' selected':''}>d${k}</option>`).join('')}</select><select data-du="${i}" aria-label="Die ${i+1} rolls for">${Object.keys(USE).map(u=>`<option value="${u}"${u===d.u?' selected':''}>${USEL[u]}</option>`).join('')}</select></div>`).join('');onCh&&onCh(D)};
+  el._draw=()=>{const D=el._d;el.innerHTML=`<div class="seg" role="group" aria-label="Number of dice"><button type="button" data-cnt="2" aria-pressed="${D.length===2}">2 dice</button><button type="button" data-cnt="3" aria-pressed="${D.length===3}">3 dice</button><button type="button" data-cnt="4" aria-pressed="${D.length===4}">4 dice</button></div>`+D.map((d,i)=>`<div class="dr"><span class="num">${i+1}</span><select data-dk="${i}" aria-label="Die ${i+1} size">${SIZES.map(k=>`<option value="${k}"${k===d.k?' selected':''}>d${k}</option>`).join('')}</select><select data-du="${i}" aria-label="Die ${i+1} rolls for">${Object.keys(USE).map(u=>`<option value="${u}"${u===d.u?' selected':''}>${USEL[u]}</option>`).join('')}</select></div>`).join('');onCh&&onCh(D)};
   if(!el._wired){el._wired=1;
-    el.addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b)return;const n=+b.dataset.cnt,D=el._d;if(n===3&&D.length===2){const u=Object.keys(USE).find(u=>!D.some(x=>x.u===u));D.push({k:u==='r'?4:u==='s'?12:20,u})}else if(n===2&&D.length===3)D.pop();el._draw()});
+    el.addEventListener('click',ev=>{const b=ev.target.closest('[data-cnt]');if(!b)return;const n=+b.dataset.cnt,D=el._d;while(D.length<n){const u=Object.keys(USE).find(u=>!D.some(x=>x.u===u));D.push({k:u==='r'?4:u==='s'||u==='a'?12:20,u})}while(D.length>n)D.pop();el._draw()});
     el.addEventListener('change',ev=>{const t=ev.target,D=el._d;if(t.dataset.dk){D[+t.dataset.dk].k=+t.value}else if(t.dataset.du){const i=+t.dataset.du,nu=t.value,ou=D[i].u,o=D.find((x,j)=>j!==i&&x.u===nu);if(o)o.u=ou;D[i].u=nu}el._draw()});
   }
   el._draw();
@@ -644,7 +655,7 @@ function openNP(){
   $('np').showModal();
 }
 function makeProject(name,dice,yf,sf){
-  const P={id:uid(),name,dice:dice.map(d=>({k:d.k,u:d.u})),yarns:[],retired:[],stitches:[],log:[]};
+  const P={id:uid(),name,dice:dice.map(d=>({k:d.k,u:d.u})),yarns:[],retired:[],stitches:[],log:[],acc:[],accR:[]};
   const ky=dk(P,'y'),ks=dk(P,'s'),src=v=>v&&v.startsWith('p:')?A.projects.find(p=>p.id===v.slice(2)):null,py=src(yf),ps=src(sf);
   if(ky&&py)P.yarns=py.yarns.slice(0,ky).map((y,i)=>isSet(y)?copyYarn(y,i+1):blankY(i+1));
   if(ks){if(ps)P.stitches=ps.stitches.slice(0,ks).map((s,i)=>({...s,n:i+1}));else if(sf==='cat')P.stitches=allCat().slice(0,ks).map((c,i)=>stFromCat(c,i+1))}
@@ -671,15 +682,15 @@ function drawPK(){
       const btn=pk.n?`<button class="btn solid" data-cu="${esc(c.cid)}">Use</button>`:at.length?`<button class="btn in" data-cr="${esc(c.cid)}">Remove</button>`:`<button class="btn solid${full?' off':''}" data-ca="${esc(c.cid)}">Add</button>`;
       return `<div class="cr"><div><b>${esc(c.name)}</b>${c.ab||c.uk?`<small>${esc([c.ab,c.uk].filter(Boolean).join(' · '))}</small>`:''}${at.length?`<small class="ins">In this project · slot ${at.join(', ')}</small>`:''}${mine?`<button class="lnk" data-cd="${esc(c.cid)}" style="min-height:36px;font-size:13px">Delete from catalog</button>`:''}</div>${btn}</div>`}).join(''):'<p class="hint">No stitches match.</p>';
   }else if(pk.mode==='bin'){
-    const ky=dk(S,'y'),cnt=y=>{const E=S.log.filter(e=>e.yn!=null&&yarnOfEntry(e)?.id===y.id);return[E.length,E.reduce((a,e)=>a+(e.r||0),0)]};
-    const L=[...S.yarns.map((y,i)=>[y,i<ky?`Yarn ${i+1} now`:`Hidden slot ${i+1}`]),...S.retired.slice().reverse().map(y=>[y,`Used up · was yarn ${y.n}`])].filter(([y])=>isSet(y)&&(!q||txt(y.name).toLowerCase().includes(q)));
+    const ky=KY(),cnt=y=>{const E=S.log.filter(e=>yk==='a'?e.a===y.id:(e.yn!=null&&yarnOfEntry(e)?.id===y.id));return[E.length,E.reduce((a,e)=>a+(e.r||0),0)]};
+    const L=[...LY().map((y,i)=>[y,i<ky?`${yk==='a'?'2nd yarn':'Yarn'} ${i+1} now`:`Hidden slot ${i+1}`]),...LR().slice().reverse().map(y=>[y,`Used up · was ${yk==='a'?'2nd yarn':'yarn'} ${y.n}`])].filter(([y])=>isSet(y)&&(!q||txt(y.name).toLowerCase().includes(q)));
     $('pkH').textContent='Every yarn in this project, including used-up ones, and how much of the blanket each one made.';
     $('pkL').innerHTML=L.length?L.map(([y,w])=>{const[n,r]=cnt(y);return `<div class="cr yp">${sw(y,'')}<div><b>${esc(yName(y,y.n))}</b><small>${esc(w)}</small></div><small style="text-align:end">${n} ${n===1?'stripe':'stripes'}${r?`<br>${r} ${r===1?'row':'rows'}`:''}</small></div>`}).join(''):'<p class="hint">No yarns yet.</p>';
   }else{
     $('pkH').textContent=`Pick a yarn for slot ${pk.n}. It's copied into this project, so changing it here won't change the other project.`;
     const seen=new Set(),L=[];
     const add=(y,from)=>{if(!isSet(y))return;const key=txt(y.name).toLowerCase()+'|'+(y.sw?(isArr(y.vc)&&y.vc.length>1?y.vc.join():tintOf(y)):okSrc(y.photo)?y.photo.slice(-60):(y.ph||y.id));if(seen.has(key))return;seen.add(key);L.push({y,from})};
-    A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'))});
+    A.projects.forEach(P=>{P.yarns.slice(0,dk(P,'y')).forEach(y=>add(y,P.name));P.retired.forEach(y=>add(y,P.name+' · used up'));(P.acc||[]).slice(0,dk(P,'a')).forEach(y=>add(y,P.name+' · 2nd yarn'));(P.accR||[]).forEach(y=>add(y,P.name+' · 2nd yarn used up'))});
     fresh().yarns.forEach(y=>{y.sw=1;add(y,'Original yarns')});
     pk.list=L.filter(x=>!q||(x.y.name+' '+x.from).toLowerCase().includes(q));
     $('pkL').innerHTML=pk.list.length?pk.list.map((x,i)=>`<div class="cr yp">${sw(x.y,'')}<div><b>${esc(yName(x.y,''))}</b><small>${esc(x.from)}</small></div><button class="btn solid" data-yu="${i}">Use</button></div>`).join(''):'<p class="hint">No yarns match.</p>';
@@ -695,7 +706,7 @@ $('pkL').addEventListener('click',ev=>{
   if(d.ca){const c=cat(d.ca);if(!c)return;const i=firstBlankSt();if(i<0){toast(`All ${dk(S,'s')} stitch slots are full. Take one out, or use a bigger stitch die.`);return}S.stitches[i]=stFromCat(c,i+1);saveLocal();drawPK();toast(`Added to slot ${i+1}`);return}
   if(d.cr){ST().forEach(s=>{if(s.cid===d.cr){freezeSt(s.n);S.stitches[s.n-1]=blankS(s.n)}});saveLocal();drawPK();toast('Taken out of this project');return}
   if(d.cd){if(!sure(t,'Tap again to delete'))return;A.cat=A.cat.filter(c=>c.cid!==d.cd);saveLocal();drawPK();toast('Deleted from the catalog');return}
-  if(d.yu){const x=pk.list[+d.yu],n=pk.n;if(!x)return;const o=S.yarns[n-1];retireY(n-1);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;S.yarns[n-1]=c;saveLocal();$('pk').close();toast(`Yarn ${n} is now ${yName(x.y,n)}`)}
+  if(d.yu){const x=pk.list[+d.yu],n=pk.n;if(!x)return;const o=LY()[n-1];retireY(n-1);const c=copyYarn(x.y,n);if(o&&!isSet(o))c.id=o.id;LY()[n-1]=c;saveLocal();$('pk').close();toast(`Yarn ${n} is now ${yName(x.y,n)}`)}
 });
 $('pkIB').addEventListener('click',()=>{
   const t=$('pkIT').value,a=t.indexOf('['),b=t.lastIndexOf(']');let arr;
@@ -716,9 +727,10 @@ function drawProj(){
   $('pDelH').textContent=one?'This is your only project, so it can\'t be deleted.':'Removes this project\'s yarns, stitches and stripes from this phone. Copy a backup first.';
 }
 function drawYarns(){
-  const ky=dk(S,'y'),hid=S.yarns.length-ky;$('openBin').hidden=!ky;
+  if(!dk(S,yk))yk=dk(S,'y')||!dk(S,'a')?'y':'a';$('ylK').hidden=!(dk(S,'y')&&dk(S,'a'));$('ylK').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===yk)));
+  const ky=KY(),hid=LY().length-ky;$('openBin').hidden=!ky;
   $('ylH').textContent=ky?`This project rolls a d${ky}, so it has ${ky} yarns. Renaming or a new photo changes that yarn on old stripes too. Ran out of one? Use Swap yarn, and old stripes keep the old one.${hid>0?` ${hid} more ${hid===1?'yarn is':'yarns are'} hidden until the die gets bigger again.`:''}`:'This project doesn\'t roll for yarn. Add a yarn die under Project.';
-  $('yl').innerHTML=Y().map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">Yarn ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts">${isSet(y)?`<button class="lnk" data-yp="${y.n}">Color or photo</button>`:''}${y.sw&&(okSrc(y.photo)||phOf(y))?`<button class="lnk" data-yt="${y.n}">Use photo</button>`:''}${!y.sw&&isSet(y)?`<button class="lnk" data-yt="${y.n}">Use color</button>`:''}<button class="lnk" data-ys="${y.n}">${isSet(y)?'Swap yarn':'Set up'}</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
+  $('yl').innerHTML=LY().slice(0,KY()).map(y=>`<div class="yr">${sw(y,'')}<div><label for="yn${y.n}" class="hint" style="display:block;margin:0 0 3px;font-size:13px">${yk==='a'?'2nd yarn':'Yarn'} ${y.n}</label><input type="text" id="yn${y.n}" data-yn="${y.n}" value="${esc(y.name)}" autocomplete="off" placeholder="Not set up yet"><div class="acts">${isSet(y)?`<button class="lnk" data-yp="${y.n}">Color or photo</button>`:''}${y.sw&&(okSrc(y.photo)||phOf(y))?`<button class="lnk" data-yt="${y.n}">Use photo</button>`:''}${!y.sw&&isSet(y)?`<button class="lnk" data-yt="${y.n}">Use color</button>`:''}<button class="lnk" data-ys="${y.n}">${isSet(y)?'Swap yarn':'Set up'}</button>${isSet(y)?`<button class="lnk" data-yc="${y.n}">Clear</button>`:''}</div></div></div>`).join('');
 }
 function drawStitches(open){
   const ks=dk(S,'s'),hid=S.stitches.length-ks;
@@ -734,7 +746,7 @@ function drawStitches(open){
   </div></details>`).join('');
 }
 function openSettings(tab,stitchN){
-  drawProj();drawYarns();drawStitches(stitchN);selTab(tab||(dk(S,'y')?'pY':dk(S,'s')?'pS':'pP'));$('set').showModal();
+  drawProj();drawYarns();drawStitches(stitchN);selTab(tab||(dk(S,'y')||dk(S,'a')?'pY':dk(S,'s')?'pS':'pP'));$('set').showModal();
   if(stitchN){const el=$('se'+stitchN);setTimeout(()=>{el&&el.scrollIntoView({block:'start'});$('ss'+stitchN)?.focus()},60)}
 }
 function selTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['pP','pY','pS','pD'].forEach(p=>$(p).hidden=p!==t)}
@@ -745,7 +757,7 @@ $('set').addEventListener('close',drawAll);
 $('set').addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='pnI'){S.name=t.value;$('pName').textContent=t.value||'Untitled project'}
-  else if(t.dataset.yn){const i=+t.dataset.yn-1;S.yarns[i]={...S.yarns[i],name:t.value}}
+  else if(t.dataset.yn){const i=+t.dataset.yn-1;LY()[i]={...LY()[i],name:t.value}}
   else if(t.dataset.sn){const i=+t.dataset.sn-1;S.stitches[i]={...S.stitches[i],[t.dataset.sf]:t.type==='checkbox'?t.checked:t.value};if(t.dataset.sf==='name')t.closest('details').querySelector('summary').lastChild.textContent=t.value||'Empty slot'}
   else return;
   saveLocal();
@@ -755,9 +767,9 @@ $('pdSave').addEventListener('click',()=>{const D=$('pdE')._d;if(!okDice(D)){toa
 $('pDel').addEventListener('click',()=>{const b=$('pDel');if(A.projects.length<2)return;if(!sure(b,'Tap again to delete '+S.name))return;const nm=S.name;A.projects=A.projects.filter(p=>p.id!==S.id);A.cur=A.projects[0].id;S=A.projects[0];saveLocal();$('set').close();drawAll();toast('Deleted '+nm)});
 $('yl').addEventListener('click',e=>{
   const p=e.target.closest('[data-yp]');if(p){openYE('edit',+p.dataset.yp);return}
-  const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;S.yarns[i]={...S.yarns[i],photo:null,tint:null};saveLocal();drawYarns();return}
-  const tg=e.target.closest('[data-yt]');if(tg){const i=+tg.dataset.yt-1,y=S.yarns[i];S.yarns[i]={...y,tint:tintOf(y),sw:y.sw?0:1};saveLocal();drawYarns();return}const sx=e.target.closest('[data-ys]');if(sx){const n=+sx.dataset.ys,y=S.yarns[n-1];openYE('swap',n);if(isSet(y))ye.mode='replace';if(isSet(y))$('yeH').textContent=`Out of ${yName(y,n)}? Pick the new yarn's color or take a photo. It becomes number ${n} from now on. Stripes already made keep ${yName(y,n)}.`;return}const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
-  const c=e.target.closest('[data-yc]');if(c){if(!sure(c))return;const i=+c.dataset.yc-1;retireY(i);S.yarns[i]=blankY(i+1);saveLocal();drawYarns();toast('Yarn '+(i+1)+' cleared')}
+  const r=e.target.closest('[data-yr]');if(r){const i=+r.dataset.yr-1;LY()[i]={...LY()[i],photo:null,tint:null};saveLocal();drawYarns();return}
+  const tg=e.target.closest('[data-yt]');if(tg){const i=+tg.dataset.yt-1,y=LY()[i];LY()[i]={...y,tint:tintOf(y),sw:y.sw?0:1};saveLocal();drawYarns();return}const sx=e.target.closest('[data-ys]');if(sx){const n=+sx.dataset.ys,y=LY()[n-1];openYE('swap',n);if(isSet(y))ye.mode='replace';if(isSet(y))$('yeH').textContent=`Out of ${yName(y,n)}? Pick the new yarn's color or take a photo. It becomes number ${n} from now on. Stripes already made keep ${yName(y,n)}.`;return}const k=e.target.closest('[data-yk]');if(k){openPK('yarn',+k.dataset.yk);return}
+  const c=e.target.closest('[data-yc]');if(c){if(!sure(c))return;const i=+c.dataset.yc-1;retireY(i);LY()[i]=blankY(i+1);saveLocal();drawYarns();toast('Yarn '+(i+1)+' cleared')}
 });
 $('sl').addEventListener('click',e=>{
   const p=e.target.closest('[data-sp]');if(p){openPK('cat',+p.dataset.sp);return}
@@ -770,6 +782,7 @@ $('sl').addEventListener('click',e=>{
   const c=e.target.closest('[data-sc]');if(c){if(!sure(c))return;const n=+c.dataset.sc;freezeSt(n);S.stitches[n-1]=blankS(n);saveLocal();drawStitches(n);toast('Slot '+n+' cleared')}
 });
 $('openCat').addEventListener('click',()=>openPK('cat'));
+$('ylK').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(b){yk=b.dataset.k;drawYarns()}});
 $('openBin').addEventListener('click',()=>openPK('bin'));
 function twoTap(btn,label,fn){btn.addEventListener('click',()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label;fn()}else{btn.dataset.sure=1;btn.textContent='Tap again';setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=label}},4000)}})}
 twoTap($('clearLog'),'Clear history',()=>{S.log=[];saveLocal();drawAll();toast('History cleared')});
